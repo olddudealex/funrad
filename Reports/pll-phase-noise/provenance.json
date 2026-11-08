@@ -1,0 +1,12 @@
+{
+  "confirmed_by": "user in report-authoring conversation",
+  "confirmed_date": "2026-11-08",
+  "trace": "total output phase noise",
+  "carrier_frequency_hz": 5800000000,
+  "source": "Frontend/ti/fun_rad_pll.sim.txt",
+  "units": [
+    "offset Hz",
+    "SSB dBc/Hz"
+  ],
+  "project": "Frontend/ti/fun_rad_pll.sim"
+}

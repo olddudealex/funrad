@@ -1,0 +1,149 @@
+{
+  "source": "Simulation/configs/FunRad.RevA.toyradar",
+  "captured_date": "2026-10-25",
+  "engine_version": "1.4",
+  "configuration_sha256": "ea1c13ea484442c6fa8863758c42c2344a0de80087ed64e3809868a3b0103851",
+  "waveform_source_sha256": {
+    "Simulation/blocks/rx_path.py": "914e5f107f945732220828551280bff5492280eabaedec1a38a7a3799fdbc4ac",
+    "Simulation/blocks/tx_path.py": "bcadc7476b28a042d2567bccb49cdedb6fd30baca18d080a33eb266d2985e4aa",
+    "Simulation/blocks/summing.py": "090144864db1e5449a3b638b9e30b98494b46f3c5c5eb29d843f8b787be1ea6e"
+  },
+  "configured": {
+    "pll_vco": {
+      "waveform": "Sawtooth",
+      "center_freq_ghz": 5.8,
+      "bandwidth_mhz": 150.0,
+      "chirp_duration_ms": 1.0,
+      "reset_idle_ms": 0.0,
+      "simulation_time_ms": 5.0,
+      "power_dbm": 2.0,
+      "phase_noise_dbc_hz": -90.0
+    },
+    "source_divider": {
+      "insertion_loss_db": 0.3
+    },
+    "tx_attenuator": {
+      "attenuation_db": 16.0
+    },
+    "tx_pa": {
+      "gain_db": 19.0,
+      "nf_db": 1.4
+    },
+    "tx_coupler": {
+      "coupling_db": 20.0,
+      "through_loss_db": 0.5
+    },
+    "tx_antenna": {
+      "gain_dbi": 12.0,
+      "direction": "TX"
+    },
+    "target": {
+      "distance_m": 45.0,
+      "rcs_dbsm": 0.0
+    },
+    "lo_level_trim": {
+      "gain_db": 12.0,
+      "nf_db": 3.0
+    },
+    "rx_antenna": {
+      "gain_dbi": 12.0,
+      "direction": "RX"
+    },
+    "rx_lna": {
+      "gain_db": 17.9,
+      "nf_db": 0.66
+    },
+    "iq_demodulator": {
+      "voltage_gain_db": 5.8,
+      "nf_db": 15.5,
+      "mode": "downconvert"
+    },
+    "if_filter_1": {
+      "cutoff_hz": 1000000.0,
+      "order": 4,
+      "insertion_loss_db": 1.0
+    },
+    "if_fda": {
+      "gain_db": 20.0,
+      "added_noise_dbv": -87.74
+    },
+    "if_filter_2": {
+      "cutoff_hz": 1000000.0,
+      "order": 4,
+      "insertion_loss_db": 1.0
+    },
+    "adc": {
+      "minimum_signal_lsb": 0.5,
+      "bits": 14,
+      "sample_rate_mhz": 3.5,
+      "full_scale_pm_v": 4.096
+    },
+    "range_fft": {
+      "snr_min_db": 10.0,
+      "window": "Hanning",
+      "nfft": 1024,
+      "acquisition_start_us": 0.0,
+      "acquisition_duration_us": 0.0
+    },
+    "lo_split": {
+      "insertion_loss_db": 0.3
+    },
+    "lo_split_a": {
+      "insertion_loss_db": 0.3
+    },
+    "lo_split_b": {
+      "insertion_loss_db": 0.3
+    },
+    "tx_rx_leakage": {
+      "attenuation_db": 25.0
+    },
+    "rx_sum": {
+      "add_enabled": true
+    }
+  },
+  "results": {
+    "leakage": {
+      "settled_complex_magnitude_v": 35.03361129760742,
+      "settled_mean_i_v": 35.03361511230469,
+      "settled_mean_q_v": -7.705119209333589e-09,
+      "analytical_channel_dbv": 28.889700043360186,
+      "analytical_channel_v": 27.828192709125766,
+      "adc_i_min_v": 4.0954999923706055,
+      "adc_i_max_v": 4.0954999923706055,
+      "path_dbm": {
+        "tx_antenna": 13.2,
+        "tx_rx_leakage": -11.8,
+        "rx_antenna": 0.1999999999999993,
+        "rx_lna": 18.099999999999998,
+        "iq_demodulator": 23.9
+      }
+    },
+    "target": {
+      "settled_complex_magnitude_v": 0.0003569749533198774,
+      "settled_mean_i_v": 9.903717455017613e-07,
+      "settled_mean_q_v": 3.4686420349316904e-06,
+      "analytical_channel_dbv": -70.94724224101664,
+      "analytical_channel_v": 0.0002835553775325416,
+      "adc_i_min_v": -0.0005000000237487257,
+      "adc_i_max_v": 0.0005000000237487257
+    },
+    "combined": {
+      "settled_complex_magnitude_v": 35.03361129760742,
+      "settled_mean_i_v": 35.03361511230469,
+      "settled_mean_q_v": 3.473991682767519e-06,
+      "analytical_channel_dbv": 28.889699075103948,
+      "analytical_channel_v": 27.828189606988754,
+      "adc_i_min_v": 4.0954999923706055,
+      "adc_i_max_v": 4.0954999923706055
+    }
+  },
+  "leakage_v": 35.03361129760742,
+  "target_v": 0.0003569749533198774,
+  "target_range_m": 45.0,
+  "leakage_loss_db": 25.0,
+  "adc_peak_v": 4.096,
+  "adc_bits": 14,
+  "sample_rate_hz": 3500000.0,
+  "chirp_bandwidth_hz": 150000000.0,
+  "chirp_duration_s": 0.001
+}

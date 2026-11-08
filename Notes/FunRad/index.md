@@ -4,6 +4,10 @@ title: FunRad — Fun Radar Project
 
 Design notes, simulations and measurements for FunRad. The list below follows the vault's folder structure and includes every page.
 
+## Interactive reports
+
+- [Radar performance — leakage and PLL phase noise](Reports/Radar%20performance.md)
+
 ## Pages
 
 - [[FunRad Rev.A Specification]]
