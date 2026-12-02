@@ -6,65 +6,65 @@
       <description>Last 10 notes on FunRad</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
-    <title>Coupler — measured versus simulated</title>
-    <link>https://quartz.jzhao.xyz/Frontend/Coupler/Coupler-Measurement-Comparison</link>
-    <guid>https://quartz.jzhao.xyz/Frontend/Coupler/Coupler-Measurement-Comparison</guid>
-    <description><![CDATA[ Coupler — measured versus simulated Horizontal revision B, 5.3–6.3 GHz. ]]></description>
-    <pubDate>Wed, 04 Nov 2026 21:54:17 GMT</pubDate>
+    <title>FunRad Rev.A Results</title>
+    <link>https://quartz.jzhao.xyz/Generated/FunRad-Rev.A-Results</link>
+    <guid>https://quartz.jzhao.xyz/Generated/FunRad-Rev.A-Results</guid>
+    <description><![CDATA[ FunRad Rev.A — Generated Results Generated file Do not edit this page manually. Regenerate it from the executable .toyradar configuration. ]]></description>
+    <pubDate>Wed, 02 Dec 2026 22:20:40 GMT</pubDate>
   </item><item>
-    <title>TX Coupler EM Method</title>
-    <link>https://quartz.jzhao.xyz/Frontend/Coupler/TX-Coupler-EM-Method</link>
-    <guid>https://quartz.jzhao.xyz/Frontend/Coupler/TX-Coupler-EM-Method</guid>
-    <description><![CDATA[ TX Coupler EM Method 5.8 GHz symmetric TX monitoring coupler · prototype candidate, not production released. ]]></description>
-    <pubDate>Wed, 04 Nov 2026 21:52:17 GMT</pubDate>
-  </item><item>
-    <title>12_LINE_PARAMETERS_AND_MASK</title>
-    <link>https://quartz.jzhao.xyz/Frontend/Coupon/12_LINE_PARAMETERS_AND_MASK</link>
-    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/12_LINE_PARAMETERS_AND_MASK</guid>
-    <description><![CDATA[ Line parameters and solder mask: revision B The measured wave travels slightly slower than our 2-D model predicts. ]]></description>
-    <pubDate>Mon, 02 Nov 2026 22:05:15 GMT</pubDate>
+    <title>Radar performance — interactive reports</title>
+    <link>https://quartz.jzhao.xyz/Reports/Radar-performance</link>
+    <guid>https://quartz.jzhao.xyz/Reports/Radar-performance</guid>
+    <description><![CDATA[ These standalone HTML reports open in a browser and work offline. ]]></description>
+    <pubDate>Wed, 02 Dec 2026 22:20:40 GMT</pubDate>
   </item><item>
     <title>index</title>
     <link>https://quartz.jzhao.xyz/Frontend/Coupon/</link>
     <guid>https://quartz.jzhao.xyz/Frontend/Coupon/</guid>
     <description><![CDATA[ PCB coupon: launches, measurements and EM studies Status: revision B measured. ]]></description>
-    <pubDate>Mon, 02 Nov 2026 21:32:47 GMT</pubDate>
+    <pubDate>Wed, 02 Dec 2026 22:20:40 GMT</pubDate>
   </item><item>
-    <title>FunRad Rev.A Results</title>
-    <link>https://quartz.jzhao.xyz/Generated/FunRad-Rev.A-Results</link>
-    <guid>https://quartz.jzhao.xyz/Generated/FunRad-Rev.A-Results</guid>
-    <description><![CDATA[ FunRad Rev.A — Generated Results Generated file Do not edit this page manually. Regenerate it from the executable .toyradar configuration. ]]></description>
-    <pubDate>Sun, 01 Nov 2026 22:26:56 GMT</pubDate>
-  </item><item>
-    <title>11_REVB_MEASUREMENT_COMPARISON</title>
-    <link>https://quartz.jzhao.xyz/Frontend/Coupon/11_REVB_MEASUREMENT_COMPARISON</link>
-    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/11_REVB_MEASUREMENT_COMPARISON</guid>
-    <description><![CDATA[ Revision B coupon: simulation versus measurement Initial measurement set (17:49–18:35 on 2026-11-01), preserved under the renamed _0 files. ]]></description>
-    <pubDate>Sun, 01 Nov 2026 22:26:56 GMT</pubDate>
-  </item><item>
-    <title>06_L2_CUTOUT_FLATNESS_SWEEP</title>
-    <link>https://quartz.jzhao.xyz/Frontend/Coupon/06_L2_CUTOUT_FLATNESS_SWEEP</link>
-    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/06_L2_CUTOUT_FLATNESS_SWEEP</guid>
-    <description><![CDATA[ L2 cutout flatness study: 5.3–6.3 GHz Phase 1: 6 of 6 geometries completed; 66 directly solved frequency cases. ]]></description>
-    <pubDate>Sun, 01 Nov 2026 22:26:56 GMT</pubDate>
-  </item><item>
-    <title>07_BROADBAND_CHECK</title>
-    <link>https://quartz.jzhao.xyz/Frontend/Coupon/07_BROADBAND_CHECK</link>
-    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/07_BROADBAND_CHECK</guid>
-    <description><![CDATA[ Broadband verification: 2.8 × 4.8 mm L2 cutout Completed: one geometry, 31 directly solved frequencies over 0.5–6.5 GHz. ]]></description>
-    <pubDate>Sun, 01 Nov 2026 22:26:56 GMT</pubDate>
-  </item><item>
-    <title>08_MESH_REFINEMENT</title>
-    <link>https://quartz.jzhao.xyz/Frontend/Coupon/08_MESH_REFINEMENT</link>
-    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/08_MESH_REFINEMENT</guid>
-    <description><![CDATA[ Mesh refinement: selected L2 cutout The last refinement is within both working comparison limits. ]]></description>
-    <pubDate>Sun, 01 Nov 2026 22:26:56 GMT</pubDate>
+    <title>12_LINE_PARAMETERS_AND_MASK</title>
+    <link>https://quartz.jzhao.xyz/Frontend/Coupon/12_LINE_PARAMETERS_AND_MASK</link>
+    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/12_LINE_PARAMETERS_AND_MASK</guid>
+    <description><![CDATA[ Line parameters and solder mask: revision B The measured wave travels slightly slower than our 2-D model predicts. ]]></description>
+    <pubDate>Wed, 02 Dec 2026 22:20:40 GMT</pubDate>
   </item><item>
     <title>09_L3_CUTOUT_RESULTS</title>
     <link>https://quartz.jzhao.xyz/Frontend/Coupon/09_L3_CUTOUT_RESULTS</link>
     <guid>https://quartz.jzhao.xyz/Frontend/Coupon/09_L3_CUTOUT_RESULTS</guid>
     <description><![CDATA[ L3 cutout experiment Retaining L3 is better in all four nominal comparison metrics. One new geometry, 11 new frequency solves over 5.3–6.3 GHz. ]]></description>
-    <pubDate>Sun, 01 Nov 2026 22:26:56 GMT</pubDate>
+    <pubDate>Wed, 02 Dec 2026 22:20:40 GMT</pubDate>
+  </item><item>
+    <title>10_DIELECTRIC_SENSITIVITY</title>
+    <link>https://quartz.jzhao.xyz/Frontend/Coupon/10_DIELECTRIC_SENSITIVITY</link>
+    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/10_DIELECTRIC_SENSITIVITY</guid>
+    <description><![CDATA[ Dielectric sensitivity of the selected L2 cutout Two new material sweeps, 22 new frequency solves. ]]></description>
+    <pubDate>Wed, 02 Dec 2026 22:20:40 GMT</pubDate>
+  </item><item>
+    <title>11_REVB_MEASUREMENT_COMPARISON</title>
+    <link>https://quartz.jzhao.xyz/Frontend/Coupon/11_REVB_MEASUREMENT_COMPARISON</link>
+    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/11_REVB_MEASUREMENT_COMPARISON</guid>
+    <description><![CDATA[ Revision B coupon: simulation versus measurement Initial measurement set (17:49–18:35 on 2026-11-01), preserved under the renamed _0 files. ]]></description>
+    <pubDate>Wed, 02 Dec 2026 22:20:40 GMT</pubDate>
+  </item><item>
+    <title>08_MESH_REFINEMENT</title>
+    <link>https://quartz.jzhao.xyz/Frontend/Coupon/08_MESH_REFINEMENT</link>
+    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/08_MESH_REFINEMENT</guid>
+    <description><![CDATA[ Mesh refinement: selected L2 cutout The last refinement is within both working comparison limits. ]]></description>
+    <pubDate>Wed, 02 Dec 2026 22:20:40 GMT</pubDate>
+  </item><item>
+    <title>05_L2_CUTOUT_RESULTS</title>
+    <link>https://quartz.jzhao.xyz/Frontend/Coupon/05_L2_CUTOUT_RESULTS</link>
+    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/05_L2_CUTOUT_RESULTS</guid>
+    <description><![CDATA[ L2 cutouts beneath the launch pads: first trial One new completed sweep: two 1.6 × 4.8 mm L2 cutouts, 20 frequencies. ]]></description>
+    <pubDate>Wed, 02 Dec 2026 22:20:40 GMT</pubDate>
+  </item><item>
+    <title>06_L2_CUTOUT_FLATNESS_SWEEP</title>
+    <link>https://quartz.jzhao.xyz/Frontend/Coupon/06_L2_CUTOUT_FLATNESS_SWEEP</link>
+    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/06_L2_CUTOUT_FLATNESS_SWEEP</guid>
+    <description><![CDATA[ L2 cutout flatness study: 5.3–6.3 GHz Phase 1: 6 of 6 geometries completed; 66 directly solved frequency cases. ]]></description>
+    <pubDate>Wed, 02 Dec 2026 22:20:40 GMT</pubDate>
   </item>
     </channel>
   </rss>
