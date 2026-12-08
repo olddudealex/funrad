@@ -1,0 +1,160 @@
+{
+  "centre_GHz": 5.8,
+  "cases": {
+    "ab": {
+      "matched_launch_S41_dB": -38.09761163761966,
+      "25": {
+        "S41_sampled_range_dB": [
+          -56.60777878176293,
+          -32.65888862460796
+        ],
+        "apparent_D_sampled_range_dB": [
+          15.088299466991643,
+          39.07106857396759
+        ],
+        "apparent_D_median_dB": 20.154822583781275
+      },
+      "20": {
+        "S41_sampled_range_dB": [
+          -58.52562826828452,
+          -29.989510990000902
+        ],
+        "apparent_D_sampled_range_dB": [
+          12.377820738515439,
+          40.86590972944596
+        ],
+        "apparent_D_median_dB": 18.928742318881014
+      },
+      "15": {
+        "S41_sampled_range_dB": [
+          -60.246388205649055,
+          -26.669446025422587
+        ],
+        "apparent_D_sampled_range_dB": [
+          8.941505020275883,
+          42.64686761397094
+        ],
+        "apparent_D_median_dB": 14.951322312451273
+      },
+      "10": {
+        "S41_sampled_range_dB": [
+          -52.68742555569475,
+          -22.96586572943251
+        ],
+        "apparent_D_sampled_range_dB": [
+          4.741037374800786,
+          34.216213404972684
+        ],
+        "apparent_D_median_dB": 9.368033969431579
+      }
+    },
+    "cb": {
+      "matched_launch_S41_dB": -38.21157723556277,
+      "25": {
+        "S41_sampled_range_dB": [
+          -58.730683708653515,
+          -32.704308600190174
+        ],
+        "apparent_D_sampled_range_dB": [
+          15.146062733248101,
+          41.19450491336556
+        ],
+        "apparent_D_median_dB": 20.27194486137345
+      },
+      "20": {
+        "S41_sampled_range_dB": [
+          -78.05961523322412,
+          -30.001946230124087
+        ],
+        "apparent_D_sampled_range_dB": [
+          12.389031291629657,
+          60.3982149128215
+        ],
+        "apparent_D_median_dB": 19.012559094237986
+      },
+      "15": {
+        "S41_sampled_range_dB": [
+          -80.98168373766589,
+          -26.650063037041054
+        ],
+        "apparent_D_sampled_range_dB": [
+          8.923104973382141,
+          63.39908341574068
+        ],
+        "apparent_D_median_dB": 14.90477023780779
+      },
+      "10": {
+        "S41_sampled_range_dB": [
+          -52.60274325022907,
+          -22.959008914823865
+        ],
+        "apparent_D_sampled_range_dB": [
+          4.769309452569015,
+          34.128267617561846
+        ],
+        "apparent_D_median_dB": 9.419600875466756
+      }
+    },
+    "ac": {
+      "matched_launch_S41_dB": -42.77065244456554,
+      "25": {
+        "S41_sampled_range_dB": [
+          -65.61153566582013,
+          -34.711432574548276
+        ],
+        "apparent_D_sampled_range_dB": [
+          17.197913973596567,
+          48.066130012771396
+        ],
+        "apparent_D_median_dB": 23.367448240455552
+      },
+      "20": {
+        "S41_sampled_range_dB": [
+          -77.6383747310502,
+          -31.373745657950725
+        ],
+        "apparent_D_sampled_range_dB": [
+          13.82389938134953,
+          59.98077409620905
+        ],
+        "apparent_D_median_dB": 19.61101009179074
+      },
+      "15": {
+        "S41_sampled_range_dB": [
+          -63.805537996611946,
+          -27.45385573640293
+        ],
+        "apparent_D_sampled_range_dB": [
+          9.788257640636285,
+          45.89011414832507
+        ],
+        "apparent_D_median_dB": 14.322638124827378
+      },
+      "10": {
+        "S41_sampled_range_dB": [
+          -64.47544117203512,
+          -23.151059058097253
+        ],
+        "apparent_D_sampled_range_dB": [
+          5.117334737496282,
+          46.27983642847151
+        ],
+        "apparent_D_median_dB": 9.304101829048163
+      }
+    }
+  },
+  "phase_samples": 512,
+  "seed": 20261206,
+  "calibration": "Load a assumed ideal; a is not independently characterized",
+  "model": "Passive reciprocal interface, identical loss budget, independent constant interface phases",
+  "source_sha256": {
+    "Frontend\\Coupon\\measurements\\coupon_revB_7628_horizontal_10mm_5.3_6.3GHz_nanoVNA.s2p": "3abb1ce5038432aa91b434cd1653066886d1b74862dcd681f0277304f54c4aa3",
+    "Frontend\\Coupon\\measurements\\coupon_revB_7628_horizontal_90mm_5.3_6.3GHz_nanoVNA.s2p": "51876261edf6ab9d70ef9c4b9eb1948152ff1a2a1358cfb5680c26f72863e44c",
+    "Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S11_load_a.s1p": "a95023034e3b26d2ce0b79272c466b8d7fd3923b687063ae78cfe1c22be7b9a1",
+    "Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S11_load_b.s1p": "041859200b626f243372662017263906d63b3f659df5ab85e6c41233508ad2b8",
+    "Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S11_load_c.s1p": "5f6c5f7814358a49623c029b1b004a69982f8e0732b41cfc31831c5855f8bcf8",
+    "Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S41_(loads_2a_3b).s2p": "729e17129f40c2ced5efd7560245c5bc8a586554f9624cafff0ec9e705d86f07",
+    "Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S41_(loads_2c_3b).s2p": "cae2885258c539ed7ad581d0050aa0a316cb2240ec162fd0df21eece16faacea",
+    "Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S41_(loads_2a_3c-tightened-fully).s2p": "3d64be155c22dee34936dc630211370e43e8a08d751fedc546b3b04b0ca966ba"
+  }
+}

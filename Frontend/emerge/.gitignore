@@ -11,3 +11,4 @@ catalogue/gif_*.png
 *.vtk
 *.pyc
 results_redesign/*/pardiso_ooc/
+results_deembed/

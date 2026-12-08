@@ -1,0 +1,20 @@
+{
+  "nominal": "wide_wave_p5p0",
+  "narrow_port": "wide_wave_p3p7",
+  "wider_port": "wide_wave_p5p8",
+  "edge_refinement": "wide_wave_edges",
+  "port_refinement": "wide_wave_portfine",
+  "long_feed": "wide_wave_longfeed",
+  "feed_extension": "wide_feed_extension",
+  "dk_low": "wide_wave_er4p7",
+  "dk_high": "wide_wave_er4p9",
+  "solver_reference": "wide_wave_line_sparta",
+  "lossless_coupler": "wide_wave_p5p0_pec_coarse",
+  "lossless_line_wave": "wide_wave_line_pec",
+  "lossless_line_modal": "wide_modal_line_pec",
+  "comb_nominal": "comb_er4p8_wave",
+  "comb_dk_reference": "comb_er4p4_wave",
+  "comb_port_check": "comb_er4p8_port2p3",
+  "comb_mesh_check": "comb_er4p8_refined",
+  "comb_lossless": "comb_er4p8_pec"
+}

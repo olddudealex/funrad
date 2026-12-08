@@ -4,7 +4,9 @@ title: Coupler — measured versus simulated
 
 # Coupler — measured versus simulated
 
-**Horizontal revision B, 5.3–6.3 GHz.** The coupler works, but its connector-plane isolation is much poorer than the nominal core simulation. The long feeds explain much of the transmission loss. Load and connection sensitivity prevent us from assigning the remaining isolation error to PCB material alone.
+**Revision B, 5.3–6.3 GHz.** Sections 1–5 contain the original horizontal study; section 6 adds the vertical coupon. Coupling is usable, but neither dataset establishes the nominal core's predicted directivity. The long feeds explain much of the transmission loss. Load and connection sensitivity prevent us from assigning the remaining isolation error to PCB material alone.
+
+**Launch de-embedding:** see [[Coupler Connector De-embedding]]. Coupling is confirmed near −15 dB; intrinsic directivity is 10–25 dB depending on the launch-reflection phase, which the forward-only line data cannot fix.
 
 ## 1. Raw comparison
 
@@ -168,6 +170,31 @@ There is no need to measure every blank before proceeding. Current status and pr
 4. The new **S31 P2=a/P4=b** trace is included. **S31 P2=c/P4=b** is still missing if we want a coupling comparison with the same P2 load as the existing S41 P2=c/P3=b trace. Keep every unused port terminated and every connector fully tightened.
 
 **Verdict:** long feeds explain much of the weaker transmission. Load b differs substantially from a/c, and reconnection changes isolation. Assuming calibration load a is ideal, the measured loads still do not explain the whole isolation gap in the nominal core plus matched-feed model. Absolute load accuracy, launch/receiver mismatch and the as-built core remain unresolved. The existing data do not justify retuning the comb or assigning the gap to Dk alone.
+
+## 6. Vertical coupler — added December 6
+
+![Vertical versus horizontal coupler responses and nominal simulation](assets/measurements/vertical_orientation.png)
+
+**Changing the port-2 termination from b to a improves isolation modestly, while coupling stays almost unchanged.** At 5.8 GHz, the new load-a measurements give **S31=-17.24 dB**, **S41=-28.34 dB**, and **11.10 dB apparent directivity**. With b, the values were **-17.22 / -26.82 dB**, giving **9.61 dB directivity**. Green curves show load a; orange curves retain load b.
+
+Thus swapping b → a changes coupling by only **0.03 dB** and improves isolation by **1.52 dB** at 5.8 GHz. Across the shaded **5.725–5.875 GHz** band, minimum directivity improves from **9.30 to 10.74 dB**. The unchanged through trace is **S21=-2.89 dB at 5.8 GHz**, measured with P3=b/P4=c.
+
+Transmission and coupling remain similar to the horizontal coupon. Blue envelopes contain its fully tightened load/reconnection traces; the directivity envelope reuses the original horizontal S31 with each S41 trace. They show the earlier spread, rather than a statistical uncertainty interval.
+
+The letters follow the filenames; their mapping to November's physical loads is still unconfirmed, so the historical load-S11 files are not used to correct the new curves. The nominal FEM core is reused unchanged. The horizontal and vertical straight lines also behave similarly; see [[../Coupon/12_LINE_PARAMETERS_AND_MASK|report 12]].
+
+Only forward transmission from the five two-port files is used. No separate externally terminated vertical S11 was supplied, so the existing input-match comparison is unchanged.
+
+| Vertical raw file | External terminations, as labelled |
+|---|---|
+| [S21_(loads_3b_4c).s2p](../Coupon/measurements/coupler_coupon_revB_7628_vertical/S21_%28loads_3b_4c%29.s2p) | P3=b/P4=c |
+| [S31_(loads_2b_4c).s2p](../Coupon/measurements/coupler_coupon_revB_7628_vertical/S31_%28loads_2b_4c%29.s2p) | P2=b/P4=c |
+| [S41_(loads_2b_3c).s2p](../Coupon/measurements/coupler_coupon_revB_7628_vertical/S41_%28loads_2b_3c%29.s2p) | P2=b/P3=c |
+| [S31_(loads_2a_4c).s2p](../Coupon/measurements/coupler_coupon_revB_7628_vertical/S31_%28loads_2a_4c%29.s2p) | P2=a/P4=c |
+| [S41_(loads_2a_3c).s2p](../Coupon/measurements/coupler_coupon_revB_7628_vertical/S41_%28loads_2a_3c%29.s2p) | P2=a/P3=c |
+
+**Verdict:** load b contributes to the poorer isolation, but replacing it with a does not recover the simulated directivity. The vertical coupon still gives only about **11 dB at 5.8 GHz** with this load-a arrangement. The remaining gap involves the assembled coupler and setup, rather than load b alone.
+
 
 ## Data and reproduction
 

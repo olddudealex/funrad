@@ -1,105 +1,111 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url>
     <loc>https://quartz.jzhao.xyz/Antenna/Antenna-Rev.A-Directivity</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:54.211Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Antenna/Antenna-Rev.A-S11-parameters</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:54.235Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Antenna/Antenna-Rev.A</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:54.246Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Excalidraw/FunRadBlockDiagram.excalidraw</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:54.446Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Excalidraw/PLLBlockDiagram.excalidraw</loc>
-    <lastmod>2026-11-21T16:46:20.006Z</lastmod>
+    <lastmod>2026-12-08T19:11:54.511Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Excalidraw/TxPathWithDAC.excalidraw</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:54.566Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Excalidraw/TxPathWithPLL.excalidraw</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:54.624Z</lastmod>
+  </url><url>
+    <loc>https://quartz.jzhao.xyz/Frontend/Coupler/Coupler-Connector-De-embedding</loc>
+    <lastmod>2026-12-08T19:12:02.079Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupler/Coupler-Measurement-Comparison</loc>
-    <lastmod>2026-12-02T22:20:40.875Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.086Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupler/Coupler-Simulation-Catalogue</loc>
-    <lastmod>2026-12-02T22:20:40.875Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.088Z</lastmod>
+  </url><url>
+    <loc>https://quartz.jzhao.xyz/Frontend/Coupler/Half-wave-Coupler-Design</loc>
+    <lastmod>2026-12-08T19:12:02.088Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupler/Quasi-static-2-D-Solver</loc>
-    <lastmod>2026-12-02T22:20:40.875Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.096Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupler/TX-Coupler-EM-Method</loc>
-    <lastmod>2026-12-02T22:20:40.882Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.096Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/01_PCB_ONLY_RESULTS</loc>
-    <lastmod>2026-12-02T22:20:40.884Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.096Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/02_MODAL_PORT_CHECK</loc>
-    <lastmod>2026-12-02T22:20:40.884Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.096Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/03_CONNECTOR_GEOMETRY</loc>
-    <lastmod>2026-12-02T22:20:40.884Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.096Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/04_COAX_RESULTS</loc>
-    <lastmod>2026-12-02T22:20:40.890Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.105Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/05_L2_CUTOUT_RESULTS</loc>
-    <lastmod>2026-12-02T22:20:40.892Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.107Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/06_L2_CUTOUT_FLATNESS_SWEEP</loc>
-    <lastmod>2026-12-02T22:20:40.892Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.109Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/07_BROADBAND_CHECK</loc>
-    <lastmod>2026-12-02T22:20:40.892Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.111Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/08_MESH_REFINEMENT</loc>
-    <lastmod>2026-12-02T22:20:40.898Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.113Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/09_L3_CUTOUT_RESULTS</loc>
-    <lastmod>2026-12-02T22:20:40.899Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.115Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/10_DIELECTRIC_SENSITIVITY</loc>
-    <lastmod>2026-12-02T22:20:40.899Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.116Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/11_REVB_MEASUREMENT_COMPARISON</loc>
-    <lastmod>2026-12-02T22:20:40.899Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.119Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/12_LINE_PARAMETERS_AND_MASK</loc>
-    <lastmod>2026-12-02T22:20:40.907Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.121Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Coupon/</loc>
-    <lastmod>2026-12-02T22:20:40.910Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.121Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Frontend-Description</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:59.705Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/RF-Architecture</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:59.758Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/RF-Calculations</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:59.780Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Frontend/Saw-Generator-Design</loc>
-    <lastmod>2026-12-02T22:17:20.779Z</lastmod>
+    <lastmod>2026-12-08T19:11:59.808Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/FunRad-Rev.A-Specification</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:59.831Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Generated/FunRad-Rev.A-Results</loc>
-    <lastmod>2026-12-02T22:20:40.916Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.133Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Generated/README</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:11:59.985Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Implementation-Readiness-Suggestions</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:12:00.012Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Reports/Radar-performance</loc>
-    <lastmod>2026-12-02T22:20:40.916Z</lastmod>
+    <lastmod>2026-12-08T19:12:02.139Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/Simulation-Closure-Checklist</loc>
-    <lastmod>2026-11-08T09:02:01.000Z</lastmod>
+    <lastmod>2026-12-08T19:12:00.457Z</lastmod>
   </url><url>
     <loc>https://quartz.jzhao.xyz/</loc>
     <lastmod>2023-08-23T19:09:04.000Z</lastmod>

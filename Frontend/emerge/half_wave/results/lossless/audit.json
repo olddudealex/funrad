@@ -1,0 +1,5 @@
+{
+  "use_in_physical_loss_comparison": false,
+  "reason": "Superseded ideal-conductor setup: the material named PEC retained finite conductivity 5.8e7 S/m. Repeating with conductivity 1e30 did not remove the apparent port-power deficit; do not attribute that deficit to copper conductivity. The uncapped control audits EMerge's S-column correction separately.",
+  "replacement": "lossless_truePEC, conductivity 1e30 S/m and tan_delta 0"
+}

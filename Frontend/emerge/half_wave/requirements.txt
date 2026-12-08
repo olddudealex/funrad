@@ -1,0 +1,6 @@
+# Dedicated EMerge 3 environment; historical EMerge 2 runs use ../.venv.
+emerge==3.0.10
+corvid-solver==0.5.3
+matplotlib==3.11.2
+pillow==13.0.0
+psutil==7.2.2

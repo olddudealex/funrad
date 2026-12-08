@@ -13,6 +13,7 @@ import numpy as np
 
 from .report_paths import HERE, MEASUREMENTS, REPORTS
 from .report_revb_measurements import load, db, SIM_NARROW
+from .vertical_line_comparison import compare_vertical_line
 
 C = 299792458.0
 OUT = REPORTS / 'assets/line_parameters'
@@ -262,6 +263,10 @@ def main():
         simulated_Zin_R_range_ohm=[float(sim_z.real.min()), float(sim_z.real.max())],
         simulated_Zin_X_range_ohm=[float(sim_z.imag.min()), float(sim_z.imag.max())])
     sources.extend([cross_file, sim_file])
+    vertical_text, vertical_summary, vertical_sources = compare_vertical_line(
+        MEASUREMENTS, OUT, model2d, derive)
+    summary['vertical_comparison'] = vertical_summary
+    sources.extend(vertical_sources)
     summary['source_sha256'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sources}
     (OUT/'metrics.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
     source_rows = []
@@ -274,7 +279,7 @@ def main():
 
 ## Measurements
 
-We compared the **10, 40 and 90 mm bare lines**, plus the **40 mm masked line**, over **5.3–6.3 GHz**, using the same calibration. S11 was measured with an external termination at the far end. S21 was measured with NanoVNA port 2 connected.
+The original **horizontal 10, 40 and 90 mm bare lines**, plus the **40 mm masked line**, were measured over **5.3–6.3 GHz** using the same calibration. S11 was measured with an external termination at the far end. S21 was measured with NanoVNA port 2 connected. The later vertical 90 mm comparison is added below, with its separate-session limitations.
 
 The plots use the remeasured 10 mm reference and the replacement masked-line S21. Older measurements ending in _0 are excluded.
 
@@ -412,6 +417,7 @@ $$
 
 This gives **εeff {bare_center_eps:.2f} → {mask_center_eps:.2f} at 5.8 GHz**. It describes the coated microstrip, not the mask material's own Dk. The median extra loss is **{np.median(mask_extra_loss):.2f} dB**, with differences from **{mask_extra_loss.min():.2f} to {mask_extra_loss.max():.2f} dB** across the band. Some values are negative, so this measurement cannot reliably separate the mask's added loss from mismatch and coupon differences.
 
+{vertical_text}
 ## Files and reproduction
 
 | Coupon | S21 | S11 with external termination |
@@ -423,7 +429,7 @@ This gives **εeff {bare_center_eps:.2f} → {mask_center_eps:.2f} at 5.8 GHz**.
 From Frontend/emerge, use the project venv to run python -m coupon_10mm.report_line_parameters. If the 2-D reference needs rebuilding, first run python -m coupon_10mm.line_cross_section.
 '''
     (REPORTS/'12_LINE_PARAMETERS_AND_MASK.md').write_text(text, encoding='utf-8')
-    print('Wrote line-parameter report, five figures, and metrics.json.')
+    print('Wrote line-parameter report, seven figures, and metrics.json, including the vertical 90 mm line.')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,467 @@
+{
+  "line_fit": {
+    "median_rms": 0.024647086629948824,
+    "e00_dB_range": [
+      -22.585753515682185,
+      -16.0801516425664
+    ],
+    "e11_dB_range": [
+      -18.151293773727865,
+      -15.029181337071467
+    ],
+    "launch_IL_5p8_dB": 0.20107253440709594,
+    "attenuation_5p8_dB_per_cm": 0.35179576571525495,
+    "eps_eff_5p8": 3.4341102483825576,
+    "receiver_match_5p8_dB": -12.919535487003227,
+    "holdout_40mm_median_abs_error_dB": {
+      "S11_with_receiver": 1.996192978526068,
+      "S11_terminated": 5.706503500505182,
+      "S21": 0.42784911537495174
+    }
+  },
+  "horizontal": {
+    "Nominal: 10+40+90 mm lines": {
+      "directivity": {
+        "at_5p8GHz_dB": 13.415507545335162,
+        "band_min_dB": 11.36680037801425,
+        "band_median_dB": 13.290974295341924
+      },
+      "S31": {
+        "at_5p8GHz_dB": -15.051794448183314,
+        "band_min_dB": -15.360377517266219,
+        "band_median_dB": -15.016699701461304
+      },
+      "S41": {
+        "at_5p8GHz_dB": -28.467301993518475,
+        "band_min_dB": -29.413780597397693,
+        "band_median_dB": -28.03422262853971
+      },
+      "S21": {
+        "at_5p8GHz_dB": -0.5836804606277383,
+        "band_min_dB": -0.814921220947701,
+        "band_median_dB": -0.5747805777766789
+      },
+      "S11": {
+        "at_5p8GHz_dB": -18.696923592344277,
+        "band_min_dB": -22.49958735709655,
+        "band_median_dB": -18.764848922364937
+      },
+      "median_fit_rms": 0.007096131961123934,
+      "receiver_match_5p8_dB": -16.67172025075494
+    },
+    "Lines 10+90 mm only": {
+      "directivity": {
+        "at_5p8GHz_dB": 14.670842204519627,
+        "band_min_dB": 11.827985837926073,
+        "band_median_dB": 14.134325170643972
+      },
+      "S31": {
+        "at_5p8GHz_dB": -15.335655219084622,
+        "band_min_dB": -15.399591609797223,
+        "band_median_dB": -15.265018528497517
+      },
+      "S41": {
+        "at_5p8GHz_dB": -30.006497423604248,
+        "band_min_dB": -30.668439767045378,
+        "band_median_dB": -29.22435245147694
+      },
+      "S21": {
+        "at_5p8GHz_dB": -0.8975068137718314,
+        "band_min_dB": -0.9500305765809187,
+        "band_median_dB": -0.7742347987401181
+      },
+      "S11": {
+        "at_5p8GHz_dB": -19.584443231071546,
+        "band_min_dB": -23.67120883199208,
+        "band_median_dB": -19.58575575308582
+      },
+      "median_fit_rms": 0.00709613196112393,
+      "receiver_match_5p8_dB": -16.671720259877006
+    },
+    "Lines 10+40 mm only": {
+      "directivity": {
+        "at_5p8GHz_dB": 9.734182418463972,
+        "band_min_dB": 6.929111208735431,
+        "band_median_dB": 8.76050176833337
+      },
+      "S31": {
+        "at_5p8GHz_dB": -14.020453882168427,
+        "band_min_dB": -14.968414565941577,
+        "band_median_dB": -14.006302818967175
+      },
+      "S41": {
+        "at_5p8GHz_dB": -23.7546363006324,
+        "band_min_dB": -24.51246425786851,
+        "band_median_dB": -23.0577766186546
+      },
+      "S21": {
+        "at_5p8GHz_dB": 0.10323306774735069,
+        "band_min_dB": -0.6836607580353516,
+        "band_median_dB": 0.10323306774735069
+      },
+      "S11": {
+        "at_5p8GHz_dB": -11.55948238121031,
+        "band_min_dB": -13.518750997003448,
+        "band_median_dB": -11.886454614816424
+      },
+      "median_fit_rms": 0.007096131961123941,
+      "receiver_match_5p8_dB": -16.671720248281833
+    },
+    "Lines 40+90 mm only": {
+      "directivity": {
+        "at_5p8GHz_dB": 13.0387983391469,
+        "band_min_dB": 11.437780463754352,
+        "band_median_dB": 12.406220011248696
+      },
+      "S31": {
+        "at_5p8GHz_dB": -14.649433755002683,
+        "band_min_dB": -15.390725708246396,
+        "band_median_dB": -14.62082832671761
+      },
+      "S41": {
+        "at_5p8GHz_dB": -27.688232094149583,
+        "band_min_dB": -28.31429392976778,
+        "band_median_dB": -27.348829557942572
+      },
+      "S21": {
+        "at_5p8GHz_dB": -0.03853439236766436,
+        "band_min_dB": -0.6892863544033305,
+        "band_median_dB": -0.03853439236766436
+      },
+      "S11": {
+        "at_5p8GHz_dB": -18.915643245671493,
+        "band_min_dB": -28.827330156933186,
+        "band_median_dB": -19.57730716738759
+      },
+      "median_fit_rms": 0.007096131961123942,
+      "receiver_match_5p8_dB": -16.671720250918465
+    },
+    "Launch reflections removed": {
+      "directivity": {
+        "at_5p8GHz_dB": 16.091338016440762,
+        "band_min_dB": 15.257795252374558,
+        "band_median_dB": 16.354331521754183
+      },
+      "S31": {
+        "at_5p8GHz_dB": -15.385932257492009,
+        "band_min_dB": -15.699947544921265,
+        "band_median_dB": -15.358035631652765
+      },
+      "S41": {
+        "at_5p8GHz_dB": -31.47727027393277,
+        "band_min_dB": -32.62791169501833,
+        "band_median_dB": -31.606502851237327
+      },
+      "S21": {
+        "at_5p8GHz_dB": -0.8926939598317816,
+        "band_min_dB": -1.164835029257494,
+        "band_median_dB": -0.8675936462977151
+      },
+      "S11": {
+        "at_5p8GHz_dB": -11.638016666953048,
+        "band_min_dB": -13.838293209813468,
+        "band_median_dB": -11.720794692749035
+      },
+      "median_fit_rms": 0.007096131961123933,
+      "receiver_match_5p8_dB": -16.671720244180758
+    },
+    "Launch reflections \u00d71.5": {
+      "directivity": {
+        "at_5p8GHz_dB": 10.427144126300332,
+        "band_min_dB": 8.658177287609467,
+        "band_median_dB": 10.246245768756832
+      },
+      "S31": {
+        "at_5p8GHz_dB": -15.08934758394192,
+        "band_min_dB": -15.36550573612593,
+        "band_median_dB": -15.05521656460244
+      },
+      "S41": {
+        "at_5p8GHz_dB": -25.516491710242253,
+        "band_min_dB": -25.968094604127604,
+        "band_median_dB": -25.02268188364497
+      },
+      "S21": {
+        "at_5p8GHz_dB": -0.4917522520243348,
+        "band_min_dB": -0.695602891278198,
+        "band_median_dB": -0.46166574937730237
+      },
+      "S11": {
+        "at_5p8GHz_dB": -19.840718331859474,
+        "band_min_dB": -30.67188584822305,
+        "band_median_dB": -19.316422853509106
+      },
+      "median_fit_rms": 0.007096131961123936,
+      "receiver_match_5p8_dB": -16.67172024369051
+    },
+    "Core-side reflection phase +60\u00b0": {
+      "directivity": {
+        "at_5p8GHz_dB": 9.876936600458455,
+        "band_min_dB": 8.76284865101519,
+        "band_median_dB": 9.85940752848842
+      },
+      "S31": {
+        "at_5p8GHz_dB": -14.772778410415457,
+        "band_min_dB": -15.037875513544407,
+        "band_median_dB": -14.722277947693286
+      },
+      "S41": {
+        "at_5p8GHz_dB": -24.649715010873912,
+        "band_min_dB": -24.964837492385396,
+        "band_median_dB": -24.374745820290396
+      },
+      "S21": {
+        "at_5p8GHz_dB": -0.7139337145267878,
+        "band_min_dB": -0.952533516325325,
+        "band_median_dB": -0.6826686684712874
+      },
+      "S11": {
+        "at_5p8GHz_dB": -14.114933157737877,
+        "band_min_dB": -17.375787914002743,
+        "band_median_dB": -14.076582247101992
+      },
+      "median_fit_rms": 0.007096131961123932,
+      "receiver_match_5p8_dB": -16.671720239962657
+    },
+    "Core-side reflection phase \u221260\u00b0": {
+      "directivity": {
+        "at_5p8GHz_dB": 24.630435949057112,
+        "band_min_dB": 19.2490861819365,
+        "band_median_dB": 22.898457399063822
+      },
+      "S31": {
+        "at_5p8GHz_dB": -15.160154705085514,
+        "band_min_dB": -15.516717138782692,
+        "band_median_dB": -15.137385185332501
+      },
+      "S41": {
+        "at_5p8GHz_dB": -39.790590654142626,
+        "band_min_dB": -40.52514408195951,
+        "band_median_dB": -37.63676130260689
+      },
+      "S21": {
+        "at_5p8GHz_dB": -0.6075392178771382,
+        "band_min_dB": -0.8727077948160472,
+        "band_median_dB": -0.6075392178771382
+      },
+      "S11": {
+        "at_5p8GHz_dB": -15.627654143161484,
+        "band_min_dB": -21.218546250545774,
+        "band_median_dB": -15.347255251698309
+      },
+      "median_fit_rms": 0.007096131961123938,
+      "receiver_match_5p8_dB": -16.671720256221548
+    }
+  },
+  "vertical": {
+    "Vertical, November load reflections": {
+      "directivity": {
+        "at_5p8GHz_dB": 10.096729924719945,
+        "band_min_dB": 9.400124875695589,
+        "band_median_dB": 10.077813849782459
+      },
+      "S31": {
+        "at_5p8GHz_dB": -14.254800465614977,
+        "band_min_dB": -14.78246064728509,
+        "band_median_dB": -14.199948451192224
+      },
+      "S41": {
+        "at_5p8GHz_dB": -24.351530390334922,
+        "band_min_dB": -25.469292896101386,
+        "band_median_dB": -24.321889631265456
+      },
+      "median_fit_rms": 0.023553365351677395
+    },
+    "Vertical, ideal loads": {
+      "directivity": {
+        "at_5p8GHz_dB": 9.839428133121356,
+        "band_min_dB": 9.320891934694368,
+        "band_median_dB": 9.772223034979902
+      },
+      "S31": {
+        "at_5p8GHz_dB": -14.222348536603057,
+        "band_min_dB": -14.689702712222768,
+        "band_median_dB": -14.16966874127888
+      },
+      "S41": {
+        "at_5p8GHz_dB": -24.061776669724413,
+        "band_min_dB": -25.17219242846442,
+        "band_median_dB": -23.990783443446762
+      },
+      "median_fit_rms": 0.011232356223350769
+    }
+  },
+  "raw_apparent_directivity_ac": {
+    "at_5p8GHz_dB": 18.461842044946348,
+    "band_min_dB": 15.181024258687298,
+    "band_median_dB": 18.492001289071343
+  },
+  "fem_er4p8_directivity": {
+    "at_5p8GHz_dB": 25.4400791900568,
+    "band_min_dB": 25.023538015128636,
+    "band_median_dB": 25.4400791900568
+  },
+  "required_launch": [
+    {
+      "f_GHz": 5.725,
+      "required_e11_dB": [
+        -13.157814965554417,
+        -13.903450735648546,
+        -16.63362740969448,
+        7.570469066149515
+      ],
+      "line_coupon_e11_dB": -16.56741839194019,
+      "rms_free_launches": 0.007059878101256054,
+      "rms_line_coupon_launches": 0.03383463862982221
+    },
+    {
+      "f_GHz": 5.74,
+      "required_e11_dB": [
+        -9.680524423174088,
+        -12.306469638384902,
+        -13.36426282859723,
+        8.701145403044235
+      ],
+      "line_coupon_e11_dB": -16.225608386939772,
+      "rms_free_launches": 0.0069980539337004795,
+      "rms_line_coupon_launches": 0.039373703906577726
+    },
+    {
+      "f_GHz": 5.755,
+      "required_e11_dB": [
+        -7.945691022234906,
+        -10.720937349889564,
+        -17.08186277003247,
+        7.052605454907548
+      ],
+      "line_coupon_e11_dB": -16.099434947414757,
+      "rms_free_launches": 0.007775120237143205,
+      "rms_line_coupon_launches": 0.04331023433655326
+    },
+    {
+      "f_GHz": 5.77,
+      "required_e11_dB": [
+        -7.328102716856437,
+        -10.455230438092652,
+        -16.345318226197307,
+        3.620829245401639
+      ],
+      "line_coupon_e11_dB": -16.204020611956206,
+      "rms_free_launches": 0.007843860819317205,
+      "rms_line_coupon_launches": 0.04499653641422708
+    },
+    {
+      "f_GHz": 5.785,
+      "required_e11_dB": [
+        -7.113790971492145,
+        -10.28883215196436,
+        -15.857284122275017,
+        1.6804752912861067
+      ],
+      "line_coupon_e11_dB": -16.57579696940449,
+      "rms_free_launches": 0.007323661483107962,
+      "rms_line_coupon_launches": 0.04670577018344075
+    },
+    {
+      "f_GHz": 5.8,
+      "required_e11_dB": [
+        -6.29812205504688,
+        -10.827522723911455,
+        -16.188585897204096,
+        0.5794597949151739
+      ],
+      "line_coupon_e11_dB": -17.054372120634838,
+      "rms_free_launches": 0.008279762776949437,
+      "rms_line_coupon_launches": 0.045008605552075476
+    },
+    {
+      "f_GHz": 5.815,
+      "required_e11_dB": [
+        -6.782185800276946,
+        -10.534493973281158,
+        -15.188497576037289,
+        -0.7805112780624092
+      ],
+      "line_coupon_e11_dB": -17.544920918064825,
+      "rms_free_launches": 0.007326403163417933,
+      "rms_line_coupon_launches": 0.050979646892267076
+    },
+    {
+      "f_GHz": 5.83,
+      "required_e11_dB": [
+        -7.3630518628535935,
+        -10.821414354205785,
+        -14.880335531263897,
+        -1.650622704883705
+      ],
+      "line_coupon_e11_dB": -17.947237713710106,
+      "rms_free_launches": 0.007422449771286421,
+      "rms_line_coupon_launches": 0.05165883152497344
+    },
+    {
+      "f_GHz": 5.845,
+      "required_e11_dB": [
+        -6.917114058253283,
+        -11.155284753977895,
+        -15.186943580964043,
+        -2.432383717673667
+      ],
+      "line_coupon_e11_dB": -18.143155016475735,
+      "rms_free_launches": 0.007139205988295289,
+      "rms_line_coupon_launches": 0.05074742393228304
+    },
+    {
+      "f_GHz": 5.86,
+      "required_e11_dB": [
+        -8.583153204792492,
+        -11.977640781199938,
+        -16.398308420322095,
+        -3.42945494057459
+      ],
+      "line_coupon_e11_dB": -18.041245829043838,
+      "rms_free_launches": 0.0064231583225582934,
+      "rms_line_coupon_launches": 0.04305771394479536
+    },
+    {
+      "f_GHz": 5.875,
+      "required_e11_dB": [
+        -8.554748880845528,
+        -12.419261326316919,
+        -16.680853149710856,
+        -3.8343306028684814
+      ],
+      "line_coupon_e11_dB": -17.763727104156526,
+      "rms_free_launches": 0.00712539690505708,
+      "rms_line_coupon_launches": 0.03815798484118501
+    }
+  ],
+  "sources": {
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupon_revB_7628_horizontal_10mm_5.3_6.3GHz_nanoVNA.s2p": "3abb1ce5038432aa91b434cd1653066886d1b74862dcd681f0277304f54c4aa3",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupon_revB_7628_horizontal_10mm_5.3_6.3GHz_nanoVNA_terminated.s1p": "568db0852a7f813481fefc90608f8c4c6ded11657327cee98d5812cb483dac17",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupon_revB_7628_horizontal_40mm_5.3_6.3GHz_nanoVNA.s2p": "490571e07805f9d2083e6577c7f865cc88264663d147fa4ca8e38720dda0860b",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupon_revB_7628_horizontal_40mm_5.3_6.3GHz_nanoVNA_terminated.s1p": "94e22337b920998c83fc9692e0040f2e06760b4be64530bf91df210eafba2567",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupon_revB_7628_horizontal_90mm_5.3_6.3GHz_nanoVNA.s2p": "51876261edf6ab9d70ef9c4b9eb1948152ff1a2a1358cfb5680c26f72863e44c",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupon_revB_7628_horizontal_90mm_5.3_6.3GHz_nanoVNA_terminated.s1p": "d155fc3e540b10666be66387fbed9908001f24b787659a7e7a97bec3f0e675c6",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S11_load_a.s1p": "a95023034e3b26d2ce0b79272c466b8d7fd3923b687063ae78cfe1c22be7b9a1",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S11_load_b.s1p": "041859200b626f243372662017263906d63b3f659df5ab85e6c41233508ad2b8",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S11_load_c.s1p": "5f6c5f7814358a49623c029b1b004a69982f8e0732b41cfc31831c5855f8bcf8",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S11_(loads_2a_3b_4c).s1p": "9bb26958da7352092af1daddab8e765e23d36082efae1d364e959052f416a148",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S21_(loads_3b_4c).s2p": "1a3491f129e557907cb891fe028706c53e478eb575b0f880d40ae7f621f9590a",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S31_(loads_2a_4c).s2p": "f75946d4de34d15c3aca686c2864f63a379c46bd9721bc1cc75143c2897391d3",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S31_(loads_2a_4c)_2.s2p": "35521dca6ecce70f6a964bbb237dc59cdfe437e5b3a256733aec3f344059340d",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S31_(loads_2a_4b).s2p": "8f19539472dfbd9d1e0c699688ff9a8729b96a6584b704c9d47573c8ad31950e",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S41_(loads_2a_3b).s2p": "729e17129f40c2ced5efd7560245c5bc8a586554f9624cafff0ec9e705d86f07",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S41_(loads_2a_3b)_2.s2p": "8b2956ef8062d86f4dc21d97128af7bb38b349dd82fa2dfab0d949d2fc662c8c",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S41_(loads_2c_3b).s2p": "cae2885258c539ed7ad581d0050aa0a316cb2240ec162fd0df21eece16faacea",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S41_(loads_2a_3c-tightened-fully).s2p": "3d64be155c22dee34936dc630211370e43e8a08d751fedc546b3b04b0ca966ba",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S41_(loads_2a_3c-tightened-fully)_2.s2p": "d5e02681b13627e71036d46b8a20036434c776bce98370dd4e25d1cdfb74ba08",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_horizontal\\S41_(loads_2a_3c-tightened-fully)_3.s2p": "c79288b192fb1e7deb74963955026f733327c9b3b83f3db3d9a5bdbd1e41198b",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_vertical\\S21_(loads_3b_4c).s2p": "670d78786c6c22165bcfb22dc72ac4667d523c9c8f03cdfe0312862cdc75ce2f",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_vertical\\S31_(loads_2a_4c).s2p": "b59f13cd6932fdec8e7b9f26c2693ec611bb604c30419bc4f5f711eea8ecef90",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_vertical\\S31_(loads_2b_4c).s2p": "93fe7ea5e0ad5ab3b3a82a594125b7f0cd32401e63608b6dc7ce575974b146b6",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_vertical\\S41_(loads_2a_3c).s2p": "69acf9bc9d186c371c2ca0006435178e30e220968ce525f9f980588b98a2ac81",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\coupler_coupon_revB_7628_vertical\\S41_(loads_2b_3c).s2p": "7b62d2ad4bde0580d380e45da41ebb27167659108392d5cd43dadb9a9ace3a8c",
+    "Notes\\FunRad\\Frontend\\Coupler\\assets\\half_wave\\comb_er4p8_wave_50ohm.s4p": "e9c2409cbc4c0f4a9329a71dd9428e710759859e6323c5ed37edd6a47930e550",
+    "Frontend\\emerge\\reports\\coupler_deembed.py": "ddf672a5b74b96b7e2551ff285725a901784b9c4b45acdf0ff42205c7b6464cd"
+  }
+}

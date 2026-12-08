@@ -1,0 +1,9 @@
+# Regenerate large FEM artifacts. Retain tiny raw S matrices and metadata.
+results/**/*.msh
+results/**/*.vtk
+results/**/*.EMResults/
+*.log
+# Dense field slices are regenerable illustrations; retain the final one only.
+results/**/*_fields.npz
+!results/length_13p9_fine/corvid_11pt_fields.npz
+!results/wide_wave_p5p0/corvid_11pt_fields.npz

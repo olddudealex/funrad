@@ -1,0 +1,51 @@
+"""Geometry only. Dimensions in mm; SI conversion belongs to PCBNew.
+
+Two equal-width traces, one 45-degree fanout at each end, continuous L2.
+Physical numbering: P1 upper left, P2 upper right, P3 lower left, P4 lower right.
+"""
+import emerge as em
+from simulation.geometry import level_change, outline
+
+DEFAULT = dict(width=.37, gap=.60, length=14.5863, feed=1.5,
+               feed_spacing=2.5, h=.2104, copper=.035, er=4.4, tand=.02,
+               conductivity=5.8e7, air=2.5, side_margin=2., port_width=1.85)
+
+
+def build(p, name):
+    em.cleanup()
+    model = em.Simulation(name)
+    dielectric = em.Material(er=p['er'], tand=p['tand'])
+    copper = em.Material(cond=p['conductivity'], name='Copper')
+    pcb = em.geo.PCBNew(p['h'], unit=1e-3, material=dielectric, layers=2,
+                       trace_material=copper, thick_traces=True,
+                       trace_thickness=p['copper']*1e-3)
+    rise = (p['feed_spacing']-p['width']-p['gap'])/2
+    dx, diagonal = level_change(p['width'], rise, 45.)
+    assert diagonal > .05
+    names = ('P1', 'P2', 'P3', 'P4')
+    for sign, start, end in ((1,'P1','P2'), (-1,'P3','P4')):
+        path = pcb.new(0, sign*p['feed_spacing']/2, p['width'], (1,0), trace_layer=1)
+        path.store(start).straight(p['feed'])
+        path.turn(sign*45, corner_type='square', dsratio=.5)
+        path.straight(diagonal).turn(-sign*45, corner_type='square', dsratio=.5)
+        path.straight(p['length'])
+        path.turn(-sign*45, corner_type='square', dsratio=.5)
+        path.straight(diagonal).turn(sign*45, corner_type='square', dsratio=.5)
+        path.straight(p['feed']).store(end)
+    polygons = [outline(path) for path in pcb.paths]
+    ports = [pcb.modal_port(pcb.load(n), i+1, height=p['air'], width=p['port_width'],
+                           mode_type='TEM', target_neff=1.8) for i,n in enumerate(names)]
+    metal = pcb.compile_paths(merge=True)
+    pcb.determine_bounds(leftmargin=0, rightmargin=0,
+                         topmargin=p['side_margin'], bottommargin=p['side_margin'])
+    substrate = pcb.generate_pcb(True, merge=True)
+    # PCB 3 uses integer layer indices; build L2 explicitly so its TOP is -h.
+    ground = em.geo.Box(pcb.width*1e-3,pcb.length*1e-3,p['copper']*1e-3,
+              position=(pcb.origin[0]*1e-3,pcb.origin[1]*1e-3,(-p['h']-p['copper'])*1e-3),
+              name='L2').set_material(copper).prio_set(pcb.conductor_priority)
+    pcb.generate_air(p['air'])
+    info = dict(polygons=polygons, coupled_start=p['feed']+dx,
+                total_length=2*(p['feed']+dx)+p['length'],
+                board_width=p['feed_spacing']+p['width']+2*p['side_margin'],
+                box_z=[-p['h']-p['copper'], p['air']])
+    return model, metal, ground, substrate, ports, info

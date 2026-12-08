@@ -1,0 +1,56 @@
+{
+  "parameters_mm": {
+    "width": 0.37,
+    "gap": 0.13,
+    "length": 5.1,
+    "feed": 1.5,
+    "feed_spacing": 2.5,
+    "h": 0.2104,
+    "copper": 0.035,
+    "er": 4.8,
+    "tand": 0.02,
+    "conductivity": 58000000.0,
+    "air": 2.5,
+    "side_margin": 2.0,
+    "port_width": 2.3,
+    "geometry": "original_comb",
+    "port_kind": "wave"
+  },
+  "mesh": {
+    "trace": 0.15,
+    "edge": 0.04,
+    "port": 0.32,
+    "substrate": 0.65,
+    "resolution": 0.12
+  },
+  "fingerprint": "57c14a66d92cf78c0ec15b0840cbc25742af5af047ea4d8b4245f58f2b6da196",
+  "versions": {
+    "emerge": "3.0.10",
+    "sparta-solver": "0.3.9",
+    "corvid-solver": "0.5.3",
+    "gmsh": "4.15.2",
+    "numpy": "2.2.6",
+    "scipy": "1.17.1"
+  },
+  "python": "3.11.9",
+  "threads": 8,
+  "element_order": 2,
+  "frequency_GHz": [
+    5.725,
+    5.8,
+    5.875
+  ],
+  "solver": "corvid",
+  "rtol": 1e-09,
+  "reference_ohms": 50,
+  "uncapped": true,
+  "port_kind": "wave",
+  "nodes": 46817,
+  "tetrahedra": 271795,
+  "geometry_mesh_seconds": 7.639097599982051,
+  "status": "completed",
+  "solve_seconds": 110.39081430001534,
+  "peak_RAM_GB": 14.911520768,
+  "reciprocity_max": 4.99809357588044e-07,
+  "max_singular_value": 0.9716532669429667
+}

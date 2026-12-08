@@ -171,6 +171,50 @@
       -1.673419283301669
     ]
   },
+  "vertical_comparison": {
+    "reference": "coupon_revB_7628_horizontal_10mm_5.3_6.3GHz_nanoVNA.s2p",
+    "horizontal": "coupon_revB_7628_horizontal_90mm_5.3_6.3GHz_nanoVNA.s2p",
+    "vertical": "coupon_revB_7628_vertical_90mm_5.3_6.3GHz_nanoVNA.s2p",
+    "limitation": "Cross-session ratio to horizontal 10 mm; no vertical external-load S1P supplied",
+    "phase_branch": {
+      "Horizontal": {
+        "turns": 3,
+        "wrapped_ratio_phase_deg": 133.6557026059167,
+        "corrected_ratio_phase_deg": -946.3442973940834,
+        "expected_ratio_phase_deg": -917.8137429661947
+      },
+      "Vertical": {
+        "turns": 3,
+        "wrapped_ratio_phase_deg": 136.84915783795265,
+        "corrected_ratio_phase_deg": -943.1508421620474,
+        "expected_ratio_phase_deg": -917.8137429661947
+      }
+    },
+    "cases": {
+      "Horizontal": {
+        "S21_5p8GHz_dB": -3.7728843603723683,
+        "median_S21_dB": -3.483311317879524,
+        "median_eps_eff": 3.44755948986645,
+        "min_eps_eff": 3.4195553140625097,
+        "max_eps_eff": 3.4865150500523567,
+        "median_attenuation_dB_per_cm": 0.3279857394689628,
+        "differential_delay_ps": 485.62594614239487,
+        "phase_fit_rms_deg": 1.7339842392929827
+      },
+      "Vertical": {
+        "S21_5p8GHz_dB": -3.452143372391979,
+        "median_S21_dB": -3.023345570002064,
+        "median_eps_eff": 3.4170350298287837,
+        "min_eps_eff": 3.37337735178394,
+        "max_eps_eff": 3.4655536390927897,
+        "median_attenuation_dB_per_cm": 0.26648239121317985,
+        "differential_delay_ps": 481.311799654022,
+        "phase_fit_rms_deg": 1.9619015433992377
+      }
+    },
+    "median_vertical_minus_horizontal_S21_dB": 0.4699426850025637,
+    "relative_median_eps_change_percent": -0.8853932797211472
+  },
   "source_sha256": {
     "coupon_revB_7628_horizontal_10mm_5.3_6.3GHz_nanoVNA.s2p": "3abb1ce5038432aa91b434cd1653066886d1b74862dcd681f0277304f54c4aa3",
     "coupon_revB_7628_horizontal_10mm_5.3_6.3GHz_nanoVNA_terminated.s1p": "568db0852a7f813481fefc90608f8c4c6ded11657327cee98d5812cb483dac17",
@@ -181,6 +225,7 @@
     "coupon_revB_7628_horizontal_40mm_masked_5.3_6.3GHz_nanoVNA.s2p": "492e9431a6cb64fa81fae7237c216d610e111e7a73c5e3dfbd3b4c4217d101bf",
     "coupon_revB_7628_horizontal_40mm_masked_5.3_6.3GHz_nanoVNA_terminated.s1p": "00b21329397250631f6d28a11a625f1b75955307bb7dd7f4cceec89753806b31",
     "result_line_cross_section.json": "3169f07a7e27e938604891e54be2f2ab2ee48b5fd5f9cb773a1ceb6f493a8ced",
-    "result_coax_open_2.8x4.8mm_5p3to6p3GHz_mesh_finer.s2p": "1c4904d0497c05f51110f550cefe8a273ca5cc9cfeb121bad1eed5d9bf9bb912"
+    "result_coax_open_2.8x4.8mm_5p3to6p3GHz_mesh_finer.s2p": "1c4904d0497c05f51110f550cefe8a273ca5cc9cfeb121bad1eed5d9bf9bb912",
+    "coupon_revB_7628_vertical_90mm_5.3_6.3GHz_nanoVNA.s2p": "c8eb14565b070611a6c98ffd8d2055b9674294aeb788a2350cb4c826741821e0"
   }
 }

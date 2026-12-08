@@ -4,7 +4,7 @@
 
 ## Measurements
 
-We compared the **10, 40 and 90 mm bare lines**, plus the **40 mm masked line**, over **5.3–6.3 GHz**, using the same calibration. S11 was measured with an external termination at the far end. S21 was measured with NanoVNA port 2 connected.
+The original **horizontal 10, 40 and 90 mm bare lines**, plus the **40 mm masked line**, were measured over **5.3–6.3 GHz** using the same calibration. S11 was measured with an external termination at the far end. S21 was measured with NanoVNA port 2 connected. The later vertical 90 mm comparison is added below, with its separate-session limitations.
 
 The plots use the remeasured 10 mm reference and the replacement masked-line S21. Older measurements ending in _0 are excluded.
 
@@ -144,6 +144,23 @@ $$
 $$
 
 This gives **εeff 3.45 → 3.72 at 5.8 GHz**. It describes the coated microstrip, not the mask material's own Dk. The median extra loss is **-0.14 dB**, with differences from **-0.59 to 0.28 dB** across the band. Some values are negative, so this measurement cannot reliably separate the mask's added loss from mismatch and coupon differences.
+
+## Vertical 90 mm line — added December 6
+
+![Horizontal and vertical 90 mm transmission, effective permittivity and loss](assets/line_parameters/vertical_orientation.png)
+
+**The horizontal and vertical lines behave very similarly.** Their S21 curves have almost the same shape, with the vertical line showing about **0.5 dB less loss** across the band (median difference: **+0.47 dB**).
+
+This small offset could come from connector soldering, calibration or reconnection differences. The measurements were also made about a month apart: November 4 for the horizontal line and December 6 for the vertical line.
+
+Using the existing **horizontal 10 mm reference**, the estimated εeff is **3.417 vertically** and **3.448 horizontally**, a difference of only **0.9%**. The corresponding attenuation estimates are **0.27 and 0.33 dB/cm**.
+
+![Phase ratios, straight-line fits and residuals for both orientations](assets/line_parameters/vertical_phase_fits.png)
+
+The phase curves and fitted delays are close too: **481.3 ps vertically** and **485.6 ps horizontally** for the extra 80 mm. The vertical data add transmission and phase; the impedance comparison above remains unchanged.
+
+[Vertical 90 mm raw measurement](measurements/coupon_revB_7628_vertical_90mm_5.3_6.3GHz_nanoVNA.s2p).
+
 
 ## Files and reproduction
 

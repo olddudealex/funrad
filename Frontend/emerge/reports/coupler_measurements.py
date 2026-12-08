@@ -1,4 +1,4 @@
-"""Compare the horizontal revision-B coupler with saved FEM and line coupons.
+"""Compare revision-B couplers with saved FEM and line coupons.
 
 Run from Frontend/emerge: python -m reports.coupler_measurements
 No EM solve. External-line and frequency-scaling curves are diagnostics only.
@@ -18,6 +18,7 @@ from coupon_10mm.report_revb_measurements import load, db
 from coupon_10mm.report_line_parameters import derive
 from reports.coupler_prediction import HERE, wide_run
 from reports.coupler_loads import analyse as analyse_loads
+from reports.coupler_vertical import compare_vertical_coupler
 
 ROOT = HERE.parents[1]
 VAULT = ROOT/'Notes/FunRad'
@@ -182,6 +183,8 @@ def main():
 
     load_summary, load_section, load_files = analyse_loads(
         SOURCE, OUT, f, sf, s, short, extracts, delta_length, y)
+    vertical_section, vertical_summary, vertical_files = compare_vertical_coupler(
+        MEAS, OUT, f, sf, nominal, y)
 
     stats = {}
     for key in FILES:
@@ -192,10 +195,11 @@ def main():
             directivity = db(y['S31'])-values
             stats[key]['apparent_directivity_5p8GHz_dB'] = float(directivity[i])
             stats[key]['minimum_apparent_directivity_dB'] = float(directivity.min())
-    paths = [SOURCE/name for name in FILES.values()]+line_sources+load_files+[
+    paths = [SOURCE/name for name in FILES.values()]+line_sources+load_files+vertical_files+[
         MEAS/(prefix+'10mm_5.3_6.3GHz_nanoVNA.s2p'), BOARD, run/'raw.npz',
         HERE/'coupon_10mm/result_line_cross_section.json']
     summary = dict(measured=stats, repeats=repeat_stats, load_characterization=load_summary,
+                   vertical_comparison=vertical_summary,
                    core_5p8GHz_dB=nominal[si].tolist(),
                    external_path_estimate_5p8GHz_dB={str(l): {
                        key: float(nominal[si, col]+db(short[1][i, 1])-e['attenuation'][i]*delta_length)
@@ -227,7 +231,9 @@ title: Coupler — measured versus simulated
 
 # Coupler — measured versus simulated
 
-**Horizontal revision B, 5.3–6.3 GHz.** The coupler works, but its connector-plane isolation is much poorer than the nominal core simulation. The long feeds explain much of the transmission loss. Load and connection sensitivity prevent us from assigning the remaining isolation error to PCB material alone.
+**Revision B, 5.3–6.3 GHz.** Sections 1–5 contain the original horizontal study; section 6 adds the vertical coupon. Coupling is usable, but neither dataset establishes the nominal core's predicted directivity. The long feeds explain much of the transmission loss. Load and connection sensitivity prevent us from assigning the remaining isolation error to PCB material alone.
+
+**Launch de-embedding:** see [[Coupler Connector De-embedding]]. Coupling is confirmed near −15 dB; intrinsic directivity is 10–25 dB depending on the launch-reflection phase, which the forward-only line data cannot fix.
 
 ## 1. Raw comparison
 
@@ -325,6 +331,7 @@ There is no need to measure every blank before proceeding. Current status and pr
 
 **Verdict:** long feeds explain much of the weaker transmission. Load b differs substantially from a/c, and reconnection changes isolation. Assuming calibration load a is ideal, the measured loads still do not explain the whole isolation gap in the nominal core plus matched-feed model. Absolute load accuracy, launch/receiver mismatch and the as-built core remain unresolved. The existing data do not justify retuning the comb or assigning the gap to Dk alone.
 
+{vertical_section}
 ## Data and reproduction
 
 | Raw file | External loads |

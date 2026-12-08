@@ -1,5 +1,6 @@
 # Python
 .venv/
+.venv-emerge3/
 venv/
 __pycache__/
 *.pyc
