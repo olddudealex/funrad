@@ -6,6 +6,12 @@
       <description>Last 10 notes on FunRad</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>Coupler — connector de-embedding</title>
+    <link>https://quartz.jzhao.xyz/Frontend/Coupler/Coupler-Connector-De-embedding</link>
+    <guid>https://quartz.jzhao.xyz/Frontend/Coupler/Coupler-Connector-De-embedding</guid>
+    <description><![CDATA[ Coupler — connector de-embedding Revision B, 5.3–6.3 GHz. We estimate the coupler core after removing launches, feeds and load/receiver reflections. ]]></description>
+    <pubDate>Tue, 08 Dec 2026 22:40:24 GMT</pubDate>
+  </item><item>
     <title>Radar performance — interactive reports</title>
     <link>https://quartz.jzhao.xyz/Reports/Radar-performance</link>
     <guid>https://quartz.jzhao.xyz/Reports/Radar-performance</guid>
@@ -58,12 +64,6 @@
     <link>https://quartz.jzhao.xyz/Frontend/Coupon/07_BROADBAND_CHECK</link>
     <guid>https://quartz.jzhao.xyz/Frontend/Coupon/07_BROADBAND_CHECK</guid>
     <description><![CDATA[ Broadband verification: 2.8 × 4.8 mm L2 cutout Completed: one geometry, 31 directly solved frequencies over 0.5–6.5 GHz. ]]></description>
-    <pubDate>Tue, 08 Dec 2026 19:12:02 GMT</pubDate>
-  </item><item>
-    <title>06_L2_CUTOUT_FLATNESS_SWEEP</title>
-    <link>https://quartz.jzhao.xyz/Frontend/Coupon/06_L2_CUTOUT_FLATNESS_SWEEP</link>
-    <guid>https://quartz.jzhao.xyz/Frontend/Coupon/06_L2_CUTOUT_FLATNESS_SWEEP</guid>
-    <description><![CDATA[ L2 cutout flatness study: 5.3–6.3 GHz Phase 1: 6 of 6 geometries completed; 66 directly solved frequency cases. ]]></description>
     <pubDate>Tue, 08 Dec 2026 19:12:02 GMT</pubDate>
   </item>
     </channel>
