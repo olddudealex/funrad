@@ -1,0 +1,118 @@
+{
+  "fd_open": {
+    "S1_5p8_dB": [
+      -32.87061719311727,
+      -0.3778928491712357,
+      -16.155805982652417,
+      -36.74128690709832
+    ],
+    "D_5p8_dB": 20.585480924445903,
+    "D_min_target_dB": 19.63437936550587,
+    "D_slope_dB_per_GHz": -12.80381868203407,
+    "reciprocity_max": 0.0043173040646872305,
+    "max_network_sigma": 0.983568438956067,
+    "leakage_ratio_5p8": [
+      0.08843547905236293,
+      0.030297990178213566
+    ],
+    "leakage_phase_5p8_deg": 18.911457038766965
+  },
+  "em_open": {
+    "S1_5p8_dB": [
+      -39.211301170409556,
+      -0.41047993158798235,
+      -15.095371344884967,
+      -37.29549171438229
+    ],
+    "D_5p8_dB": 22.20012036949732,
+    "D_min_target_dB": 22.02948350699663,
+    "D_slope_dB_per_GHz": 2.128178384663575,
+    "reciprocity_max": 6.808858405994554e-07,
+    "max_network_sigma": 0.9777127013130489,
+    "leakage_ratio_5p8": [
+      -0.07762358788942436,
+      -8.637249087324282e-05
+    ],
+    "leakage_phase_5p8_deg": -179.93624647758202
+  },
+  "fd_box": {
+    "S1_5p8_dB": [
+      -31.80987175910472,
+      -0.38258213759951537,
+      -16.12767540164312,
+      -34.778898980840005
+    ],
+    "D_5p8_dB": 18.651223579196884,
+    "D_min_target_dB": 17.853205364638054,
+    "D_slope_dB_per_GHz": -10.639925515017032,
+    "reciprocity_max": 0.0018171743493854754,
+    "max_network_sigma": 0.9829423397229182
+  },
+  "em_box": {
+    "S1_5p8_dB": [
+      -41.721239778385446,
+      -0.392637110222155,
+      -15.287644598808685,
+      -39.14279826740278
+    ],
+    "D_5p8_dB": 23.8551536685941,
+    "D_min_target_dB": 23.63726957625932,
+    "D_slope_dB_per_GHz": 2.580470369978958,
+    "reciprocity_max": 3.819602756670172e-06,
+    "max_network_sigma": 0.9789171599675441
+  },
+  "em_old": {
+    "S1_5p8_dB": [
+      -40.330585492603475,
+      -0.46706326017202976,
+      -15.43509849596035,
+      -40.87517768568446
+    ],
+    "D_5p8_dB": 25.440079189724113,
+    "D_min_target_dB": 25.023538014641996,
+    "D_slope_dB_per_GHz": 5.219411596785878,
+    "reciprocity_max": 3.028554130880825e-07,
+    "max_network_sigma": 0.9716682807685958
+  },
+  "fd_mur": {
+    "S1_5p8_dB": [
+      -32.88361069519723,
+      -0.3796354405929433,
+      -16.15760324771272,
+      -36.72678858794038
+    ],
+    "D_5p8_dB": 20.569185340227662,
+    "D_min_target_dB": 19.61580799313087,
+    "D_slope_dB_per_GHz": -12.846649600331961,
+    "reciprocity_max": 0.00431569912345155,
+    "max_network_sigma": 0.9835170835686442,
+    "leakage_ratio_5p8": [
+      0.08822134836693309,
+      0.03144276000553812
+    ],
+    "leakage_phase_5p8_deg": 19.616454297993275
+  },
+  "em_open_VI": {
+    "f_GHz": [
+      5.725,
+      5.8,
+      5.875
+    ],
+    "D_dB": [
+      20.57315379334478,
+      20.68589081628982,
+      20.778291025806283
+    ],
+    "max_network_sigma": 0.9811006073673976,
+    "reciprocity_max": 0.0009569270819281155
+  },
+  "source_sha256": {
+    "Frontend\\openems\\coupler\\results\\coupler_closed_probe_20um\\network50.npz": "fac5e43c192af4efac288eee0be3e12690b523c73081fea58cf952cb9b195f6c",
+    "Frontend\\emerge\\half_wave\\results\\unshielded_wave_target\\reference.npz": "b2b95dcf61ed185220d7514d46a1cc92b1145c8b7d0cade5611f18613930f07f",
+    "Frontend\\openems\\coupler\\results\\coupler_boxed_PEC_20um\\network50.npz": "5ef7aa53d583bbf97515b913d3d00b8b553d266d355723c06eb4b96d210cf004",
+    "Frontend\\emerge\\half_wave\\results\\openems_box_PEC_conductive_FR4\\reference.npz": "503d85ddd5df5c2e562741a818fcbcce73c1f6d81f354d5700a12a066350d0f4",
+    "Frontend\\emerge\\half_wave\\results\\comb_er4p8_wave\\corvid_11pt.npz": "3a2e4474067b67ba45b49f4263bc69f5e590916e4fa02798d0de7b0026ac0658",
+    "Frontend\\openems\\coupler\\results\\coupler_mur_PEC_20um\\network50.npz": "d4629e0d32f3479e3c575d31f019427e806205991e53bafb103f6192665d9b55",
+    "Frontend\\openems\\coupler\\unshielded_report.py": "220405b06e814fd483279cb10ed904870fbf76e66020be62b2787b6211820893"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "session": "2026-12-13-remeasurements",
+  "lines": {
+    "H10": {
+      "S21_5p8_dB": [
+        -0.5095705532774553,
+        -0.5028746769033103
+      ],
+      "S11_termA_5p8_dB": [
+        -21.091215184123236,
+        -22.495923139060427
+      ],
+      "max_direction_S21_difference_target_dB": 0.09954077887651447
+    },
+    "H40": {
+      "S21_5p8_dB": [
+        -1.6939643897650325,
+        -1.6663455826119704
+      ],
+      "S11_termA_5p8_dB": [
+        -17.975284831457095,
+        -19.162635470867
+      ],
+      "max_direction_S21_difference_target_dB": 0.1744177275495069
+    },
+    "H90": {
+      "S21_5p8_dB": [
+        -3.5993279536988387,
+        -3.678717803980285
+      ],
+      "S11_termA_5p8_dB": [
+        -16.648980838714127,
+        -15.188996360935889
+      ],
+      "max_direction_S21_difference_target_dB": 0.13838461193360008
+    },
+    "V90": {
+      "S21_5p8_dB": [
+        -3.716444013263753,
+        -3.771952215280553
+      ],
+      "S11_termA_5p8_dB": [
+        -15.737991408769108,
+        -14.159204500328775
+      ],
+      "max_direction_S21_difference_target_dB": 0.0697635740387037
+    }
+  },
+  "propagation": {
+    "40": {
+      "direct": {
+        "eps_eff_5p8": 3.5056830827068564,
+        "attenuation_dB_per_cm_5p8": 0.39479794549585945,
+        "turns": 1
+      },
+      "reverse": {
+        "eps_eff_5p8": 3.5204858909635024,
+        "attenuation_dB_per_cm_5p8": 0.38782363523622065,
+        "turns": 1
+      }
+    },
+    "90": {
+      "direct": {
+        "eps_eff_5p8": 3.446596385924242,
+        "attenuation_dB_per_cm_5p8": 0.386219675052673,
+        "turns": 3
+      },
+      "reverse": {
+        "eps_eff_5p8": 3.4550248033622246,
+        "attenuation_dB_per_cm_5p8": 0.39698039088462206,
+        "turns": 3
+      }
+    }
+  },
+  "loads": {
+    "A": {
+      "indicated_S11_5p8_dB": -34.937139671124996
+    },
+    "B": {
+      "indicated_S11_5p8_dB": -20.928349634343203
+    }
+  },
+  "calibration_LOAD_standard": "User used part of load A for main calibration because of male/female connectors; exact subassembly and adapter planes not yet specified",
+  "load_measurement_LOAD_standard": "Complete load A assembly used as LOAD calibration standard; complete A and complete B then measured",
+  "source_sha256": {
+    "2026-12-13-remeasurements\\H_Line40mm_direct_termA.s1p": "ae6d6cec48b732a297476aff7fa9fab8a6a61f16b2efdda3528b185160d9479d",
+    "2026-12-13-remeasurements\\H_Line10mm_reverse.s2p": "73cf93dd8e46016ae1b0a9c605a4262d599b7d1461157dcdff0fdafb8466dc97",
+    "2026-12-13-remeasurements\\H_Line90mm_direct_termA.s1p": "06425067c75bc03189847940266cd63f5e5845eca900d68dacc7bfe020a59e08",
+    "2026-12-13-remeasurements\\H_Line10mm_reverse_termA.s1p": "dccfc4ac39459a79064ccbf39684076bea84b0ca81f6030037ea96a5d448aeee",
+    "2026-12-13-remeasurements\\H_Line90mm_reverse.s2p": "d5827ea3723ef601253d0478a4fa41e1422c9a41e913d1e389c803963e08250b",
+    "2026-12-13-remeasurements\\H_Line10mm_direct.s2p": "2324b1a3423475fa04597b4aeba29dbbb9cbfc9e1d9aed1b186905d0ae549daf",
+    "2026-12-13-remeasurements\\V_Line90mm_reverse.s2p": "e3a506ed76db978ca9cdefb1ae7ccd0e4504dd67e00cae81b0349069c81033ef",
+    "2026-12-13-remeasurements\\H_Line40mm_direct.s2p": "46299b7d4aed101927602a7eba02c3756a0a510c5a6defdadabea59a7257af28",
+    "2026-12-13-remeasurements\\H_Line40mm_reverse.s2p": "50369ce393a6ec78c5a79515a791924b46083e0d80387a1f79cac38069ba6cb8",
+    "2026-12-13-remeasurements\\H_Line90mm_direct.s2p": "dc6913162398ee94e9ba9f88b7f7b8e103ffc94c3cbdf98371a5dfe36344ff0d",
+    "2026-12-13-remeasurements\\S11-load-A.s1p": "b36b7f35ed89fa50eda879c4295df489b49bfc4ceb36fbdc2f8c8d2b11c963ce",
+    "coupon_revB_7628_horizontal_40mm_5.3_6.3GHz_nanoVNA.s2p": "490571e07805f9d2083e6577c7f865cc88264663d147fa4ca8e38720dda0860b",
+    "2026-12-13-remeasurements\\V_Line90mm_direct.s2p": "8fc1e74261340ee9118b5e85ebc7d4bf5716119026d5e6411adacf28be502377",
+    "2026-12-13-remeasurements\\H_Line40mm_reverse_termA.s1p": "8c53b37bb22b1fe7d097b54878d0174dc8d6792c79fe92fba85130a3612bcd2a",
+    "coupon_revB_7628_horizontal_90mm_5.3_6.3GHz_nanoVNA.s2p": "51876261edf6ab9d70ef9c4b9eb1948152ff1a2a1358cfb5680c26f72863e44c",
+    "2026-12-13-remeasurements\\H_Line10mm_direct_termA.s1p": "44eb94bd8a8c4d5a7bbf7db3aaa7d5d9a333bbce227116db1c8d6766d3f20208",
+    "2026-12-13-remeasurements\\V_Line90mm_reverse_termA.s1p": "ebd46f61e70e98530648aeb206d2e5f490ce6556c6c5dd4380ed5e3141718683",
+    "2026-12-13-remeasurements\\H_Line90mm_reverse_termA.s1p": "1ba277e8ddf1e13e6ad52ab41050f93c2275918cf7c43f586722c9045149b75a",
+    "2026-12-13-remeasurements\\S11-load-B.s1p": "f18e9f600dd707ab654cadbb6856c1f01fd39e41d2649e9c20e9f7148ce16456",
+    "2026-12-13-remeasurements\\V_Line90mm_direct_termA.s1p": "c8703f413d5299e693686b523cb86e1c3e6c7910228a827a3fd234bccef7be43",
+    "coupon_revB_7628_horizontal_10mm_5.3_6.3GHz_nanoVNA.s2p": "3abb1ce5038432aa91b434cd1653066886d1b74862dcd681f0277304f54c4aa3"
+  }
+}

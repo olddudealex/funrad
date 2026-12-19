@@ -1,0 +1,228 @@
+{
+  "all": {
+    "rms_5p8": 0.03795926034711832,
+    "launch_sigma_5p8": 1.1287720430473374,
+    "core_sigma_5p8": 0.9235093543425579,
+    "conditional_core_D_5p8": [
+      9.343252579469148,
+      10.34042396099682,
+      10.649865625865063,
+      9.033810914600902
+    ],
+    "eps_5p8": 3.4372444284951365,
+    "attenuation_dB_per_cm_5p8": 0.42490844356676094,
+    "e00": [
+      -0.030190331852033726,
+      0.12315933267816423
+    ],
+    "e11": [
+      0.04250993470145965,
+      0.14986702039075792
+    ],
+    "t": [
+      -0.17421206984425455,
+      -1.0218061346749059
+    ],
+    "receiver": [
+      -0.1197494114650693,
+      0.08597978497911417
+    ],
+    "launch_S21_5p8_dB": 0.1559060351665029,
+    "launch_worst_case_gain_5p8_dB": 1.05212488911737,
+    "launch_single_drive_total_5p8_dB": 0.2564089983797519,
+    "conditional_core_per_board": {
+      "H": {
+        "D_5p8": [
+          9.343252579469148,
+          10.34042396099682,
+          10.649865625865063,
+          9.033810914600902
+        ],
+        "core_sigma_5p8": 0.9235093543425579
+      },
+      "V": {
+        "D_5p8": [
+          9.844237797981702,
+          9.520144562281143,
+          10.158464114470474,
+          9.205918245792372
+        ],
+        "core_sigma_5p8": 0.9068086408114971
+      }
+    }
+  },
+  "10_90": {
+    "rms_5p8": 0.015934218784139663,
+    "launch_sigma_5p8": 1.1496708850195243,
+    "core_sigma_5p8": 0.9059506574279287,
+    "conditional_core_D_5p8": [
+      8.542094321256165,
+      9.462430327648107,
+      9.765493578363659,
+      8.239031070540612
+    ],
+    "eps_5p8": 3.4303288128619513,
+    "attenuation_dB_per_cm_5p8": 0.40183372772114867,
+    "e00": [
+      -0.04300339242041583,
+      0.10037831554695988
+    ],
+    "e11": [
+      0.04589849851093119,
+      0.18996071779416612
+    ],
+    "t": [
+      -0.16865797493250134,
+      -1.024789480185087
+    ],
+    "receiver": [
+      -0.07775978186243396,
+      0.0411562794920368
+    ],
+    "launch_S21_5p8_dB": 0.16438057669978134,
+    "launch_worst_case_gain_5p8_dB": 1.2114706631315644,
+    "launch_single_drive_total_5p8_dB": 0.32121821395968597,
+    "conditional_core_per_board": {
+      "H": {
+        "D_5p8": [
+          8.542094321256165,
+          9.462430327648107,
+          9.765493578363659,
+          8.239031070540612
+        ],
+        "core_sigma_5p8": 0.9059506574279287
+      },
+      "V": {
+        "D_5p8": [
+          9.132126442406598,
+          8.76626041686896,
+          9.414679904785835,
+          8.483706954489719
+        ],
+        "core_sigma_5p8": 0.8891833808434404
+      }
+    }
+  },
+  "10_40": {
+    "rms_5p8": 0.040465434514870995,
+    "launch_sigma_5p8": 1.096068608644441,
+    "core_sigma_5p8": 0.9628207438162075,
+    "conditional_core_D_5p8": [
+      10.311610008076586,
+      11.549230328938044,
+      11.834334342569177,
+      10.026505994445458
+    ],
+    "eps_5p8": 3.4919517180760113,
+    "attenuation_dB_per_cm_5p8": 0.40804788758383653,
+    "e00": [
+      0.004527267102190451,
+      0.12949781129809226
+    ],
+    "e11": [
+      0.06994086595415679,
+      0.14001204271843065
+    ],
+    "t": [
+      -0.12974850023706588,
+      -1.0079149988343523
+    ],
+    "receiver": [
+      -0.1306091494532777,
+      0.0921187190273132
+    ],
+    "launch_S21_5p8_dB": 0.06992832667438652,
+    "launch_worst_case_gain_5p8_dB": 0.7967547950676916,
+    "launch_single_drive_total_5p8_dB": 0.17336829418730215,
+    "conditional_core_per_board": {
+      "H": {
+        "D_5p8": [
+          10.311610008076586,
+          11.549230328938044,
+          11.834334342569177,
+          10.026505994445458
+        ],
+        "core_sigma_5p8": 0.9628207438162075
+      },
+      "V": {
+        "D_5p8": [
+          10.961508388734917,
+          10.698631395055397,
+          11.321966692025725,
+          10.338173091764581
+        ],
+        "core_sigma_5p8": 0.9519490583132304
+      }
+    }
+  },
+  "40_90": {
+    "rms_5p8": 0.036378390591908276,
+    "launch_sigma_5p8": 1.1114898342785502,
+    "core_sigma_5p8": 0.9283753120095949,
+    "conditional_core_D_5p8": [
+      9.14862882726009,
+      9.902384305511,
+      10.247843963142028,
+      8.803169169629061
+    ],
+    "eps_5p8": 3.3947056844454404,
+    "attenuation_dB_per_cm_5p8": 0.4041880363237647,
+    "e00": [
+      -0.03398618933430384,
+      0.11882921957119032
+    ],
+    "e11": [
+      0.005158043261762288,
+      0.10067386143020794
+    ],
+    "t": [
+      -0.2660452835677462,
+      -0.992269888160784
+    ],
+    "receiver": [
+      -0.17711221698272392,
+      0.1338971303418517
+    ],
+    "launch_S21_5p8_dB": 0.11704352514397157,
+    "launch_worst_case_gain_5p8_dB": 0.9181098996400057,
+    "launch_single_drive_total_5p8_dB": 0.18114452781504542,
+    "conditional_core_per_board": {
+      "H": {
+        "D_5p8": [
+          9.14862882726009,
+          9.902384305511,
+          10.247843963142028,
+          8.803169169629061
+        ],
+        "core_sigma_5p8": 0.9283753120095949
+      },
+      "V": {
+        "D_5p8": [
+          9.320520128423318,
+          8.969830457924669,
+          9.611241868024857,
+          8.679108718323125
+        ],
+        "core_sigma_5p8": 0.9179568053988557
+      }
+    }
+  },
+  "source_sha256": {
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line10mm_direct.s2p": "2324b1a3423475fa04597b4aeba29dbbb9cbfc9e1d9aed1b186905d0ae549daf",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line10mm_direct_termA.s1p": "44eb94bd8a8c4d5a7bbf7db3aaa7d5d9a333bbce227116db1c8d6766d3f20208",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line10mm_reverse.s2p": "73cf93dd8e46016ae1b0a9c605a4262d599b7d1461157dcdff0fdafb8466dc97",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line10mm_reverse_termA.s1p": "dccfc4ac39459a79064ccbf39684076bea84b0ca81f6030037ea96a5d448aeee",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line40mm_direct.s2p": "46299b7d4aed101927602a7eba02c3756a0a510c5a6defdadabea59a7257af28",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line40mm_direct_termA.s1p": "ae6d6cec48b732a297476aff7fa9fab8a6a61f16b2efdda3528b185160d9479d",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line40mm_reverse.s2p": "50369ce393a6ec78c5a79515a791924b46083e0d80387a1f79cac38069ba6cb8",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line40mm_reverse_termA.s1p": "8c53b37bb22b1fe7d097b54878d0174dc8d6792c79fe92fba85130a3612bcd2a",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line90mm_direct.s2p": "dc6913162398ee94e9ba9f88b7f7b8e103ffc94c3cbdf98371a5dfe36344ff0d",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line90mm_direct_termA.s1p": "06425067c75bc03189847940266cd63f5e5845eca900d68dacc7bfe020a59e08",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line90mm_reverse.s2p": "d5827ea3723ef601253d0478a4fa41e1422c9a41e913d1e389c803963e08250b",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\H_Line90mm_reverse_termA.s1p": "1ba277e8ddf1e13e6ad52ab41050f93c2275918cf7c43f586722c9045149b75a",
+    "Notes\\FunRad\\Frontend\\Coupon\\measurements\\2026-12-13-remeasurements\\S11-load-A.s1p": "b36b7f35ed89fa50eda879c4295df489b49bfc4ceb36fbdc2f8c8d2b11c963ce",
+    "Notes\\FunRad\\Frontend\\Coupler\\assets\\deembedding\\couplers_2026_12_13\\H_network.npz": "4a4039ffe3b53b17e1f2114819b058e4917014477466e2b0911ba5d4ede17888",
+    "Notes\\FunRad\\Frontend\\Coupler\\assets\\deembedding\\couplers_2026_12_13\\V_network.npz": "aa40606285f8c42614fc23c0cc3a27d25e59632581b2a5783a8c3eae329aa8e3",
+    "Frontend\\emerge\\reports\\coupler_new_fixture.py": "2f82dcb0b551ca8c19ff1592f2b72cade308ba358b1b115cd5c622991d73ade2"
+  }
+}

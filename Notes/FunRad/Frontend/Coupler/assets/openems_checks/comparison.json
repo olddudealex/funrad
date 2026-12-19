@@ -1,0 +1,120 @@
+{
+  "line": {
+    "openems_Z_5p8": 48.45762549147541,
+    "old_Z_5p8": 79.9579288018742,
+    "emerge_Z_5p8": 47.92523738804803,
+    "openems_S11_5p8": -33.97833728793169,
+    "emerge_S11_5p8": -31.112566456857117,
+    "openems_S21_5p8": -0.4321344673067571,
+    "emerge_S21_5p8": -0.4403793741530146,
+    "openems_eps_eff_5p8": 3.4705851757519737,
+    "emerge_eps_eff_5p8": 3.459308296706922
+  },
+  "coupler_S1_5p8_dB": [
+    -32.87061719311727,
+    -0.3778928491712357,
+    -16.155805982652417,
+    -36.74128690709832
+  ],
+  "emerge_S1_5p8_dB": [
+    -40.330585492603475,
+    -0.46706326017202976,
+    -15.43509849596035,
+    -40.87517768568446
+  ],
+  "coupler_D_5p8_all_inputs": [
+    20.585480924445903,
+    20.49823150777852,
+    20.49823150777852,
+    20.5854809244459
+  ],
+  "coupler_D_target_min_all_inputs": [
+    19.63437936550587,
+    19.513434950614776,
+    19.513434950614773,
+    19.634379365505865
+  ],
+  "emerge_D_5p8": 25.440079189724113,
+  "run_minutes_P1_P2": [
+    21.522386846666148,
+    21.68257605333347
+  ],
+  "audit": {
+    "exact_rotation_verified": true,
+    "excited_ports": [
+      1,
+      2
+    ],
+    "rotated_ports": [
+      4,
+      3
+    ],
+    "max_incident_matrix_condition": 1.0522975279560094,
+    "max_reciprocity_error": 0.0043173040646872305,
+    "max_network_sigma": 0.983568438956067,
+    "reference_ohms": 50
+  },
+  "material": {
+    "simulation_bulk_er": 4.8,
+    "original_bulk_er": 4.4,
+    "model": [
+      {
+        "er": 4.4,
+        "Z0": 49.863469944496686,
+        "eps_eff": 3.1861474662064637
+      },
+      {
+        "er": 4.6,
+        "Z0": 48.9010533758527,
+        "eps_eff": 3.3127940580180057
+      },
+      {
+        "er": 4.8,
+        "Z0": 47.99275779042381,
+        "eps_eff": 3.439374400896365
+      },
+      {
+        "er": 5.0,
+        "Z0": 47.133656501012055,
+        "eps_eff": 3.56589542167209
+      }
+    ],
+    "measurements": {
+      "90": {
+        "eps_eff_mean": 3.450810594643233,
+        "eps_eff_direct_reverse": [
+          3.446596385924242,
+          3.4550248033622246
+        ],
+        "bulk_er_interpolated": 4.818077934681131,
+        "bulk_er_direct_reverse": [
+          4.811416261082305,
+          4.824739608279958
+        ]
+      },
+      "40": {
+        "eps_eff_mean": 3.5130844868351794,
+        "eps_eff_direct_reverse": [
+          3.5056830827068564,
+          3.5204858909635024
+        ],
+        "bulk_er_interpolated": 4.916518323179632,
+        "bulk_er_direct_reverse": [
+          4.904818442665006,
+          4.928218203694259
+        ]
+      }
+    },
+    "interpretation": "Inferred isotropic model value; not an independent absolute material measurement. Direct/reverse bands are repeated measurements, not confidence intervals.",
+    "source_sha256": {
+      "Frontend\\emerge\\half_wave\\material_screen.json": "a7596461a21ec47f41dca1b247ed1fd4d716ce886411bcc2da3891b5bed8d1f7",
+      "Notes\\FunRad\\Frontend\\Coupler\\assets\\deembedding\\remeasurements_2026_12_13\\metrics.json": "8eef14e47f60f65137546a1e9c737a45e096fab17b87517260c704f022a154fa",
+      "Frontend\\openems\\coupler\\material_evaluation.py": "17b4b97c0098b595b713f66402899c5022058558253444947ffc024e2ef4e45a"
+    }
+  },
+  "source_sha256": {
+    "Frontend\\openems\\coupler\\results\\coupler_closed_probe_20um\\network50.npz": "fac5e43c192af4efac288eee0be3e12690b523c73081fea58cf952cb9b195f6c",
+    "Frontend\\openems\\coupler\\results\\coupler_closed_probe_20um\\validation.json": "e10e497c339117c1ce9662cbe93cf2ed71e4c3c98f147254b7c2259bf2f00fa4",
+    "Frontend\\openems\\coupler\\validation_report.py": "c9f8e5da4869a040a68d24c40694b2951c823fb23570f3f585c943be4b9a37f6"
+  }
+}

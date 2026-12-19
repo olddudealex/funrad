@@ -10,6 +10,7 @@
 | Dielectric sensitivity, εr=4.2 / 4.5 / 4.8 | Worst loss 0.632 dB; worst S11 −14.49 dB across sampled cases |
 | L3 clearances | Worsen performance; retain L3 |
 | Revision B initial measurement set, report 11 | Worst terminated S11 −21.59 dB over 5.3–6.3 GHz; broadband worst −14.91 dB over 0.1–6.5 GHz |
+| One launch at 5.8 GHz, report 13 | S22 (e11) −14.2 dB measured, −13.8 dB in EMerge; phase differs by about 47° |
 | Revision B same-session line study, report 12 | 10 mm worst terminated S11 −22.2 dB; phase εeff 3.34 / 3.45 for 40/10 and 90/10 mm pairs |
 
 The first three rows are connector-inclusive model results. Revision B measurements now test the predicted improvement with the real connectors and solder joints.
@@ -30,6 +31,7 @@ The first three rows are connector-inclusive model results. Revision B measureme
 | 10 | [Dielectric sensitivity](10_DIELECTRIC_SENSITIVITY.md) | Test εr=4.2 / 4.5 / 4.8 with fixed geometry, loss tangent and mesh. |
 | 11 | [Revision B: simulation versus measurement](11_REVB_MEASUREMENT_COMPARISON.md) | Compare broad- and narrow-band S11/S21 with the selected simulations and revision A. |
 | 12 | [Line parameters and solder mask](12_LINE_PARAMETERS_AND_MASK.md) | Same-session line/mask measurements; compare εeff with the existing 2-D solver and 10 mm input impedance with saved 3-D FEM. |
+| 13 | [Launch S-parameters](13_LAUNCH_S_PARAMETERS.md) | S11, S22 (e11) and S21 of one launch: December measurement versus EMerge. |
 
 ## Original measurements
 

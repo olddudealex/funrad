@@ -1,0 +1,82 @@
+{
+  "10+40+90 mm": {
+    "D_5p8": 16.964988700862467,
+    "D_band_min": 13.284129712389516,
+    "D_band_max": 17.670113043675006,
+    "control_D_5p8": 13.110587967938072,
+    "core_rms_5p8": 0.01005660898996723,
+    "control_rms_5p8": 0.007922573845360693,
+    "launch_rms_5p8": 0.026751472160533765,
+    "control_launch_rms_5p8": 0.02010950019477326,
+    "max_launch_sigma": 1.0,
+    "max_core_sigma": 1.0000000000000002
+  },
+  "10+90 mm": {
+    "D_5p8": 18.775655616675703,
+    "D_band_min": 13.228473168800177,
+    "D_band_max": 19.255553037424043,
+    "control_D_5p8": 14.519701225676247,
+    "core_rms_5p8": 0.009114162360683227,
+    "control_rms_5p8": 0.007922573845360686,
+    "launch_rms_5p8": 0.017666163588040847,
+    "control_launch_rms_5p8": 0.00473074674414211,
+    "max_launch_sigma": 1.0000000000000002,
+    "max_core_sigma": 1.0000000000000002
+  },
+  "10+40 mm": {
+    "D_5p8": 16.923505298346086,
+    "D_band_min": 12.099742354095753,
+    "D_band_max": 18.918388290011023,
+    "control_D_5p8": 9.721934924327883,
+    "core_rms_5p8": 0.008675491783802414,
+    "control_rms_5p8": 0.007922573845360669,
+    "launch_rms_5p8": 0.02994927306630284,
+    "control_launch_rms_5p8": 0.01375433539810586,
+    "max_launch_sigma": 1.0000000000000002,
+    "max_core_sigma": 1.0
+  },
+  "40+90 mm": {
+    "D_5p8": 14.440118685275259,
+    "D_band_min": 13.144442192657255,
+    "D_band_max": 17.84538068721482,
+    "control_D_5p8": 12.291736799222573,
+    "core_rms_5p8": 0.012913269467099227,
+    "control_rms_5p8": 0.007922573845360782,
+    "launch_rms_5p8": 0.008817238259589006,
+    "control_launch_rms_5p8": 0.008416396809005614,
+    "max_launch_sigma": 1.0000000000000002,
+    "max_core_sigma": 1.0000000000000002
+  },
+  "phase_and_length": {
+    "core": {
+      "D_5p8": 16.964988700862467,
+      "D_band_min": 13.284129712389516,
+      "core_rms_5p8": 0.01005660898996723
+    },
+    "shorter_2p3mm": {
+      "D_5p8": 16.957683949154355,
+      "D_band_min": 13.28412969016908,
+      "core_rms_5p8": 0.009395609706313413
+    },
+    "longer_2p3mm": {
+      "D_5p8": 16.93758549337292,
+      "D_band_min": 13.309261248453646,
+      "core_rms_5p8": 0.010788982118942865
+    },
+    "reflection_only_minus60": {
+      "D_5p8": 19.951167108333053,
+      "D_band_min": 17.340825593275,
+      "core_rms_5p8": 0.013253938152407154
+    }
+  },
+  "reflection_only_max_fixture_sigma": 0.9562897183747542,
+  "frequency_points": 117,
+  "target_band_points": 31,
+  "pointwise_passivity_only": true,
+  "causality_enforced": false,
+  "provenance": {
+    "Frontend\\emerge\\reports\\coupler_passive_report.py": "02575955c4f7acb4dbbde86d22341876cc86611c013fdf951c07c808c558b87c",
+    "Frontend\\emerge\\reports\\coupler_passive.py": "64c4db482586ad89cdccf273af8dd81e28e9e2c326cdc94e2f19a7d2dda0efee",
+    "Frontend\\emerge\\reports\\coupler_passive_finish.py": "21e2c2429b21ae4fa657485009aaef54de1f09b2ef87c37e79654c61483196e5"
+  }
+}

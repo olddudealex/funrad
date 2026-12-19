@@ -23,9 +23,9 @@ Design notes, simulations and measurements for FunRad. The list below follows th
     - [[Frontend/Coupler/TX Coupler EM Method|TX Coupler EM Method]]
     - [[Frontend/Coupler/Quasi-static 2-D Solver|Quasi-static 2-D Solver]]
     - [[Frontend/Coupler/Coupler Simulation Catalogue|Coupler Simulation Catalogue]]
-    - [[Frontend/Coupler/Coupler Measurement Comparison|Coupler — measurements versus simulation]]
-    - [[Frontend/Coupler/Coupler Connector De-embedding|Coupler — connector de-embedding]]
+    - [[Frontend/Coupler/Coupler Connector De-embedding|Coupler — measured directivity and connector de-embedding]]
     - [[Frontend/Coupler/Half-wave Coupler Design|Half-wave coupler — new FR-4 design]]
+    - [[Frontend/Coupler/OpenEMS Coupler Cross-check|OpenEMS — independent solver check]]
   - **Coupon/**
     - [[Frontend/Coupon/index|PCB coupon overview]]
     - [[Frontend/Coupon/01_PCB_ONLY_RESULTS|01 — PCB-only model]]
@@ -40,6 +40,7 @@ Design notes, simulations and measurements for FunRad. The list below follows th
     - [[Frontend/Coupon/10_DIELECTRIC_SENSITIVITY|10 — Dielectric sensitivity]]
     - [[Frontend/Coupon/11_REVB_MEASUREMENT_COMPARISON|11 — Revision B: simulation versus measurement]]
     - [[Frontend/Coupon/12_LINE_PARAMETERS_AND_MASK|12 — Line parameters and solder mask]]
+    - [[Frontend/Coupon/13_LAUNCH_S_PARAMETERS|13 — Launch S-parameters: measured versus EMerge]]
 - **Antenna/**
   - [[Antenna/Antenna Rev.A|Antenna Rev.A]]
   - [[Antenna/Antenna Rev.A S11 parameters|Antenna Rev.A S11 parameters]]

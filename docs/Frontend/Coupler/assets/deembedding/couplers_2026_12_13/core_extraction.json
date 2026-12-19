@@ -1,0 +1,613 @@
+{
+  "launch": {
+    "all": {
+      "S11_dB": -17.392458268987568,
+      "S22_dB": -14.179216635010633,
+      "S21_dB": 0.11675706476081328,
+      "S22_band_dB": [
+        -15.797274040832221,
+        -14.011925875247018
+      ],
+      "S11_deg": 110.9180750037094,
+      "S22_deg": 67.33369401760098,
+      "rms_5p8": 0.027379385120546922,
+      "rms_median": 0.023227587225788736
+    },
+    "10_90": {
+      "S11_dB": -19.235380506936572,
+      "S22_dB": -14.180304845992698,
+      "S21_dB": 0.16438055722325026,
+      "S22_band_dB": [
+        -15.679642346221472,
+        -13.620733271347811
+      ],
+      "S11_deg": 113.19092981528311,
+      "S22_deg": 76.41647949917052,
+      "rms_5p8": 0.01593421878413946,
+      "rms_median": 0.015703030407310695
+    },
+    "10_40": {
+      "S11_dB": -15.86655885302986,
+      "S22_dB": -12.284114317959611,
+      "S21_dB": 0.27410823052156047,
+      "S22_band_dB": [
+        -13.729797375126179,
+        -10.086924322342457
+      ],
+      "S11_deg": 111.53951836995199,
+      "S22_deg": 71.41648713671647,
+      "rms_5p8": 0.024085000765221815,
+      "rms_median": 0.021733270405182813
+    },
+    "40_90": {
+      "S11_dB": -17.84859956664957,
+      "S22_dB": -16.117598304445792,
+      "S21_dB": -0.22776135483114426,
+      "S22_band_dB": [
+        -17.490913809929005,
+        -15.929805520648028
+      ],
+      "S11_deg": 116.22573674946891,
+      "S22_deg": 54.63920038269116,
+      "rms_5p8": 0.021261649954182452,
+      "rms_median": 0.01907351035513476
+    }
+  },
+  "boards": {
+    "H": {
+      "connector_D_5p8": [
+        9.442707028587161,
+        9.702460418794956,
+        10.02448271867122,
+        9.120684728710899
+      ],
+      "loadB_5p8": [
+        0.10651111449997348,
+        14.618045905711817
+      ],
+      "receiver_5p8": [
+        0.07259289007823057,
+        161.29470287502227
+      ],
+      "rms_5p8": 0.008286394724231268,
+      "core": {
+        "all": {
+          "D_5p8": [
+            9.214584267653972,
+            10.212701020305644,
+            10.528976724327082,
+            8.898308563632536
+          ],
+          "D_band_min": [
+            8.794506807373672,
+            9.538159134548357,
+            9.966453043916287,
+            8.38653561848652
+          ],
+          "D_band_median": [
+            9.167626285077755,
+            10.139531272504854,
+            10.528976724327082,
+            8.796620022438624
+          ],
+          "S_P1_dB": [
+            -23.27660216374138,
+            -1.0704238466164067,
+            -15.752115798822555,
+            -24.966700066476527
+          ]
+        },
+        "10_90": {
+          "D_5p8": [
+            8.512199051996223,
+            9.343831099087716,
+            9.684167837458789,
+            8.171862313625148
+          ],
+          "D_band_min": [
+            7.3754548448631905,
+            7.795471032081004,
+            8.246491435716727,
+            6.942374352839657
+          ],
+          "D_band_median": [
+            8.218610160964396,
+            9.09508953701837,
+            9.487686451200716,
+            7.821626658844362
+          ],
+          "S_P1_dB": [
+            -20.37129631303534,
+            -1.2826417721444672,
+            -15.856028494335032,
+            -24.368227546331255
+          ]
+        },
+        "10_40": {
+          "D_5p8": [
+            8.399865046227877,
+            9.315466224653104,
+            9.622607804532368,
+            8.092723466348613
+          ],
+          "D_band_min": [
+            6.7403036134753,
+            7.37029546492743,
+            7.70462162518778,
+            6.405977453214955
+          ],
+          "D_band_median": [
+            8.433729952117103,
+            9.315466224653104,
+            9.649657451195138,
+            8.094124632090097
+          ],
+          "S_P1_dB": [
+            -22.185438500557147,
+            -0.6896308657040267,
+            -15.250614391337134,
+            -23.65047943756501
+          ]
+        },
+        "40_90": {
+          "D_5p8": [
+            10.214176931471862,
+            11.36186682925783,
+            11.670554453611526,
+            9.905489307118165
+          ],
+          "D_band_min": [
+            9.9434546787279,
+            11.000546779526413,
+            11.373103378893735,
+            9.531878182570136
+          ],
+          "D_band_median": [
+            10.254342333077645,
+            11.491361666772061,
+            11.822454750698808,
+            9.933297847886006
+          ],
+          "S_P1_dB": [
+            -20.62997982281678,
+            -0.8417819433455362,
+            -15.657002469279739,
+            -25.8711794007516
+          ]
+        }
+      },
+      "raw_D_5p8": [
+        9.322064369937923,
+        9.674980213789258,
+        9.818722842938442,
+        8.833857542564612
+      ],
+      "split": [
+        {
+          "constant": 0.18214205224702815,
+          "constant_deg": 168.42150031462768,
+          "constant_D": 14.791795488228807,
+          "constant_range": [
+            0.1786373965226331,
+            0.20227455537416572
+          ],
+          "echo_5p8": 0.22388908127151608,
+          "rms": 0.033182625117486965
+        },
+        {
+          "constant": 0.1853903250283528,
+          "constant_deg": 176.38083601306667,
+          "constant_D": 14.638258682841919,
+          "constant_range": [
+            0.1853903250283528,
+            0.19655193061442366
+          ],
+          "echo_5p8": 0.24651865160943306,
+          "rms": 0.03567573203349642
+        },
+        {
+          "constant": 0.18429569052515868,
+          "constant_deg": 159.77542202909822,
+          "constant_D": 14.689696399582209,
+          "constant_range": [
+            0.18429569052515868,
+            0.2244906411415734
+          ],
+          "echo_5p8": 0.2447102397122633,
+          "rms": 0.037698747069987465
+        },
+        {
+          "constant": 0.17975268935152391,
+          "constant_deg": -177.54530441962999,
+          "constant_D": 14.906492064877735,
+          "constant_range": [
+            0.1750258924031821,
+            0.20305290579266708
+          ],
+          "echo_5p8": 0.24399647170567662,
+          "rms": 0.028879042200414907
+        }
+      ]
+    },
+    "V": {
+      "connector_D_5p8": [
+        9.081883001150764,
+        8.693223293117853,
+        9.296527166449547,
+        8.47857912781907
+      ],
+      "loadB_5p8": [
+        0.12184246937381651,
+        16.3370889272407
+      ],
+      "receiver_5p8": [
+        0.09121913775632084,
+        162.8789855787998
+      ],
+      "rms_5p8": 0.002962574499527399,
+      "core": {
+        "all": {
+          "D_5p8": [
+            9.961866020728149,
+            9.615236282532504,
+            10.266264479551776,
+            9.31083782370888
+          ],
+          "D_band_min": [
+            9.516761373000652,
+            8.892202002424082,
+            9.449138193467594,
+            8.959825181957143
+          ],
+          "D_band_median": [
+            9.960098636556086,
+            9.615236282532504,
+            10.196471331776976,
+            9.317976728741154
+          ],
+          "S_P1_dB": [
+            -29.799407909680873,
+            -1.171656638429701,
+            -15.294455307174914,
+            -25.256321327903063
+          ]
+        },
+        "10_90": {
+          "D_5p8": [
+            9.125272050082895,
+            8.73568785832077,
+            9.39949900342349,
+            8.461460904980168
+          ],
+          "D_band_min": [
+            7.796920550346323,
+            7.202440377238156,
+            7.715526059124308,
+            7.283834868460172
+          ],
+          "D_band_median": [
+            9.122529308380564,
+            8.73568785832077,
+            9.26781039647709,
+            8.469003621767374
+          ],
+          "S_P1_dB": [
+            -24.3157906878563,
+            -1.374737732249456,
+            -15.433287945463238,
+            -24.558559995546133
+          ]
+        },
+        "10_40": {
+          "D_5p8": [
+            9.219593394352493,
+            8.830288997162864,
+            9.491273887573572,
+            8.558608503941782
+          ],
+          "D_band_min": [
+            7.407727560358154,
+            6.852971810585032,
+            7.453965918325675,
+            6.807017907355718
+          ],
+          "D_band_median": [
+            9.219593394352493,
+            8.830288997162864,
+            9.491273887573572,
+            8.558608503941782
+          ],
+          "S_P1_dB": [
+            -23.557324763478235,
+            -0.7951516033462371,
+            -14.764959819192661,
+            -23.984553213545155
+          ]
+        },
+        "40_90": {
+          "D_5p8": [
+            10.944435622199643,
+            10.653427844734612,
+            11.289295665827915,
+            10.30856780110634
+          ],
+          "D_band_min": [
+            10.742542541603818,
+            10.231859998866925,
+            10.799509000450254,
+            10.08832389823209
+          ],
+          "D_band_median": [
+            11.007550196284928,
+            10.71709441127107,
+            11.310542343160527,
+            10.405125367666042
+          ],
+          "S_P1_dB": [
+            -25.772168309353084,
+            -0.9433494265645468,
+            -15.201727276988164,
+            -26.146162899187807
+          ]
+        }
+      },
+      "raw_D_5p8": [
+        8.918553707762166,
+        8.667135144494274,
+        9.257956017472521,
+        8.413818752689837
+      ],
+      "split": [
+        {
+          "constant": 0.1682682259857474,
+          "constant_deg": -161.27888360771988,
+          "constant_D": 15.479957678324483,
+          "constant_range": [
+            0.14376632105118708,
+            0.20432885911814838
+          ],
+          "echo_5p8": 0.1777617683430599,
+          "rms": 0.03963586059010972
+        },
+        {
+          "constant": 0.19518614706143136,
+          "constant_deg": -156.63191609797013,
+          "constant_D": 14.19102017480756,
+          "constant_range": [
+            0.1677644116033735,
+            0.208434822669314
+          ],
+          "echo_5p8": 0.1778206644287457,
+          "rms": 0.032025120760128825
+        },
+        {
+          "constant": 0.17963460231189013,
+          "constant_deg": -164.96642341107358,
+          "constant_D": 14.91220006321073,
+          "constant_range": [
+            0.1552726214303343,
+            0.1927051985143606
+          ],
+          "echo_5p8": 0.18601581302568132,
+          "rms": 0.026038861815071153
+        },
+        {
+          "constant": 0.18689424516488592,
+          "constant_deg": -152.65421235331647,
+          "constant_D": 14.568081423639295,
+          "constant_range": [
+            0.1483736879813198,
+            0.21115213684141457
+          ],
+          "echo_5p8": 0.17406069448492437,
+          "rms": 0.044454032485232844
+        }
+      ]
+    }
+  },
+  "phase_test": {
+    "H measured": {
+      "D_5p8": [
+        9.214584267653972,
+        10.212701020305644,
+        10.528976724327082,
+        8.898308563632536
+      ],
+      "mean_ratio": 0.27612519708535227,
+      "scatter": 0.10902362704461419
+    },
+    "H emerge_+0deg": {
+      "D_5p8": [
+        16.57514307056387,
+        20.03792077399132,
+        20.28292616518592,
+        16.33013767936927
+      ],
+      "mean_ratio": 0.12798898174306192,
+      "scatter": 0.08659968008397587
+    },
+    "H emerge_+10deg": {
+      "D_5p8": [
+        14.204365423636272,
+        16.61647120429148,
+        16.872434891420287,
+        13.948401736507467
+      ],
+      "mean_ratio": 0.1682425027088408,
+      "scatter": 0.06252736778256217
+    },
+    "H emerge_+20deg": {
+      "D_5p8": [
+        12.384588691012716,
+        14.198588951539211,
+        14.46545305243967,
+        12.117724590112253
+      ],
+      "mean_ratio": 0.2079474184247863,
+      "scatter": 0.0464620095308974
+    },
+    "H emerge_+30deg": {
+      "D_5p8": [
+        10.948557461036243,
+        12.376288176490576,
+        12.656404043648969,
+        10.668441593877848
+      ],
+      "mean_ratio": 0.24624777560649522,
+      "scatter": 0.04640808072949234
+    },
+    "H emerge_+40deg": {
+      "D_5p8": [
+        9.79072473910018,
+        10.941736357647432,
+        11.239463581039477,
+        9.49299751570814
+      ],
+      "mean_ratio": 0.28264816363141454,
+      "scatter": 0.06110271706004033
+    },
+    "H emerge_+50deg": {
+      "D_5p8": [
+        8.841562413934849,
+        9.776717938405756,
+        10.097747592863465,
+        8.520532759477142
+      ],
+      "mean_ratio": 0.3168117043747115,
+      "scatter": 0.08181682839316351
+    },
+    "V measured": {
+      "D_5p8": [
+        9.961866020728149,
+        9.615236282532504,
+        10.266264479551776,
+        9.31083782370888
+      ],
+      "mean_ratio": 0.2568154359944224,
+      "scatter": 0.1293343247768838
+    },
+    "V emerge_+0deg": {
+      "D_5p8": [
+        18.596189882009043,
+        18.89764806012625,
+        19.467884037886225,
+        18.025953904249064
+      ],
+      "mean_ratio": 0.10294611569026119,
+      "scatter": 0.07068360852058536
+    },
+    "V emerge_+10deg": {
+      "D_5p8": [
+        15.868477182459825,
+        15.905125054300981,
+        16.495875542584937,
+        15.277726694175865
+      ],
+      "mean_ratio": 0.1448928288728085,
+      "scatter": 0.05340802137015948
+    },
+    "V emerge_+20deg": {
+      "D_5p8": [
+        13.72930151337984,
+        13.60267495163044,
+        14.211854154297942,
+        13.120122310712343
+      ],
+      "mean_ratio": 0.18603152521700805,
+      "scatter": 0.05091481088324356
+    },
+    "V emerge_+30deg": {
+      "D_5p8": [
+        12.043198048149039,
+        11.809696742917488,
+        12.435632513008587,
+        11.417262278057937
+      ],
+      "mean_ratio": 0.2257334112813448,
+      "scatter": 0.06381424021745895
+    },
+    "V emerge_+40deg": {
+      "D_5p8": [
+        10.685728522049741,
+        10.37616260126228,
+        11.017771429437206,
+        10.044119693874814
+      ],
+      "mean_ratio": 0.2636147306182573,
+      "scatter": 0.08408711849530016
+    },
+    "V emerge_+50deg": {
+      "D_5p8": [
+        9.569969194620327,
+        9.202223903885496,
+        9.85905000491324,
+        8.913143093592586
+      ],
+      "mean_ratio": 0.2993844877793853,
+      "scatter": 0.10641450470849319
+    }
+  },
+  "load_check_receiver_minus_A_5p8": {
+    "10 mm direct": 0.10094866484123112,
+    "10 mm reverse": 0.11409674415800253,
+    "40 mm direct": 0.5005224729964429,
+    "40 mm reverse": 0.09734146757695597,
+    "90 mm direct": 0.10401764947767048,
+    "90 mm reverse": 0.10022586955688782
+  },
+  "excluded": "H_Line40mm_direct_termA.s1p",
+  "source_sha256": {
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_01_IN1_RX2_A3_B4.s2p": "acd3f9898b8b581960532e927ba9b6a0c84552a8d3569d91e683af454aac86bc",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_02_IN2_RX1_A3_B4.s2p": "1c1286505d4bde05f5616534561ace20ece5729ffbfa9d34ef08522e511507d1",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_03_IN1_RX3_A2_B4.s2p": "fb27c0e0e161c10255bf2cc6582d11353be3471013876a10b945c73b50bf4b65",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_04_IN3_RX1_A2_B4.s2p": "f15c01ef8fadc6429cd5bfc52883376cfda4f36c98d430442b3ba5bc2916ed6b",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_05_IN1_RX4_A2_B3.s2p": "51a7991e9d397167698ee3106d34b7f5c16baafc1d37032145a747096c34c276",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_06_IN4_RX1_A2_B3.s2p": "913298732cdced894fc937cdb3410fac7aa4ade5b332bf2bfe97cc076da909f2",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_07_IN2_RX3_A1_B4.s2p": "3eeb7bf5e9c40915270e99a2dc91f4bdaf29f5358dbf59ca22e3b2cb6a59c52c",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_08_IN3_RX2_A1_B4.s2p": "3f6a650d0a5f51d5f7be23f6fcdd75b9af5d5e9b98bf6702d757b374b593fb32",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_09_IN2_RX4_A1_B3.s2p": "265875ca23e0a5d47820f6d65381d480cf388e37e3366a40b6f696032b476b4d",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_10_IN4_RX2_A1_B3.s2p": "67b4c41f0935e7bb2b42983ba81da535b6cd72b978725c3758dbd34759b819b7",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_11_IN3_RX4_A1_B2.s2p": "8c02219c81637b21fbe011a80b174a3c7f09f85dcf4b60a12af5406c3485153f",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_12_IN4_RX3_A1_B2.s2p": "36188a11e092cbf0bb763470d0a9373bf37fb04abb5102b2b59b85126742c1ab",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_13_IN1_RX4_A3_B2.s2p": "b6426205c3549b418aab1b56de3436805c5ed0878cd18187ca2223797d2185f5",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_14_IN4_RX1_A3_B2.s2p": "e2660396085e63087bf237a3e7be2db82b04008440d4a62c38f21e3cc0ff16b5",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_15_IN2_RX3_A4_B1.s2p": "3a97fe5f0d18257a73d1996c08709ab52d5674f18f964e495a5df111b1bc584e",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_16_IN3_RX2_A4_B1.s2p": "684e72fa904cea254676d707f2ffdf0e01757cae33454dcdc96ca64e697f807a",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line10mm_direct.s2p": "2324b1a3423475fa04597b4aeba29dbbb9cbfc9e1d9aed1b186905d0ae549daf",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line10mm_direct_termA.s1p": "44eb94bd8a8c4d5a7bbf7db3aaa7d5d9a333bbce227116db1c8d6766d3f20208",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line10mm_reverse.s2p": "73cf93dd8e46016ae1b0a9c605a4262d599b7d1461157dcdff0fdafb8466dc97",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line10mm_reverse_termA.s1p": "dccfc4ac39459a79064ccbf39684076bea84b0ca81f6030037ea96a5d448aeee",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line40mm_direct.s2p": "46299b7d4aed101927602a7eba02c3756a0a510c5a6defdadabea59a7257af28",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line40mm_direct_termA.s1p": "ae6d6cec48b732a297476aff7fa9fab8a6a61f16b2efdda3528b185160d9479d",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line40mm_reverse.s2p": "50369ce393a6ec78c5a79515a791924b46083e0d80387a1f79cac38069ba6cb8",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line40mm_reverse_termA.s1p": "8c53b37bb22b1fe7d097b54878d0174dc8d6792c79fe92fba85130a3612bcd2a",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line90mm_direct.s2p": "dc6913162398ee94e9ba9f88b7f7b8e103ffc94c3cbdf98371a5dfe36344ff0d",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line90mm_direct_termA.s1p": "06425067c75bc03189847940266cd63f5e5845eca900d68dacc7bfe020a59e08",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line90mm_reverse.s2p": "d5827ea3723ef601253d0478a4fa41e1422c9a41e913d1e389c803963e08250b",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/H_Line90mm_reverse_termA.s1p": "1ba277e8ddf1e13e6ad52ab41050f93c2275918cf7c43f586722c9045149b75a",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/S11-load-A.s1p": "b36b7f35ed89fa50eda879c4295df489b49bfc4ceb36fbdc2f8c8d2b11c963ce",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/S11-load-B.s1p": "f18e9f600dd707ab654cadbb6856c1f01fd39e41d2649e9c20e9f7148ce16456",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_01_IN1_RX2_A3_B4.s2p": "1bde8a279ac10d2367253326a2b9210a2d90df78893605db9e9603994e6938ce",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_02_IN2_RX1_A3_B4.s2p": "1057e4aabf72c2034600494d0d696b82bcb94dd1c744df712f024eb48d594a7c",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_03_IN1_RX3_A2_B4.s2p": "8a84cc5a9f7194d83cb339716567318425939df5de86f1348d2c33dab180342f",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_04_IN3_RX1_A2_B4.s2p": "abf7277a59158482b7fbbfb393ee87f0f20f8484fc1558519927d9b259e74922",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_05_IN1_RX4_A2_B3.s2p": "aba715f0e20c9b801e4a28c52684d298c134c18147ac881a466798d30ef1c396",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_06_IN4_RX1_A2_B3.s2p": "0405dae5e65c679937902b517819c578b940c51aa3655ecacb217989ca2568f1",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_07_IN2_RX3_A1_B4.s2p": "5e1393e176398f7771c27c3b3adf027e032a0e2bf2df74aeba7ef1cef596409f",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_08_IN3_RX2_A1_B4.s2p": "ab6193ce90f42fb421e17be8add120655728622243a79cb130839b7be59c918c",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_09_IN2_RX4_A1_B3.s2p": "5c6e1091fd056ad3dde26e8806d2c51f04b3c4e6f8e20f4472920966f99ecf4e",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_10_IN4_RX2_A1_B3.s2p": "9b1057fe03389e63ef5fb9a4c5c0a7419860f88c3eaed5c818d94f3c4169b916",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_11_IN3_RX4_A1_B2.s2p": "cbb390a6c07b3086b29dbcad2575dae872a16ef5337b4512175cc8038372d0e6",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_12_IN4_RX3_A1_B2.s2p": "02c13ead91af0a02bb72610b114bc15d29f4a6d01ac1a7121929f6148f6e57ae",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_13_IN1_RX4_A3_B2.s2p": "1d81218cfb4794dfd5363c67b85905b413367ed99b2323d3befb47252ab82f2f",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_14_IN4_RX1_A3_B2.s2p": "44efc957c26a8222e433246bc693118005d32e64aedab5f884b7f3b41ad97be4",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_15_IN2_RX3_A4_B1.s2p": "7e56531a8db746b13b7d65240a66e9642325865c690708a260d04df1673fbb53",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_16_IN3_RX2_A4_B1.s2p": "4630e50fc9df99a21dfad2c8605d126a0307595b39ba1328b7e39d66c2916961",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_Line90mm_direct.s2p": "8fc1e74261340ee9118b5e85ebc7d4bf5716119026d5e6411adacf28be502377",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_Line90mm_direct_termA.s1p": "c8703f413d5299e693686b523cb86e1c3e6c7910228a827a3fd234bccef7be43",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_Line90mm_reverse.s2p": "e3a506ed76db978ca9cdefb1ae7ccd0e4504dd67e00cae81b0349069c81033ef",
+    "Notes/FunRad/Frontend/Coupon/measurements/2026-12-13-remeasurements/V_Line90mm_reverse_termA.s1p": "ebd46f61e70e98530648aeb206d2e5f490ce6556c6c5dd4380ed5e3141718683",
+    "Frontend/emerge/reports/coupler_core.py": "c6725bfc75a23f685fec60f1b5640118466918b70dbdd38236d69fe3153eef41",
+    "Notes/FunRad/Frontend/Coupler/assets/deembedding/couplers_2026_12_13/line_fixture_diagnostic.npz": "8116d5267584803481c102412c3ca3950f9c1565d1fcf87ba1b84a68041f2f6f"
+  }
+}

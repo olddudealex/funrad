@@ -1,0 +1,60 @@
+{
+  "open_old": {
+    "S1_5p8_dB": [
+      -32.87061719311727,
+      -0.3778928491712357,
+      -16.155805982652417,
+      -36.74128690709832
+    ],
+    "D_5p8_dB": 20.585480924445903,
+    "D_min_target_dB": 19.63437936550587,
+    "D_slope_dB_per_GHz": -12.80381868203407
+  },
+  "open_matched": {
+    "S1_5p8_dB": [
+      -31.80987175910472,
+      -0.38258213759951537,
+      -16.12767540164312,
+      -34.778898980840005
+    ],
+    "D_5p8_dB": 18.651223579196884,
+    "D_min_target_dB": 17.853205364638054,
+    "D_slope_dB_per_GHz": -10.639925515017032
+  },
+  "em_old": {
+    "S1_5p8_dB": [
+      -40.330585492603475,
+      -0.46706326017202976,
+      -15.43509849596035,
+      -40.87517768568446
+    ],
+    "D_5p8_dB": 25.440079189724113,
+    "D_min_target_dB": 25.023538014641996,
+    "D_slope_dB_per_GHz": 5.219411596785878
+  },
+  "em_matched": {
+    "S1_5p8_dB": [
+      -41.721239778385446,
+      -0.392637110222155,
+      -15.287644598808685,
+      -39.14279826740278
+    ],
+    "D_5p8_dB": 23.8551536685941,
+    "D_min_target_dB": 23.63726957625932,
+    "D_slope_dB_per_GHz": 2.580470369978958
+  },
+  "audit": {
+    "max_condition": 1.0653467199635362,
+    "max_reciprocity_error": 0.0018171743493854754,
+    "max_network_sigma": 0.9829423397229182,
+    "exact_rotation_verified": true
+  },
+  "dielectric_conductivity_S_per_m": 0.030976177543668715,
+  "source_sha256": {
+    "Frontend\\openems\\coupler\\results\\coupler_closed_probe_20um\\network50.npz": "fac5e43c192af4efac288eee0be3e12690b523c73081fea58cf952cb9b195f6c",
+    "Frontend\\openems\\coupler\\results\\coupler_boxed_PEC_20um\\network50.npz": "5ef7aa53d583bbf97515b913d3d00b8b553d266d355723c06eb4b96d210cf004",
+    "Frontend\\emerge\\half_wave\\results\\comb_er4p8_wave\\corvid_11pt.npz": "3a2e4474067b67ba45b49f4263bc69f5e590916e4fa02798d0de7b0026ac0658",
+    "Frontend\\emerge\\half_wave\\results\\openems_box_PEC_conductive_FR4\\reference.npz": "503d85ddd5df5c2e562741a818fcbcce73c1f6d81f354d5700a12a066350d0f4",
+    "Frontend\\openems\\coupler\\matched_report.py": "68eb40174efa4efe4dcf2af524df83874ae33be071582b2e2aa89ff981f998cb"
+  }
+}

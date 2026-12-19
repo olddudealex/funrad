@@ -1,0 +1,17 @@
+{
+  "main_range_variants": [
+    "Nominal: 10+40+90 mm lines",
+    "Lines 10+90 mm only",
+    "Lines 10+40 mm only",
+    "Lines 40+90 mm only"
+  ],
+  "artificial_variants": [
+    "Launch reflections removed",
+    "Launch reflections \u00d71.5",
+    "Core-side reflection phase +60\u00b0",
+    "Core-side reflection phase \u221260\u00b0"
+  ],
+  "main_range": "Pointwise min/max over first four complex extractions, converted to dB",
+  "additional_EM_solves": 0,
+  "additional_fits": 0
+}

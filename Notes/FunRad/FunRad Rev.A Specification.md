@@ -8,27 +8,27 @@ The executable block configuration is maintained in `Simulation/configs/FunRad.R
 
 FunRad is a compact 5.8 GHz FMCW radar intended to detect and range simple targets. The current reference cases are chosen to exercise both ends of the dynamic range; they are not yet formal detection guarantees.
 
-| Requirement | Current definition | Status |
-| --- | --- | --- |
-| Minimum reference range | 1 m | Provisional |
-| Maximum reference range | 150 m | Provisional |
-| Reference target RCS | 0 dBsm and -10 dBsm | Chosen for analysis |
-| Detection criterion | Not yet defined as probability of detection / false alarm | <span style="color:red">Open</span> |
-| Number of simultaneous RX channels | Hardware concept shows four | <span style="color:red">Open</span> |
+| Requirement                        | Current definition                                        | Status                              |
+| ---------------------------------- | --------------------------------------------------------- | ----------------------------------- |
+| Minimum reference range            | 1 m                                                       | Provisional                         |
+| Maximum reference range            | 45m (0dBsm), 85m (10dBsm)                                 | Provisional                         |
+| Reference target RCS               | -10 dBsm, 0dBsm, 10 dBsm                                  | Chosen for analysis                 |
+| Detection criterion                | Not yet defined as probability of detection / false alarm | <span style="color:red">Open</span> |
+| Number of simultaneous RX channels | 4                                                         | Chosen                              |
 
 ## Waveform and RF
 
-| Parameter | Current value | Status |
-| --- | ---: | --- |
-| Carrier frequency, $f_c$ | 5.8 GHz | Chosen |
-| Usable sweep bandwidth, $B$ | 150 MHz | Provisional |
-| Ramp duration, $T_{ramp}$ | 1 ms | Provisional |
-| Waveform | Sawtooth in the current simulator configuration | Provisional |
-| Ramp reset / settling time | — | <span style="color:red">Open</span> |
-| VCO output | 2 dBm nominal | Provisional |
-| TX antenna gain | 12 dBi | Provisional |
-| RX antenna gain | 12 dBi | Provisional |
-| PCB, connector, radome, and polarization losses | — | <span style="color:red">Open</span> |
+| Parameter                                       |                                   Current value | Status                              |
+| ----------------------------------------------- | ----------------------------------------------: | ----------------------------------- |
+| Carrier frequency, $f_c$                        |                                         5.8 GHz | Chosen                              |
+| Usable sweep bandwidth, $B$                     |                                         150 MHz | Provisional                         |
+| Ramp duration, $T_{ramp}$                       |                                            1 ms | Provisional                         |
+| Waveform                                        | Sawtooth in the current simulator configuration | Provisional                         |
+| Ramp reset / settling time                      |                                               — | <span style="color:red">Open</span> |
+| VCO output                                      |                                   2 dBm nominal | Provisional                         |
+| TX antenna gain                                 |                                          12 dBi | Provisional                         |
+| RX antenna gain                                 |                                          12 dBi | Provisional                         |
+| PCB, connector, radome, and polarization losses |                                               — | <span style="color:red">Open</span> |
 
 The nominal free-space range resolution for a complete linear sweep is
 
@@ -74,12 +74,14 @@ The following four cases should become golden cross-checks shared by the workboo
 
 | Case | Range | RCS | TX attenuation | Expected checkpoints |
 | --- | ---: | ---: | ---: | --- |
-| Close / large | 1 m | 0 dBsm | To be selected | RX antenna, LNA, mixer, FDA, ADC, FFT bin |
-| Close / small | 1 m | -10 dBsm | To be selected | Same checkpoints |
-| Far / large | 150 m | 0 dBsm | To be selected | Same checkpoints |
-| Far / small | 150 m | -10 dBsm | To be selected | Same checkpoints |
+| Close / large | 1 m | 0 dBsm | 33 dB | RX antenna, LNA, mixer, FDA, ADC, FFT bin |
+| Close / small | 1 m | -10 dBsm | 33 dB | Same checkpoints |
+| Far / 0 dBsm | 45 m | 0 dBsm | 16 dB | Same checkpoints |
+| Far / +10 dBsm | 85 m | +10 dBsm | 16 dB | Same checkpoints |
 
-<span style="color:red">The expected numerical checkpoint values are not frozen yet. First reconcile the recently corrected antenna/noise model with the workbook, then store the agreed values here.</span>
+The current cases supersede the old 150 m examples. Software regression checkpoint values are frozen for the engine 1.1 conventions; independent workbook qualification must be repeated after the ADC/FFT corrections. See [[Simulation Tolerances and Reporting]] for provisional component bounds and [[Generated/FunRad Rev.A Results]] for the generated HTML/Markdown report bundle.
+
+The current 1024-sample observation at 3.5 MS/s covers 43.886 MHz and gives approximately 3.416 m nominal physical resolution. The approximately 1 m full-sweep figure above requires acquiring the full usable sweep. ADC quantization uses ideal Δ/√12 with a 0.5 mV LSB at the provisional 8.192 V span. Hardware common-mode, settling, overload and SINAD remain open.
 
 ## Mechanical and implementation constraints
 

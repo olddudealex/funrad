@@ -1,0 +1,312 @@
+{
+  "H": {
+    "raw_D_5p8": [
+      9.114997386246241,
+      9.853465754763121,
+      10.006519100732223,
+      8.559917266398863
+    ],
+    "corrected_connector_D_5p8": [
+      10.412185843472859,
+      10.921260921301226,
+      11.221671194902303,
+      10.111775569871781
+    ],
+    "raw_D_target_min_per_input": [
+      9.017247304434168,
+      9.37246092186102,
+      9.800371689152804,
+      8.392642463565085
+    ],
+    "corrected_D_target_min_per_input": [
+      10.01508257809262,
+      10.624504604349301,
+      11.044045388797247,
+      9.557946776384838
+    ],
+    "through_5p8": [
+      -3.142954376189642,
+      -3.231354229934455,
+      -2.99561187296172,
+      -3.0043061633859303
+    ],
+    "coupling_5p8": [
+      -17.912437251835687,
+      -18.44274815898347,
+      -18.287671882891516,
+      -18.504239538085663
+    ],
+    "isolation_5p8": [
+      -27.027434638081928,
+      -28.29621391374659,
+      -28.29419098362374,
+      -27.064156804484526
+    ],
+    "corrected_coupling_5p8": [
+      -18.23133368162335,
+      -18.531743955224428,
+      -18.23133368162335,
+      -18.531743955224428
+    ],
+    "corrected_isolation_5p8": [
+      -28.64351952509621,
+      -29.453004876525654,
+      -29.453004876525654,
+      -28.64351952509621
+    ],
+    "swap_isolation_change_5p8": [
+      -0.41761661668254035,
+      -0.5550994496908714,
+      0.35489357010080624,
+      0.37262165887873877
+    ],
+    "swap_max_abs_target": 0.638128930976869,
+    "reciprocity_max_abs_target_dB": 0.4927612507679804,
+    "reciprocity_phase_max_abs_target_deg": 5.941734374106808,
+    "holdout_S21_max_abs_target_dB": 0.43203394214686597,
+    "holdout_S21_median_abs_target_dB": 0.23033200026388023,
+    "holdout_S21_max_abs_target_phase_deg": 7.603644801156578,
+    "holdout_S11_complex_rms_target": 0.035336973681503896,
+    "all_S11_complex_rms_target": 0.022187257605717638,
+    "all_S21_complex_rms_target": 0.0031990583237716157,
+    "receiver_5p8": [
+      -0.0958803228044786,
+      0.04564596648091392
+    ],
+    "receiver_S11_5p8_dB": -19.478221881250352,
+    "network_sigma_max_target": 0.9990424322174191,
+    "network_sigma_max_fullband": 1.014962621499269,
+    "Aideal_D_change_max_target_dB": 0.3515900103292502,
+    "matched_receiver_D_5p8": [
+      10.444471707187255,
+      10.91787414262901,
+      11.240775843137921,
+      10.121570006678343
+    ],
+    "condition_max": 3.2241455193474007,
+    "all_converged": true
+  },
+  "V": {
+    "raw_D_5p8": [
+      8.956077190737592,
+      8.727300953957762,
+      9.32098437659642,
+      8.434155227288102
+    ],
+    "corrected_connector_D_5p8": [
+      10.096579135595832,
+      9.775662485240616,
+      10.367888543110162,
+      9.504353077726286
+    ],
+    "raw_D_target_min_per_input": [
+      8.648842731994215,
+      8.353846376679403,
+      8.893971422880465,
+      8.28847358018215
+    ],
+    "corrected_D_target_min_per_input": [
+      9.286310896876003,
+      9.60454877091843,
+      10.115252190904172,
+      8.841390682597677
+    ],
+    "through_5p8": [
+      -3.146835989964014,
+      -3.2376272171833067,
+      -3.0893065920531857,
+      -3.1543735554066767
+    ],
+    "coupling_5p8": [
+      -17.798990143878324,
+      -18.329627703953673,
+      -17.791469783007813,
+      -18.392855480043934
+    ],
+    "isolation_5p8": [
+      -26.755067334615916,
+      -27.056928657911435,
+      -27.112454159604233,
+      -26.827010707332036
+    ],
+    "corrected_coupling_5p8": [
+      -17.842602603014896,
+      -18.434828660884442,
+      -17.842602603014896,
+      -18.434828660884442
+    ],
+    "corrected_isolation_5p8": [
+      -27.939181738610728,
+      -28.210491146125058,
+      -28.210491146125058,
+      -27.939181738610728
+    ],
+    "swap_isolation_change_5p8": [
+      0.0748868087541581,
+      0.04257946160819159,
+      0.12440608539871434,
+      0.1271846666977119
+    ],
+    "swap_max_abs_target": 0.2570071820115061,
+    "reciprocity_max_abs_target_dB": 0.24456275888719503,
+    "reciprocity_phase_max_abs_target_deg": 1.8483232800493943,
+    "holdout_S21_max_abs_target_dB": 0.2518518478899452,
+    "holdout_S21_median_abs_target_dB": 0.09231601928474475,
+    "holdout_S21_max_abs_target_phase_deg": 3.873940180855204,
+    "holdout_S11_complex_rms_target": 0.033456834781978584,
+    "all_S11_complex_rms_target": 0.016978047221475296,
+    "all_S21_complex_rms_target": 0.002693013934631551,
+    "receiver_5p8": [
+      -0.12042175379169907,
+      0.04494340898936844
+    ],
+    "receiver_S11_5p8_dB": -17.819555513757273,
+    "network_sigma_max_target": 0.9763550155026696,
+    "network_sigma_max_fullband": 1.0171730887879111,
+    "Aideal_D_change_max_target_dB": 0.3351855508458996,
+    "matched_receiver_D_5p8": [
+      10.06238703781105,
+      9.769128810901687,
+      10.329749477843077,
+      9.50176637086966
+    ],
+    "condition_max": 3.324094252749307,
+    "all_converged": true
+  },
+  "conditional_core": {
+    "shared_launch": true,
+    "per_connector_fit": false,
+    "reference": "Model track reference assumed close to 50 ohms; not independently measured",
+    "line_fit_points": 117,
+    "per_board": {
+      "H": {
+        "all": {
+          "D_5p8_all_inputs": [
+            9.343252579469148,
+            10.34042396099682,
+            10.649865625865063,
+            9.033810914600902
+          ],
+          "core_sigma_5p8": 0.9235093543425579
+        },
+        "10_90": {
+          "D_5p8_all_inputs": [
+            8.542094321256165,
+            9.462430327648107,
+            9.765493578363659,
+            8.239031070540612
+          ],
+          "core_sigma_5p8": 0.9059506574279287
+        },
+        "10_40": {
+          "D_5p8_all_inputs": [
+            10.311610008076586,
+            11.549230328938044,
+            11.834334342569177,
+            10.026505994445458
+          ],
+          "core_sigma_5p8": 0.9628207438162075
+        },
+        "40_90": {
+          "D_5p8_all_inputs": [
+            9.14862882726009,
+            9.902384305511,
+            10.247843963142028,
+            8.803169169629061
+          ],
+          "core_sigma_5p8": 0.9283753120095949
+        }
+      },
+      "V": {
+        "all": {
+          "D_5p8_all_inputs": [
+            9.844237797981702,
+            9.520144562281143,
+            10.158464114470474,
+            9.205918245792372
+          ],
+          "core_sigma_5p8": 0.9068086408114971
+        },
+        "10_90": {
+          "D_5p8_all_inputs": [
+            9.132126442406598,
+            8.76626041686896,
+            9.414679904785835,
+            8.483706954489719
+          ],
+          "core_sigma_5p8": 0.8891833808434404
+        },
+        "10_40": {
+          "D_5p8_all_inputs": [
+            10.961508388734917,
+            10.698631395055397,
+            11.321966692025725,
+            10.338173091764581
+          ],
+          "core_sigma_5p8": 0.9519490583132304
+        },
+        "40_90": {
+          "D_5p8_all_inputs": [
+            9.320520128423318,
+            8.969830457924669,
+            9.611241868024857,
+            8.679108718323125
+          ],
+          "core_sigma_5p8": 0.9179568053988557
+        }
+      }
+    },
+    "launch_gain_5p8": {
+      "all": {
+        "launch_S21_5p8_dB": 0.1559060351665029,
+        "launch_worst_case_gain_5p8_dB": 1.05212488911737,
+        "launch_single_drive_total_5p8_dB": 0.2564089983797519
+      },
+      "10_90": {
+        "launch_S21_5p8_dB": 0.16438057669978134,
+        "launch_worst_case_gain_5p8_dB": 1.2114706631315644,
+        "launch_single_drive_total_5p8_dB": 0.32121821395968597
+      },
+      "10_40": {
+        "launch_S21_5p8_dB": 0.06992832667438652,
+        "launch_worst_case_gain_5p8_dB": 0.7967547950676916,
+        "launch_single_drive_total_5p8_dB": 0.17336829418730215
+      },
+      "40_90": {
+        "launch_S21_5p8_dB": 0.11704352514397157,
+        "launch_worst_case_gain_5p8_dB": 0.9181098996400057,
+        "launch_single_drive_total_5p8_dB": 0.18114452781504542
+      }
+    }
+  },
+  "method": {
+    "frequencies": 1001,
+    "range_GHz": [
+      5.3,
+      6.3
+    ],
+    "target_GHz": [
+      5.725,
+      5.875
+    ],
+    "unknowns_real_per_frequency": 22,
+    "observations_complex_per_frequency": 32,
+    "fit": "Reciprocal arbitrary connector-plane 4-port and bounded receiver reflection; no mirror symmetry or passivity constraint",
+    "termination_assumption": "Measured complex A/B; complete A was LOAD calibration reference; absolute A match not established",
+    "residual": "Equal weights on real/imaginary S11/S21 phasors; not dB residuals",
+    "holdout": "Fit first 12 files, predict last 4 without refitting",
+    "calibration": "Source incident-wave normalization assumed corrected by VNA calibration",
+    "main_coupler_files": 32,
+    "missing_planned_files": [],
+    "no_old_coupler_data": true,
+    "no_new_FEM": true
+  },
+  "FEM_core_5p8_D": 25.4400791900568,
+  "source_sha256": {
+    "Frontend\\emerge\\reports\\coupler_new_session_report.py": "52280ac950e35e08ba54f15a6fe7f6adfeda12848025423036924fb410a222d3",
+    "Notes\\FunRad\\Frontend\\Coupler\\assets\\half_wave\\comb_er4p8_wave_50ohm.s4p": "e9c2409cbc4c0f4a9329a71dd9428e710759859e6323c5ed37edd6a47930e550",
+    "Notes\\FunRad\\Frontend\\Coupler\\assets\\deembedding\\couplers_2026_12_13\\H_inputs.json": "e12b95f3580b9e41a6ec48656d894b54668103e18a954e3d55bc5bbf640c211d",
+    "Notes\\FunRad\\Frontend\\Coupler\\assets\\deembedding\\couplers_2026_12_13\\V_inputs.json": "17d018d8fdbd801d257d068c86e3b0657e5c2f3e5ddb236379f8f84330378f19",
+    "Notes\\FunRad\\Frontend\\Coupler\\assets\\deembedding\\couplers_2026_12_13\\line_fixture_diagnostic.json": "db410890ddc2cc19ca50076a575301c658e1076e38f6461134af75fa6ad0adef"
+  }
+}

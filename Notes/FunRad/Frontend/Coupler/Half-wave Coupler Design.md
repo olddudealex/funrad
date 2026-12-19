@@ -2,9 +2,33 @@
 title: Half-wave Coupler Design
 ---
 
-**FR-4 / 7628, εr = 4.8, 5.725–5.875 GHz.** The current uncompensated design gives **28.0–41.6 dB forward directivity**, **-22.46…-22.20 dB coupling**, and **-0.64…-0.63 dB through transmission** in the 3-D model. All four ports are referenced to **50 Ω**.
+**Boundary correction:** the original 3-D sweeps on this page used a PEC lid 2.5 mm above the PCB. The measured coupons had no lid. The unshielded rerun below supersedes that boundary assumption; the earlier plots remain labelled as boxed design results.
 
-The design uses wider, more separated wave ports and a power-conserving port formulation. This page presents the current model throughout; the earlier εr = 4.4 and narrow-port trials remain in the saved simulation directories.
+**FR-4 / 7628, εr=4.8, 5.725–5.875 GHz.** The three directly solved **no-lid** frequencies give **23.0–30.2 dB forward directivity**, **-22.10…-21.86 dB coupling**, and **-0.65…-0.65 dB through transmission** in the updated EMerge model. All four ports are referenced to **50 Ω**.
+
+## Unshielded update — current measurement environment
+
+**No metal lid or side walls are present.** The top and lateral air boundaries are absorbing, 8 mm above/beside the PCB centre. The copper shape, εr=4.8 and copper conductivity 5.8×10⁷ S/m are retained; the substrate/ground domain is widened to 16 mm. The dielectric uses constant conductivity equivalent to tanδ=0.020 at 5.8 GHz. Four 5.0-mm WavePorts are retained at 6-mm feed spacing; their 2.5-mm height is a numerical aperture, not a metal cover. The field basis remains second order. This boundary check directly solves **5.725, 5.8 and 5.875 GHz**.
+
+![Half-wave no-lid S-parameters](assets/half_wave/unshielded_sparameters.png)
+
+![Half-wave no-lid directivity](assets/half_wave/unshielded_directivity.png)
+
+| At 5.8 GHz | No-lid EMerge, dB |
+|---|---:|
+| S11 | -34.30 |
+| S21 | -0.65 |
+| S31 | -47.80 |
+| S41 | -21.98 |
+| Directivity S41 − S31 | 25.82 |
+
+At these three directly solved frequencies the no-lid design gives **23.0–30.2 dB forward directivity** and **-22.10…-21.86 dB coupling**. Here **P4 is coupled and P3 isolated**, as in the original half-wave design. The comb's physical port numbering is different; see [[OpenEMS Coupler Cross-check]].
+
+The old boxed curves below are design history. They no longer represent the unshielded measurement setup. A future shield should use its actual height and wall positions, rather than assuming a 2.5-mm lid or treating every taller cover as negligible.
+
+[Numerical summary](assets/half_wave/unshielded_metrics.json) · [Complex 50 Ω S](assets/half_wave/unshielded_network50.npz). Reproduce with `python -m half_wave.openems_open_reference --half-wave --solver corvid --abc-order 1`, then `python -m half_wave.unshielded_update`.
+
+The earlier figures in sections 1–8 used a 2.5 mm PEC lid and remain as design history.
 
 ## 1. Material assumption: start from the coupon
 
@@ -193,7 +217,7 @@ At 5.8 GHz the edge refinement lowers D by **1.49 dB**. Treat the nominal 25 dB 
 
 **Verdict:** The prediction changes from **32.42 to 25.44 dB at 5.8 GHz**. The representative horizontal a/c recording gives **18.46 dB apparent D**, and vertical a/c **11.10 dB**. The updated model narrows the discrepancy but still does **not** explain the full measured deficit. It does not establish that the combs had no effect, or prove that weaving caused the remaining error. Load/launch reflections, as-built geometry and local dielectric variation remain separate hypotheses.
 
-The dashed measurement curves are **apparent** directivity at connector planes, with different terminations and, for horizontal/vertical coupons, different sessions. They are representative recordings, not an independently de-embedded intrinsic result. The two horizontal ratios reuse the original S31 trace. The [measurement comparison](Coupler%20Measurement%20Comparison.md) retains the full load/reconnection analysis. The FEM curves exclude SMA connectors and long coupon access lines; ordinary equal matched feed loss would largely cancel in D, whereas feed/load reflections would not.
+The dashed measurement curves are **apparent** directivity at connector planes, with different terminations and, for horizontal/vertical coupons, different sessions. They are representative recordings, not an independently de-embedded intrinsic result. The two horizontal ratios reuse the original S31 trace. The [measurement comparison](Archive/Coupler%20Measurement%20Comparison.md) retains the full load/reconnection analysis. The FEM curves exclude SMA connectors and long coupon access lines; ordinary equal matched feed loss would largely cancel in D, whereas feed/load reflections would not.
 
 This compares an **unchanged, as-built comb layout** with the proposed half-wave candidate. It does not compare the best possible comb design retuned for εr = 4.8. [Updated original-comb four-port Touchstone](assets/half_wave/comb_er4p8_wave_50ohm.s4p).
 
@@ -201,7 +225,7 @@ This compares an **unchanged, as-built comb layout** with the proposed half-wave
 
 ![Loaded isolation and launch-mismatch sensitivity](assets/half_wave/comb_loaded_isolation.png)
 
-The black curves use the **new comb FEM**, the measured complex load reflections, and the same empirical feed loss/phase budget as the [coupon analysis](Coupler%20Measurement%20Comparison.md): the 10 mm transmission plus 36.85 mm extra route, with propagation extracted from 90/10 mm. With matched launches, the predicted S41 at 5.8 GHz is **-38.10 dB (a/b)** and **-42.77 dB (a/c)**. Load a was the calibration standard: these calculations assume it is ideal.
+The black curves use the **new comb FEM**, the measured complex load reflections, and the same empirical feed loss/phase budget as the [coupon analysis](Archive/Coupler%20Measurement%20Comparison.md): the 10 mm transmission plus 36.85 mm extra route, with propagation extracted from 90/10 mm. With matched launches, the predicted S41 at 5.8 GHz is **-38.10 dB (a/b)** and **-42.77 dB (a/c)**. Load a was the calibration standard: these calculations assume it is ideal.
 
 The coloured bands add **nonideal connector/launch matching**. Each of four interfaces is passive and reciprocal, with return loss 10, 15, 20 or 25 dB. For each level, 512 fixed-seed combinations of independent interface phases are evaluated, including all repeated reflections. These are sensitivity cases, **not extracted connector parameters or confidence intervals**. No phase is fitted to the coupler measurements. Return loss refers to one model interface, not the measured return loss of a two-launch coupon.
 

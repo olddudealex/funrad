@@ -6,9 +6,11 @@ permalink: TX-Coupler-EM-Method
 
 **5.8 GHz symmetric TX monitoring coupler · prototype candidate, not production released.** Target: $S_{31}=-15\pm0.3$ dB over 5.7–5.9 GHz, high directivity and good input match. All results below use **50 Ω at all ports**. Results are simulations, not hardware measurements.
 
+**Boundary correction:** the historical sweeps below used a PEC box with a lid 2.5 mm above the PCB. The coupon was measured **without a lid**. Use [[OpenEMS Coupler Cross-check|the unshielded EMerge/openEMS comparison]] for the measurement comparison; the old boxed predictions are retained as design history.
+
 ## Selected design
 
-Measured hardware: [[Coupler Measurement Comparison|horizontal revision B — comparison, feed loss and load sensitivity]].
+Measured hardware: [[Coupler Connector De-embedding|measured directivity and comparison with simulation]].
 
 ![Selected symmetric copper geometry](../../images/redesign/02_geometry.png)
 
@@ -211,7 +213,7 @@ These earlier checks use PEC copper and were not repeated with finite copper los
 
 For this power-monitoring application, the relevant outputs are coupling versus frequency, insertion loss, match and directivity. With matched ports, $P_3=|S_{31}|^2P_1$. **There is no requirement to measure or calibrate detector phase.** The EM solver still uses complex fields internally because interference determines isolation.
 
-We retain the stated stack and material values, 50 Ω detector/P4 loads and the existing PEC enclosure model. EMerge assigns PEC to unassigned exterior domain faces; the lid is 2.5 mm above the board. This is a specific ideal metal box, not an open-space boundary. Via stitching is an implementation assumption and is not added to this model. An independent solver is optional, not a required gate for the next prototype.
+The historical runs retained the stack, material values, 50 Ω detector/P4 loads and a PEC enclosure. EMerge assigns PEC to unassigned exterior domain faces; this made the air-box top a metal lid at 2.5 mm. That enclosure does not represent the unshielded coupon measurements. The current cross-check replaces it with open radiation boundaries. Via stitching remains an implementation assumption.
 
 **Completed follow-up, R058:** nine direct points at 25 MHz spacing, with $\sigma=5.8\times10^7$ S/m using EMerge's built-in surface-impedance boundary on the copper. Surface finish and roughness are omitted. At 5.8 GHz the skin depth is about 0.87 µm, much smaller than the 35 µm copper thickness, so a surface treatment avoids resolving the skin depth volumetrically. Saved geometry and mesh counts match the PEC case. Through loss increases by 0.0705 dB at 5.8 GHz; directivity there changes from 35.05 to 32.42 dB. The denser curve is smooth at all sampled points, with no newly resolved narrow feature. Frequency sampling is improved; this is not an additional mesh-convergence test.
 
@@ -221,7 +223,7 @@ The useful next step is a prototype coupon with a through/reference structure, f
 
 ### Lid height: the 2.5 mm box assumption
 
-Every run in §2–§4 uses the same ideal metal box, with the lid 2.5 mm above the board. A fitted shield can puts the lid somewhere else, so the question is whether those runs still describe the part. `tests/lid_height.py` answers it with the quasi-static cross-section solver, sweeping lid height over the final51 coupled section: W = 0.370 mm, S = 0.130 mm, measured at $x=0$ on the exported footprint.
+Every historical run in §2–§4 uses the same ideal metal box, with the lid 2.5 mm above the board. `tests/lid_height.py` checks the **uniform cross-section only**, sweeping lid height over the final51 coupled section: W = 0.370 mm, S = 0.130 mm. It does not test the complete comb's directivity or its 3-D enclosure sensitivity.
 
 | Lid above board | $Z_{0e}$, Ω | $Z_{0o}$, Ω | $\varepsilon_{\mathrm{eff},e}$ | $\varepsilon_{\mathrm{eff},o}$ | Coupling, dB | vs 2.5 mm, dB |
 |---|---:|---:|---:|---:|---:|---:|
@@ -235,11 +237,11 @@ Every run in §2–§4 uses the same ideal metal box, with the lid 2.5 mm above 
 
 Only the even mode responds. From open to 0.50 mm, $\varepsilon_{\mathrm{eff},o}$ moves 1.4% and $Z_{0o}$ by 0.5 Ω, against 9.8% and 5.0 Ω for the even mode: the odd-mode field closes between the conductors across the 0.130 mm gap and never reaches the lid. Since $k=(Z_{0e}-Z_{0o})/(Z_{0e}+Z_{0o})$, the entire lid sensitivity rides on $Z_{0e}$ alone.
 
-At 2.5 mm the even mode is already within 0.24% of its open-air value, so the simulated box sits essentially at the unshielded limit rather than at some intermediate loading. **Both candidate cans place the lid further from the board than 2.5 mm**, which makes the existing runs the slightly pessimistic end: a real can returns 0.03–0.04 dB more coupling, moving towards open air. Against the ±0.3 dB window — and the 0.119 dB by which R058 already misses the upper-band limit — that is below the model's own error. **No re-run at the real can height is warranted.**
+At 2.5 mm the uniform even mode is within 0.24% of its open-air value, and the estimated coupling differs by only 0.03–0.04 dB. This small change does **not** establish that the complete coupler's isolation is unaffected: isolation depends on cancellation of small complex contributions. The earlier conclusion that no 3-D rerun was needed was too strong. The current comparison uses no lid, matching the measurements.
 
-The lid becomes a design variable only below about 2 mm: −0.050 dB at 2.00 mm, −0.482 dB at 1.00 mm, −1.616 dB at 0.50 mm. Any enclosure at 2 mm or above is covered by §2–§4; below 1.5 mm the campaign must be repeated at the real height.
+The cross-section coupling changes by −0.050 dB at 2.00 mm, −0.482 dB at 1.00 mm and −1.616 dB at 0.50 mm. A future shield should be checked at its actual lid height and wall positions; these numbers do not qualify every enclosure above 2 mm.
 
-Limitations. The solver is quasi-static and two-dimensional: the comb fingers are absent, so absolute coupling comes out at −13.4 dB instead of −15 dB and the table is a sensitivity, not a prediction. Radiation and cavity resonance are likewise absent, but the lowest box mode of the candidate cans is 13.2 GHz for the 16.10 mm cavity and 8.2 GHz for the 25.81 mm one, both clear of the band, so no in-band cavity effect is being missed. Side walls are not modelled: TE 2118718-2 keeps its nearest wall 6.35 mm from the end of the coupler copper, but TE 2118716-2 leaves only 1.49 mm, close enough to justify a three-dimensional check if the small can is selected. Both parts are two-piece frames with an internal cross and a 6.00 mm pick-up pad at the top face; the numbers assume the cover is fitted.
+Limitations. This 2-D calculation omits the comb, radiation and 3-D enclosure currents. Its absolute coupling is about −13.4 dB rather than the complete coupler's −15 dB; use it as a uniform-line lid-sensitivity check. The candidate frames TE 2118718-2 and TE 2118716-2 have nearest wall clearances of 6.35 mm and 1.49 mm, respectively, and include internal metal features. Those shapes and the actual cover height need a 3-D model before their effect on directivity can be called negligible.
 
 ## Files and reproduction
 
