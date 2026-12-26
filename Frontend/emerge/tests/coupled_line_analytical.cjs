@@ -2,7 +2,7 @@
  * Run from repository root: node Frontend/emerge/tests/coupled_line_analytical.cjs
  */
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const file=path.resolve(__dirname,'../../../Notes/FunRad/Frontend/Coupler/coupled-line-length-explorer.html');
+const file=path.resolve(__dirname,'../../../Notes/FunRad/Reports/coupled-line-length.interactive.htm');
 const html=fs.readFileSync(file,'utf8');
 const source=html.match(/<script id="analytical-model">([\s\S]*?)<\/script>/)[1];
 const context={Math};vm.createContext(context);vm.runInContext(source,context);

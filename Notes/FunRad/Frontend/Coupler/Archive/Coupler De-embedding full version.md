@@ -9,7 +9,7 @@ title: Coupler — connector de-embedding
 
 **Revision B, 5.3–6.3 GHz.** The [new December session](#8-new-horizontal-and-vertical-couplers--december-session) gives roughly **10–11 dB connector-plane directivity** after load/receiver correction. The [coupler-only estimate](#85-coupler-only-estimate-with-a-shared-launch-model), using a common launch fitted to all three lines, gives **9.3 dB for H / 9.8 dB for V at P1, 5.8 GHz**. This extraction assumes identical launches; its small fitted gain and line-subset spread are shown explicitly. Sections 1–6 retain the earlier study.
 
-The [measurement comparison](Coupler%20Measurement%20Comparison.md) and the [half-wave design note, section 8](../Half-wave%20Coupler%20Design.md) describe the original discrepancy. This page tests the launch-mismatch explanation directly.
+The [measurement comparison](Coupler%20Measurement%20Comparison.md) and the [half-wave design note, section 8](Half-wave%20Coupler%20Design%20full%20version.md) describe the original discrepancy. This page tests the launch-mismatch explanation directly.
 
 ## 1. What we remove
 
