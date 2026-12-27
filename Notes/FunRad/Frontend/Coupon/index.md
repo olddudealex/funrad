@@ -32,7 +32,7 @@ The first three rows are connector-inclusive model results. Revision B measureme
 | 10 | [Dielectric sensitivity](10_DIELECTRIC_SENSITIVITY.md) | Test εr=4.2 / 4.5 / 4.8 with fixed geometry, loss tangent and mesh. |
 | 11 | [Revision B: simulation versus measurement](11_REVB_MEASUREMENT_COMPARISON.md) | Compare broad- and narrow-band S11/S21 with the selected simulations and revision A. |
 | 12 | [Line parameters and solder mask](12_LINE_PARAMETERS_AND_MASK.md) | Same-session line/mask measurements; compare εeff with the existing 2-D solver and 10 mm input impedance with saved 3-D FEM. |
-| 13 | [Launch S-parameters](13_LAUNCH_S_PARAMETERS.md) | S11, S22 (e11) and S21 of one launch: December measurement versus EMerge. Includes a better launch for the next coupon (simulated only). |
+| 13 | [Launch S-parameters](13_LAUNCH_S_PARAMETERS.md) | S11, S22 (e11) and S21 of one launch: December measurement versus EMerge. Includes a new launch for the next coupon, below −40 dB in simulation, not measured yet. |
 | 14 | [Copper roughness and nickel](14_ROUGHNESS_AND_NICKEL.md) | Why the substrate looks like Dk 4.76, whether roughness and nickel can explain it, and what to use in the design. |
 
 ## Original measurements

@@ -11,7 +11,7 @@
 
 **What changed on 2026-12-22:** the measured phase used to differ by 47°. The cause was the reference plane of S21 in the VNA files, not the launch. It is now corrected; see [Reference planes](#reference-planes).
 
-**For the next coupon:** in simulation, a closer top ground together with a longer L2 opening reduces the launch reflection from −14 to −25 dB. See [A better launch](#a-better-launch-for-the-next-coupon). It is not measured yet.
+**For the next coupon:** in simulation, a new ground layout around the pad reduces the launch reflection from −14 to below −40 dB. See [A better launch](#a-better-launch-for-the-next-coupon). It is not measured yet; expect about −29 to −34 dB on a real board.
 
 ## What "one launch" means
 
@@ -178,69 +178,81 @@ The real track has more loss than the model. Rough copper and nickel can explain
 
 ## A better launch for the next coupon
 
-**Two layout changes together reduce the simulated reflection of one launch from −13.9 to −24.8 dB at 5.8 GHz.** The connector stays the same. Neither change is enough alone.
+**The new launch reflects −48 dB at 5.8 GHz in simulation, and at most −40 dB from 5.4 to 6.2 GHz.** Today's launch reflects −14 dB in the same simulation. The connector, the pad and the taper stay the same; only the ground around them changes.
 
-**This is a simulation result only.** For today's launch, EMerge and the corrected measurement still differ by 0.033 in S22. If the new launch has an error of the same size, it would measure **−21 dB in the worst case**. Build it next to today's launch and compare them.
+This is a **simulation result only**. With the errors we know, expect **about −29 to −34 dB** on a real board, see [How far to trust it](#how-far-to-trust-it).
 
 ### Geometry
 
-![Today's and the improved launch, top view and cut](assets/launch/improved_geometry.png)
+![Today's and the new launch, top view and cut](assets/launch/improved_geometry.png)
 
-| Dimension | Today (revision B) | Improved |
+| Dimension | Today (revision B) | New |
 |---|---:|---:|
+| L2 opening, width × length from the pad start | 2.8 × 4.8 mm | **2.0 × 5.65 mm** |
 | Pad edge to top ground | 1.35 mm | **0.5 mm** |
 | Top ground, from the board edge | 0.28–5.08 mm | **0.28–6.27 mm** (end of the taper) |
-| L2 opening, width × length from the pad start | 2.8 × 4.8 mm | **2.8 × 5.6 mm** |
 | Added ground vias, each side | none | **7, drill 0.3 mm** |
-| Added vias: distance from the track centre | – | **1.75 mm** |
+| Added vias: distance from the track centre | – | **1.45 mm** |
 | Added vias: position from the board edge | – | **0.68–5.88 mm, every 0.87 mm** |
 | Pad, taper, L3 and bottom ground | – | unchanged |
 
 The L2 opening starts at the board edge, as today: there is no L2 copper between the edge and the pad.
 
-![Simulated model: improved launch](assets/launch/improved_model.png)
+![Simulated model: new launch](assets/launch/improved_model.png)
 
 Purple: the wider top ground. The small vias beside the track are only in the model, see [Added ground vias](#added-ground-vias).
 
+### How the opening was found
+
+With the top ground at 0.5 mm, the width and the length of the L2 opening were changed one after the other. The width has the strongest effect:
+
+![Reflection for each width of the L2 opening](assets/launch/launch_width.png)
+
+*Smooth copper, opening 5.6 mm long. A wider opening adds inductance, a narrower one adds capacitance. At 2.0 mm they nearly cancel.*
+
+| L2 opening, smooth copper | S22 at 5.8 GHz, εr 4.5 | S22 at 5.8 GHz, εr 4.8 |
+|---|---:|---:|
+| 2.8 × 5.6 mm | −23.2 dB | −24.8 dB |
+| 2.2 × 5.6 mm | −29.8 dB | −32.9 dB |
+| 2.0 × 5.6 mm | −38.7 dB | −33.2 dB |
+| 1.8 × 5.6 mm | −24.3 dB | −22.5 dB |
+| **2.0 × 5.65 mm** | **−48.0 dB** | **−37.0 dB** |
+| 2.0 × 5.7 mm | −41.8 dB | −39.1 dB |
+
 ### S-parameters
 
-![S-parameters of today's launch and three variants](assets/launch/improved_s_parameters.png)
+With rough copper and nickel from [report 14](14_ROUGHNESS_AND_NICKEL.md), εr = 4.5:
 
-One launch at 5.8 GHz, εr = 4.8. The range is over 5.4–6.2 GHz:
+![S-parameters of today's and the new launch](assets/launch/improved_s_parameters.png)
 
-| Pad to ground | L2 opening | S22 = $e_{11}$ | S22 range | S22 phase | S11 | S21 |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1.35 mm (today) | 2.8 × 4.8 mm | −13.9 dB | −14.7 … −13.2 | 20° | −14.0 dB | −0.27 dB |
-| 0.5 mm | 2.8 × 4.8 mm | −14.8 dB | −15.5 … −14.2 | −5° | −15.0 dB | −0.21 dB |
-| 1.35 mm | 2.8 × 5.6 mm | −16.1 dB | −16.8 … −16.1 | 95° | −16.6 dB | −0.15 dB |
-| **0.5 mm** | **2.8 × 5.6 mm** | **−24.8 dB** | **−25.7 … −24.5** | 93° | **−24.4 dB** | **−0.08 dB** |
+| One launch | S22 = $e_{11}$, 5.8 GHz | S22, worst 5.4–6.2 GHz | S11, 5.8 GHz | S21, 5.8 GHz |
+|---|---:|---:|---:|---:|
+| Today | −14.3 dB | −13.5 dB | −14.4 dB | −0.23 dB |
+| **New** | **−48.4 dB** | **−40.2 dB** | **−48.3 dB** | **−0.05 dB** |
 
-**Why both are needed.** On the Smith chart, the two changes move the reflection in different directions. The closer ground adds capacitance, and the longer opening adds inductance. Only together do they bring it close to the centre.
+**What it means for the coupler.** Take the simulated comb coupler (22 dB directivity by itself) with perfect loads, and add this launch at all four ports. In the worst case of reflection phase, the board would show **21.4 dB** with the new launch, against 8.9 dB with today's.
 
-**What it means for the coupler.** Take the simulated comb coupler (22 dB directivity by itself) with perfect loads, and add this launch at all four ports. In the worst case of reflection phase, the board would show:
+### How far to trust it
 
-| Launch | Lowest directivity at 5.8 GHz |
-|---|---:|
-| Today | 8.5 dB |
-| Improved | 15.5 dB |
+One change at a time, rough copper and nickel, εr = 4.5:
 
-So even this launch does not show the full 22 dB for certain. Terminating resistors on the board are still needed.
+| Change | S22 at 5.8 GHz | S22, worst 5.4–6.2 GHz |
+|---|---:|---:|
+| As designed | −48.4 dB | −40.2 dB |
+| Finer mesh, 29% more elements | −53.1 dB | −41.7 dB |
+| Connector 0.15 mm sideways | −42.4 dB | −37.7 dB |
+| Copper 25 µm narrower everywhere | −38.8 dB | −38.0 dB |
+| **Connector 0.2 mm further from the board edge** | **−34.5 dB** | **−33.5 dB** |
 
-### Checks
-
-| Check | Result |
-|---|---|
-| Predict a 13.5 mm coupon that was not used | largest error 0.002 in S11, 0.003 in S21 |
-| Half model against the full model (today's launch, 10 mm coupon) | largest difference 0.002 in S11, 0.009 in S21 |
-| Finer mesh, 28% more elements | S22 −24.5 dB instead of −24.8 dB |
-| L2 opening 5.4 mm instead of 5.6 mm | S22 −23.8 dB |
-| εr = 4.5 instead of 4.8 | S22 −23.2 dB |
-
-Between 5.4 and 5.6 mm, the opening length changes the result by only 1 dB. At 4.8 mm it is 10 dB worse. An opening of 5.2 mm could not be meshed, so there is no result between 4.8 and 5.4 mm.
+- **Below about −40 dB the exact number means nothing.** Small changes move it by several dB. What matters is that every case stays below −33 dB.
+- **Press the connector against the board edge when soldering.** The model has a 0.1 mm gap there. This tolerance matters most.
+- **The simulation fits today's launch better with rough copper and nickel:** −14.3 dB at 24°, against −14.7 dB at 28° measured. The difference is 0.016 in S22, half of the 0.033 with smooth copper and εr = 4.8.
+- **If the new launch has the same error,** it would measure −34 dB in the worst case, or −29 dB with the larger smooth-copper difference.
+- **A third coupon length agrees.** A 13.5 mm coupon that was not used is predicted within 0.002.
 
 ### Mesh and solver
 
-The model is symmetric, so only half of it is solved. The cut plane is a magnetic wall.
+The model is symmetric, so only half of it is solved; only the sideways connector needs the full model. The cut plane is a magnetic wall. For today's launch, half and full model differ by at most 0.002 in S11 and 0.009 in S21.
 
 ![Mesh from above: pad, taper, track and top ground](assets/launch/improved_mesh_top.png)
 
@@ -250,31 +262,32 @@ Mesh seen from above, one half. Yellow: signal and vias. Purple: new top ground.
 
 Mesh in the cut plane. Brown: metal, green: FR4, cream: PTFE, white: air.
 
-| Improved launch, 10 mm coupon, half model | Mesh used | Finer check |
+| New launch, 10 mm coupon, half model | Mesh used | Finer check |
 |---|---:|---:|
 | Target size at the edges of pad and track | 0.045 mm | 0.035 mm |
 | Target size on pad and track surfaces | 0.15 mm | 0.12 mm |
 | Target size at the coax ports | 0.18 mm | 0.15 mm |
 | Target size on the connector | 0.375 mm | 0.3 mm |
 | Target size in the FR4 | 0.75 mm | 0.6 mm |
-| Tetrahedra | 326,804 | 418,861 |
-| Nodes | 57,269 | 72,904 |
-| Solve time, five frequencies | 40 s | 56 s |
+| Tetrahedra | 326,115 | 419,396 |
+| Nodes | 57,180 | 73,002 |
+| Solve time, five frequencies | 39 s | 55 s |
 
 | Setting | Value |
 |---|---|
 | Solver | EMerge 2.8.9, first-order elements |
 | Frequencies | 5.4, 5.6, 5.8, 6.0 and 6.2 GHz |
-| FR4 | εr 4.8, loss tangent 0.02 |
-| Copper | 5.8 × 10⁷ S/m, no solder mask |
+| FR4 | εr 4.5, loss tangent 0.02 |
+| Board copper | rough: Rq 2.8 µm where the foil meets the FR4, 0.6 µm on top of L2; nickel on the outside of the top copper |
+| Vias, connector | smooth, 5.8 × 10⁷ S/m |
+| Solder mask | none |
 | Ports | coax ports inside both connectors |
 | Outer boundary | absorbing, first order |
 
 ### Before using it in a layout
 
-- **Build both launches on the same coupon,** each with two track lengths. Only this shows whether the improvement is real.
 - **Keep solder mask between the pad and the new ground.** The gap is only 0.5 mm, so solder could bridge it. The mask is not in the model.
-- **Check the 0.3 mm vias against the L2 opening.** Their holes are 0.2 mm from its edge.
+- **Added vias:** 0.6 mm pads leave 0.05 mm to the edge of the top ground. Their holes are 0.3 mm from the L2 opening.
 
 ## Limits
 
@@ -283,18 +296,26 @@ Mesh in the cut plane. Brown: metal, green: FR4, cream: PTFE, white: air.
 - EMerge uses a simplified connector, and one value of εr.
 - The S21 offset is a constant delay taken from the data. Its cause was not checked on the VNA.
 
-**To confirm the phase,** add a short or an open at the pad centre on the next coupon. It gives the phase of $e_{11}$ without relying on line lengths.
+**To confirm the phase,** add a line that ends in a short to ground on the next coupon, 7.4 mm after the pad centre, which is the middle of the 10 mm line. A short at the pad centre itself would not work: the launch reaches to the end of the taper, so it would be cut in half.
 
 ## Data and reproduction
 
-Numbers: [metrics.json](assets/launch/metrics.json) (launch, track, checks, file hashes) and [improved_metrics.json](assets/launch/improved_metrics.json) (better launch and its mesh). Raw files: [December session](measurements/2026-12-13-remeasurements/). From `Frontend/emerge`:
+Numbers: [metrics.json](assets/launch/metrics.json) (launch, track, checks, file hashes) and [improved_metrics.json](assets/launch/improved_metrics.json) (new launch, checks and mesh). Raw files: [December session](measurements/2026-12-13-remeasurements/). From `Frontend/emerge`:
 
 ```powershell
 python -m coupon_10mm.report_launch   # figures and numbers, no EM solve
-python -m coupon_10mm.report_launch_ground --mesh-views   # better launch: figures and numbers, no EM solve
+python -m coupon_10mm.report_launch_ground --mesh-views   # new launch: figures and numbers, no EM solve
+python -m coupon_10mm.compare_launch_width       # plot of the opening width, no EM solve
+python -m coupon_10mm.compare_launch_tolerance   # table of the checks, no EM solve
 python -m unittest tests.test_coupler_core
 ```
 
 The EMerge coupons are solved with `coupon_10mm.connector_model` and the options `--l2-opening 2.8 4.8 --frequency-grid flatness --mesh-profile refined --pcb-er 4.8 --stitched --solve`, plus `--extra-length 0`, `3.5` or `7`.
 
-The better launch uses `--l2-opening 2.8 5.6 --launch-ground 0.5 --half --frequency-grid launch --mesh-profile refined --pcb-er 4.8 --stitched`: once with `--mesh`, then with `--reuse-mesh --solve`.
+The new launch with rough copper and nickel is solved with the script below, once with `--extra-length 0` and once with `7`. It builds the mesh if it is missing:
+
+```powershell
+python -m coupon_10mm.launch_rough 2 5.65 --extra-length 0
+```
+
+Options for the checks: `--mesh-profile finer`, `--etch 0.0125`, `--connector-gap 0.3`, `--connector-y 0.15`. Today's launch is `2.8 4.8 --old-ground`. The smooth-copper rows use `connector_model` with `--launch-ground 0.5 --half --frequency-grid launch --mesh-profile refined --stitched`.
