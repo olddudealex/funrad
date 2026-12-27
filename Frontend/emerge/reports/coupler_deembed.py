@@ -385,34 +385,11 @@ def main():
     axis(ax, 'S21 (dB)', 'Hold-out: 40 mm coupon not used in the fit')
     save(fig, 'launch_fit.png')
 
-    # --- Figure 2: de-embedded core S-parameters
-    names = [n for n, *_ in VARIANTS]
-    nom = results[names[0]]
-    fig, axes = plt.subplots(2, 2, figsize=(11, 7.4), constrained_layout=True)
-    for ax, key, col in zip(axes.flat, ['S11', 'S21', 'S31', 'S41'], range(4)):
-        stack_db = np.array([db(results[n][key]) for n in names])
-        ax.fill_between(f, stack_db.min(0), stack_db.max(0), color='#0072b2', alpha=.18,
-                        label='Range over 8 fixture variants')
-        ax.plot(f, db(nom[key]), color='#0072b2', lw=1.1, label='De-embedded, nominal fixture')
-        ax.plot(f44, db(s44[:, col, 0]), 'o--', color='#333333', ms=3, lw=1, label='FEM, εr 4.4 (design)')
-        ax.plot(fem_f, db(fem_s[:, col, 0]), 's-', color='#d55e00', ms=3, lw=1, label='FEM, εr 4.8 (update)')
-        axis(ax, f'{key} (dB)', f'Horizontal coupler core, {key}')
-    axes[0, 1].set_ylim(-2, 1)
-    save(fig, 'deembedded_core.png')
-
-    # --- Figure 3: directivity
-    fig, ax = plt.subplots(figsize=(10, 5), constrained_layout=True)
-    dstack = np.array([db(results[n]['S31'])-db(results[n]['S41']) for n in names])
-    ax.fill_between(f, dstack.min(0), dstack.max(0), color='#0072b2', alpha=.18, label='Horizontal, fixture-variant range')
-    ax.plot(f, dstack[0], color='#0072b2', lw=1.3, label='Horizontal, de-embedded core')
-    for (name, r), c in zip(vertical.items(), ['#009e73', '#66c2a5']):
-        ax.plot(f, db(r['S31'])-db(r['S41']), color=c, lw=1.1, label=name)
-    ax.plot(f, raw_ac, color='#999999', lw=.8, label='Horizontal raw apparent D (P2=a, P3/P4=c)')
-    ax.plot(f44, db(s44[:, 2, 0])-db(s44[:, 3, 0]), 'o--', color='#333333', ms=3, label='FEM, εr 4.4')
-    ax.plot(fem_f, db(fem_s[:, 2, 0])-db(fem_s[:, 3, 0]), 's-', color='#d55e00', ms=3, label='FEM, εr 4.8')
-    ax.set_ylim(0, 40)
-    axis(ax, 'Directivity S31 − S41 (dB)', 'Directivity after removing launches, feeds, loads and receiver match')
-    save(fig, 'directivity.png')
+    # Save the complex extractions and plot the two variant groups separately.
+    nom = results[VARIANTS[0][0]]
+    from reports.coupler_deembed_ranges import save_samples, main as plot_ranges
+    save_samples(f, results, vertical, f44, s44, fem_f, fem_s, raw_ac)
+    plot_ranges()
 
     # --- Figure 4: required launches
     fig, ax = plt.subplots(figsize=(9, 4.4), constrained_layout=True)

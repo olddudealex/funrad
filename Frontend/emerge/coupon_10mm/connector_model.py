@@ -6,7 +6,7 @@ Run from Frontend/emerge: python -m coupon_10mm.connector_model --images
 --solve runs an explicit sweep; viewers never solve.
 All dimensions below are millimetres; the CAD uses metres.
 """
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 import argparse
 import json
 import time
@@ -55,9 +55,11 @@ REFINED_MESH_MM = dict(substrate=.75, signal_surface=.15, signal_edge=.045,
 FINER_MESH_MM = dict(substrate=.6, signal_surface=.12, signal_edge=.035,
                      connector_surface=.3, coax_port=.15)
 FLATNESS_FREQUENCIES_GHZ=[round(5.3+.1*k,10) for k in range(11)]
+LAUNCH_FREQUENCIES_GHZ=[5.4,5.6,5.8,6.,6.2]   # subset of the flatness grid
+LAUNCH_GROUND_END=6.27  # top ground beside the pad stops where the taper ends
 
 
-def check_geometry(signal,pieces,ports):
+def check_geometry(signal,pieces,ports,half=False):
     """Check CAD connectivity and port areas without solving any fields."""
     metal={t for p in pieces if 'PTFE' not in p.name for t in p.tags}
     faces={t:{q for _,q in gmsh.model.getBoundary([(3,t)],oriented=False)} for t in metal}
@@ -75,7 +77,7 @@ def check_geometry(signal,pieces,ports):
         components.append(component)
     assert len(components)==2, 'Expected separate continuous signal and ground networks'
     assert sum(set(signal.tags).issubset(c) for c in components)==1
-    expected=np.pi*(CONNECTOR.bore_radius**2-CONNECTOR.inner_radius**2)
+    expected=np.pi*(CONNECTOR.bore_radius**2-CONNECTOR.inner_radius**2)*(.5 if half else 1)
     areas=[sum(gmsh.model.occ.getMass(2,t) for t in p.tags)/MM**2 for p in ports]
     assert np.allclose(areas,expected), 'Modal planes must be complete coax annuli'
     return dict(continuous_metal_networks=2,signal_ground_separate=True,
@@ -87,8 +89,8 @@ def box(xa, xb, ya, yb, za, zb, name, material, priority=20):
                       position=(xa*MM,ya*MM,za*MM),name=name).set_material(material).prio_set(priority)
 
 
-def cylinder(xa, xb, radius, z, name):
-    tag=gmsh.model.occ.addCylinder(xa*MM,0,z*MM,(xb-xa)*MM,0,0,radius*MM)
+def cylinder(xa, xb, radius, z, name, y=0.):
+    tag=gmsh.model.occ.addCylinder(xa*MM,y*MM,z*MM,(xb-xa)*MM,0,0,radius*MM)
     return GeoVolume([tag],name=name)
 
 
@@ -110,49 +112,114 @@ def step_signal_outline():
             [19.88,-.6],[15.08,-.6],[15.08,-.185],[5.08,-.185],[5.08,-.6],[.28,-.6]]
 
 
-def check_openings(pieces,opening,l3_opening=False):
+def occupancy(pieces,half=False):
+    """inside(prefix, point in mm); the half model is probed at the mirrored point."""
+    def inside(prefix,point):
+        x,y,z=point
+        if half:y=max(abs(y),.01)
+        return any(gmsh.model.isInside(3,t,np.array((x,y,z))*MM)
+                   for p in pieces if p.name.startswith(prefix) for t in p.tags)
+    return inside
+
+
+def keep_half():
+    """Cut every solid at the symmetry plane y=0 and keep y>0."""
+    from emerge._emerge.geometry import _GEOMANAGER
+    occ=gmsh.model.occ
+    keep=occ.addBox(-50*MM,0,-50*MM,150*MM,50*MM,100*MM)
+    for geo in _GEOMANAGER.all_geometries():
+        assert geo.dim==3,geo.name
+        cut,_=occ.intersect(geo.dimtags,[(3,keep)],removeObject=True,removeTool=False)
+        geo.tags=[t for _,t in cut]
+        if not cut:geo._exists=False
+    occ.remove([(3,keep)],recursive=True)
+    occ.synchronize()
+
+
+def symmetry_faces(area_mm2):
+    """Dielectric and air faces on y=0; metal faces keep their own condition."""
+    from emerge._emerge.geometry import _GEOMANAGER
+    metal={t for g in _GEOMANAGER.all_geometries() if g.material.name=='Copper' for t in g.tags}
+    e=1e-6   # gmsh enlarges bounding boxes by about 1e-7 m
+    faces=[t for _,t in gmsh.model.getEntitiesInBoundingBox(-1,-e,-1,1,e,1,2)]
+    area=sum(gmsh.model.occ.getMass(2,t) for t in faces)/MM**2
+    assert abs(area/area_mm2-1)<1e-4,f'Symmetry plane incomplete: {area:.2f} of {area_mm2:.2f} mm2'
+    open_faces=[t for t in faces if not set(gmsh.model.getAdjacencies(2,t)[0])&metal]
+    assert open_faces,'No dielectric face on the symmetry plane'
+    return open_faces
+
+
+def check_openings(pieces,opening,l3_opening=False,extra=0.,half=False):
     """Copper occupancy at window centres, pad edges, tapers and ground tabs."""
     if not opening:return {}
     width,length=opening
-    def inside(prefix,point):
-        return any(gmsh.model.isInside(3,t,np.array(point)*MM)
-                   for p in pieces if p.name.startswith(prefix) for t in p.tags)
-    centres=[.28+length/2,19.88-length/2]
-    intervals=((.28,.28+length),(19.88-length,19.88))
+    end,right_pin,right_taper=19.88+extra,17.48+extra,14.66+extra
+    inside=occupancy(pieces,half)
+    centres=[.28+length/2,end-length/2]
+    intervals=((.28,.28+length),(end-length,end))
     inset=min(.1,length/4)
     checks=dict(L2_empty_at_centres=all(not inside('In1.Cu',(x,0,-.218)) for x in centres),
                 L3_centre_occupancy_matches_design=all(
                     inside('In2.Cu',(x,0,-1.298))== (not l3_opening) for x in centres),
-                L2_present_under_ground_tabs=all(inside('In1.Cu',(x,2.55,-.218)) for x in (2.68,17.48)),
+                L2_present_under_ground_tabs=all(inside('In1.Cu',(x,2.55,-.218)) for x in (2.68,right_pin)),
                 L2_present_under_pin_inner_edges=all(inside('In1.Cu',(x,y,-.218))
-                    for x in (2.68,17.48) for y in (-2.11,2.11)),
+                    for x in (2.68,right_pin) for y in (-2.11,2.11)),
                 L2_transition_occupancy_matches_windows=all(
                     inside('In1.Cu',(x,0,-.218))==not_in_window
-                    for x in (5.5,14.66)
+                    for x in (5.5,right_taper)
                     for not_in_window in [not any(a<x<b for a,b in intervals)]),
                 L2_empty_near_inner_window_edges=all(not inside('In1.Cu',(x,0,-.218))
-                    for x in (.28+length-inset,19.88-length+inset)),
+                    for x in (.28+length-inset,end-length+inset)),
                 L2_present_past_inner_window_edges=all(inside('In1.Cu',(x,0,-.218))
-                    for x in (.28+length+.1,19.88-length-.1)),
+                    for x in (.28+length+.1,end-length-.1)),
                 L2_present_beside_windows=all(inside('In1.Cu',(x,width/2+.1,-.218)) for x in centres))
     if l3_opening:
         checks.update(
             L3_empty_near_inner_window_edges=all(not inside('In2.Cu',(x,0,-1.298))
-                for x in (.28+length-inset,19.88-length+inset)),
+                for x in (.28+length-inset,end-length+inset)),
             L3_present_past_inner_window_edges=all(inside('In2.Cu',(x,0,-1.298))
-                for x in (.28+length+.1,19.88-length-.1)),
+                for x in (.28+length+.1,end-length-.1)),
             L3_present_beside_windows=all(inside('In2.Cu',(x,width/2+.1,-1.298)) for x in centres),
             L3_present_under_ground_pins=all(inside('In2.Cu',(x,y,-1.298))
-                for x in (2.68,17.48) for y in (-2.55,2.55)),
+                for x in (2.68,right_pin) for y in (-2.55,2.55)),
             Bottom_present_beneath_windows=all(inside('B.Cu',(x,0,-1.53)) for x in centres))
     assert all(checks.values()), f'L2 cutout geometry check failed: {checks}'
     return checks
 
 
-def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',l3_opening=False,pcb_er=4.5):
-    """Separate actual PCB polygons, simplified mechanics, and modal planes."""
+def launch_via_y(opening,gap):
+    """Close via row: 0.35 mm inside both the L2 copper and the top ground."""
+    return max(opening[0]/2 if opening else 0.,.6+gap)+.35
+
+
+def check_launch_ground(pieces,gap,via_y,length,half=False):
+    """Top ground present beside both pads, gap empty, vias pass through L2 copper."""
+    inside=occupancy(pieces,half)
+    probes=[(x,y) for x in (.9,2.68,5.6,length-5.6,length-2.68,length-.9) for y in (-1,1)]
+    checks=dict(ground_beside_pads=all(inside('Launch_ground',(x,s*(.65+gap),.0175)) for x,s in probes),
+                gap_is_empty=not any(inside(name,(x,s*(.6+gap/2),.0175)) for x,s in probes if abs(x-length/2)>5
+                                     for name in ('Launch_ground','F.Cu')),
+                close_vias_in_L2=all(inside('In1.Cu',(x,s*(via_y+.25),-.218)) for x,s in probes))
+    assert all(checks.values()),f'Launch ground check failed: {checks}'
+    return checks
+
+
+def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',l3_opening=False,pcb_er=4.5,extra_length_mm=0.,stitched=False,launch_ground=None,half=False,etch=0.,connector_y=0.):
+    """Separate actual PCB polygons, simplified mechanics, and modal planes.
+
+    etch: mm lost at every edge of the signal and of the added top ground (the L2 opening is given as etched).
+    connector_y: both connectors this far sideways, mm; needs the full model."""
+    if half and connector_y:raise ValueError('A sideways connector breaks the symmetry; use the full model')
     # Keep material variants separate for both CLI and direct Python callers.
     if pcb_er!=4.5:result_suffix+='_er'+f'{pcb_er:g}'.replace('.','p')
+    # Longer track, same launches: everything right of the track centre moves.
+    if extra_length_mm:result_suffix+='_plus'+f'{extra_length_mm:g}'.replace('.','p')+'mm'
+    if stitched:result_suffix+='_stitched'
+    if launch_ground:result_suffix+=f'_ground{launch_ground:g}'.replace('.','p')
+    if extra_length_mm and transition!='taper':raise ValueError('Longer track is implemented for the tapered launch only')
+    board_length=20.16+extra_length_mm
+    def stretch(points):return [[x+extra_length_mm,y] if x>10.08 else [x,y] for x,y in points]
+    if half:result_suffix+='_half'
     OUT.mkdir(exist_ok=True)
     em.cleanup()
     if l3_opening and not opening:raise ValueError('An L3 opening requires the matching L2 opening')
@@ -161,11 +228,13 @@ def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',
     fr4=em.Material(name='FR4',er=pcb_er,tand=.02,color='#75aa90',opacity=.12)
     ptfe=em.Material(name='PTFE_assumed',er=CONNECTOR.ptfe_er,color='#e7e5d8',opacity=.55)
     air_mat=em.Material(name='Air',er=1,opacity=0)
-    c=CONNECTOR
+    # The pin touches the pad only along y=0. Cut there, that line contact breaks
+    # the CAD kernel, so the half model presses the connector 5 um into the pad.
+    c=replace(CONNECTOR,axis_z=CONNECTOR.axis_z-.005) if half else CONNECTOR
     left_port=-c.rear_gap-c.coax_length
-    right_port=20.16-left_port
+    right_port=board_length-left_port
     air=box(left_port,right_port,-13,13,-7,9,'Air_box',air_mat,0)
-    pcb=box(0,20.16,-8,8,-1.5512,0,'FR4_full_board',fr4,10)
+    pcb=box(0,board_length,-8,8,-1.5512,0,'FR4_full_board',fr4,10)
     pieces=[]
     signal=None
     signal_outline=None
@@ -175,13 +244,16 @@ def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',
             name=layer['name']+('_ground_' if region['net']=='GND_1' else '_signal_')+str(i)
             is_signal=layer['name']=='F.Cu' and region['net']!='GND_1'
             outline=step_signal_outline() if is_signal and transition=='step' else region['outer']
-            face=face_at(outline,layer['z_mm'],region['holes'],name=name)
+            if extra_length_mm:outline=stretch(outline)
+            if etch and is_signal:   # ends move in x, all other edges in y
+                outline=[[x+etch if x<.3 else x-etch if x>board_length-.3 else x,y-np.sign(y)*etch] for x,y in outline]
+            face=face_at(outline,layer['z_mm'],[stretch(h) for h in region['holes']] if extra_length_mm else region['holes'],name=name)
             dz=layer['thickness_mm']*(1 if layer['name']=='F.Cu' else -1)
             solid=em.geo.extrude(face,dz=dz*MM).set_material(copper).prio_set(20)
             solid.name=name
             if opening and (layer['name']=='In1.Cu' or (l3_opening and layer['name']=='In2.Cu')):
                 width,length=opening
-                for xa,xb in ((.28,.28+length),(19.88-length,19.88)):
+                for xa,xb in ((.28,.28+length),(19.88+extra_length_mm-length,19.88+extra_length_mm)):
                     tool=em.geo.Box((xb-xa)*MM,width*MM,.05*MM,
                                     position=(xa*MM,-width/2*MM,
                                               (-.24 if layer['name']=='In1.Cu' else layer['z_mm']-.03)*MM))
@@ -192,8 +264,24 @@ def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',
                 signal=solid
                 signal_outline=outline
     barrels,drills=[],[]
-    for via in data['vias']:
-        x,y=via['xy_mm']; r=via['drill_mm']/2
+    vias=list(data['vias'])
+    if stitched:
+        # Not on the real board: two ground-via rows beside the track, between
+        # the connector footprints, at most 2.5 mm apart, to short L2, L3 and Bottom.
+        xs=np.linspace(4.28,15.88+extra_length_mm,int(np.ceil((11.6+extra_length_mm)/2.5))+1)[1:-1]
+        vias+=[dict(xy_mm=[x,y],drill_mm=.3,x_mm=x) for x in xs for y in (-2.55,2.55)]
+    if launch_ground:
+        # Top ground closer to the pad, with a via row right beside the L2 opening.
+        via_y=launch_via_y(opening,launch_ground)
+        for near in (True,False):
+            for side in (-1,1):
+                xa,xb=(.28,LAUNCH_GROUND_END) if near else (board_length-LAUNCH_GROUND_END,board_length-.28)
+                pieces.append(box(xa,xb,*sorted((side*(.6+launch_ground+etch),side*3.15)),0,TOP_MM,
+                                  f'Launch_ground_{near:d}{side}',copper))
+                vias+=[dict(xy_mm=[x,side*via_y],drill_mm=.3,x_mm=x if near else board_length-x)
+                       for x in np.linspace(.68,5.88,7)]
+    for via in vias:
+        x,y=stretch([via['xy_mm']])[0] if 'x_mm' not in via else (via['x_mm'],via['xy_mm'][1]); r=via['drill_mm']/2
         args=(x*MM,y*MM,-1.5512*MM,0,0,(TOP_MM+1.5512)*MM)
         barrels.append(gmsh.model.occ.addCylinder(*args,(r+.025)*MM))
         drills.append(gmsh.model.occ.addCylinder(*args,r*MM))
@@ -204,13 +292,13 @@ def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',
     port_x=[]
     for number in (1,2):
         # u increases inward from each connector rear face onto the PCB.
-        rear=-c.rear_gap if number==1 else 20.16+c.rear_gap
+        rear=-c.rear_gap if number==1 else board_length+c.rear_gap
         sign=1 if number==1 else -1
         def x(u): return rear+sign*u
         def local_box(ua,ub,ya,yb,za,zb,name):
-            return box(*sorted((x(ua),x(ub))),ya,yb,za,zb,f'J{number}_{name}',copper)
+            return box(*sorted((x(ua),x(ub))),ya+connector_y,yb+connector_y,za,zb,f'J{number}_{name}',copper)
         def local_cylinder(ua,ub,r,name):
-            return cylinder(x(ua),x(ub),r,c.axis_z,f'J{number}_{name}')
+            return cylinder(x(ua),x(ub),r,c.axis_z,f'J{number}_{name}',connector_y)
 
         # Smooth barrel and square flange: bore drilled through both.
         barrel=local_cylinder(-c.coax_length,-c.flange_length,c.barrel_radius,'barrel')
@@ -222,7 +310,7 @@ def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',
         body.name=f'J{number}_shield'
         pieces.append(body)
         # Explicit PTFE annulus, with tapered centre conductor at PCB end.
-        cs=em.CS((0,1,0),(0,0,sign),(sign,0,0),np.array((x(-c.coax_length),0,c.axis_z))*MM)
+        cs=em.CS((0,1,0),(0,0,sign),(sign,0,0),np.array((x(-c.coax_length),connector_y,c.axis_z))*MM)
         dielectric=em.geo.CoaxCylinder(c.bore_radius*MM,c.inner_radius*MM,
                                        (c.coax_length-c.pin_taper_length)*MM,cs=cs,
                                        name=f'J{number}_PTFE_uniform').set_material(ptfe).prio_set(12)
@@ -230,7 +318,7 @@ def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',
         pieces.append(dielectric)
         pin=local_cylinder(-c.coax_length,-c.pin_taper_length,c.inner_radius,'inner_conductor')
         pin.set_material(copper).prio_set(20);pieces.append(pin)
-        cone=em.geo.Cone((x(-c.pin_taper_length)*MM,0,c.axis_z*MM),
+        cone=em.geo.Cone((x(-c.pin_taper_length)*MM,connector_y*MM,c.axis_z*MM),
                          (sign*c.pin_taper_length*MM,0,0),c.inner_radius*MM,c.exposed_pin_radius*MM,
                          name=f'J{number}_pin_taper').set_material(copper).prio_set(20)
         pieces.append(cone)
@@ -251,18 +339,28 @@ def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',
     model.mw.set_resolution(.12)
     frequencies_ghz=FREQUENCIES_GHZ if frequencies_ghz is None else frequencies_ghz
     model.mw.set_frequency(np.asarray(frequencies_ghz)*1e9)
+    if half:
+        keep_half()
+        pieces=[p for p in pieces if p._exists]
     model.commit_geometry()
     ports=[d.face('front') for d in port_dielectrics]
     model.mw.bc.AbsorbingBoundary(air.boundary(),order=1)
+    if half:
+        # E lies in the plane y=0 and H is normal to it: a magnetic wall.
+        from emerge._emerge.selection import FaceSelection
+        model.mw.bc.PMC(FaceSelection(symmetry_faces((right_port-left_port)*16)))
+    # Voltage path from the pin to the shield; tilted off the cut in the half model.
+    path=np.array((np.sqrt(.5),np.sqrt(.5))) if half else np.array((0.,1.))
     for number,port in enumerate(ports,1):
         bc=model.mw.bc.ModalPort(port,number,modetype='TEM',mixed_materials=False)
-        bc.set_integration_line((port_x[number-1]*MM,c.inner_radius*MM,c.axis_z*MM),
-                                (port_x[number-1]*MM,c.bore_radius*MM,c.axis_z*MM))
+        bc.set_integration_line(*((port_x[number-1]*MM,*(a*MM for a in path_yz))
+            for path_yz in ((path*np.array((radius,radius))+(0,c.axis_z) if half else (connector_y+radius,c.axis_z))
+                            for radius in (c.inner_radius,c.bore_radius))))
     report=dict(connector='BWSMA-KE-P001',status='geometry review; no EM or port-mode solve',
                 solver_started=False,units='mm',drawing=DRAWING,source_board_sha256=data['board_sha256'],
                 connector_parameters_mm=asdict(c),assumed_uniform_inner_radius_mm=c.inner_radius,
                 analytic_uniform_coax_Z0_ohm=60/np.sqrt(c.ptfe_er)*np.log(c.bore_radius/c.inner_radius),
-                pcb_layers=[l['name'] for l in data['layers']],board_mm=[20.16,16,1.5862],
+                pcb_layers=[l['name'] for l in data['layers']],board_mm=[board_length,16,1.5862],extra_track_length_mm=extra_length_mm,stitching_vias=len(vias)-len(data['vias']),
                 port_x_mm=port_x,air_box_mm=[[left_port,right_port],[-13,13],[-7,9]],
                 mesh_targets_mm=MESH_MM,l2_opening_mm=list(opening) if opening else None,
                 result_stem=variant_paths(opening,transition,l3_opening)[1]+result_suffix,
@@ -282,8 +380,15 @@ def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',
                   'Ideal solid contact bridges; actual solder geometry and connector plating omitted.',
                   f'FR4 er={pcb_er:g}, loss tangent 0.02; copper conductivity 5.8e7 S/m; no solder mask.',
                   'Port planes are on coax PTFE annuli; solve status is recorded separately.'])
-    report['cad_checks']=check_geometry(signal,pieces,ports)
-    report['opening_checks']=check_openings(pieces,opening,l3_opening)
+    report['cad_checks']=check_geometry(signal,pieces,ports,half)
+    total=sum(gmsh.model.occ.getMass(3,t) for _,t in gmsh.model.getEntities(3))/MM**3
+    air_box=(right_port-left_port)*(13 if half else 26)*16
+    assert abs(total/air_box-1)<1e-5,'CAD volumes overlap or leave holes'
+    report['opening_checks']=check_openings(pieces,opening,l3_opening,extra_length_mm,half)
+    report['half_model']=half
+    if launch_ground:
+        report.update(launch_ground_gap_mm=launch_ground+etch,launch_via_y_mm=via_y,
+                      launch_ground_checks=check_launch_ground(pieces,launch_ground,via_y,board_length,half))
     if transition=='step':
         # Probe the two formerly tapered wings and the extended narrow strip.
         def in_signal(x,y):
@@ -299,16 +404,48 @@ def build(opening=None,transition='taper',frequencies_ghz=None,result_suffix='',
     return model,pcb,signal,pieces,ports,report
 
 
+def refine_curves(model,faces,size,growth,keep):
+    """Fine mesh only along the face edges for which keep(y0, y1) is true (mm)."""
+    curves=set()
+    for _,t in gmsh.model.getBoundary(faces.dimtags,combined=False,oriented=False):
+        b=gmsh.model.getBoundingBox(1,t)
+        if keep(b[1]/MM,b[4]/MM):curves.add(t)
+    assert curves,'No edge selected for refinement'
+    distance_rule(model,'CurvesList',curves,size,growth,model.mesher.max_size)
+
+
+def distance_rule(model,kind,tags,size,growth,largest):
+    """Same size function as EMerge's set_boundary_size, for any set of entities."""
+    field=gmsh.model.mesh.field
+    distance=field.add('Distance');field.setNumbers(distance,kind,sorted(tags))
+    field.setNumber(distance,'Sampling',100)
+    limit=field.add('Threshold')
+    for key,value in dict(InField=distance,SizeMin=size,SizeMax=largest,DistMin=size,
+                          DistMax=(growth*largest-size)/(growth-1)).items():field.setNumber(limit,key,value)
+    model.mesher.mesh_fields.append(limit)
+
+
 def mesh(model,pcb,signal,pieces,ports,report):
     """Actual simulation mesh; neither port modes nor frequencies are solved."""
     model.mesher.set_domain_size(pcb,MESH_MM['substrate']*MM)
     model.mesher.set_boundary_size(signal,MESH_MM['signal_surface']*MM,growth_rate=1.4,max_size=1.2*MM)
-    model.mesher.set_trace_refinement(signal.face('-z'),qualtity_factor=2,
-        min_size=MESH_MM['signal_edge']*MM,edge_size=MESH_MM['signal_edge']*MM,growth_rate=1.5)
+    if report['half_model']:   # real copper edges only, not the cut along the track centre
+        refine_curves(model,signal.face('-z'),MESH_MM['signal_edge']*MM,1.5,lambda a,b:b>.01)
+    else:
+        model.mesher.set_trace_refinement(signal.face('-z'),qualtity_factor=2,
+            min_size=MESH_MM['signal_edge']*MM,edge_size=MESH_MM['signal_edge']*MM,growth_rate=1.5)
     for p in pieces:
-        if p.name.startswith('J'):
-            model.mesher.set_boundary_size(p,MESH_MM['connector_surface']*MM,growth_rate=1.4,max_size=1.2*MM)
+        if p.name.startswith('Launch_ground'):
+            inner=.6+report['launch_ground_gap_mm']   # the edge that faces the pad
+            refine_curves(model,p.face('-z'),2*MESH_MM['signal_edge']*MM,1.5,
+                          lambda a,b:max(abs(abs(a)-inner),abs(abs(b)-inner))<.01)
+    # One distance rule for all connector parts: same sizes as one rule per part,
+    # but the mesher evaluates it once per point instead of 26 times.
+    skin={t for p in pieces if p.name.startswith('J')
+          for _,t in gmsh.model.getBoundary(p.dimtags,combined=False,oriented=False)}
+    distance_rule(model,'SurfacesList',skin,MESH_MM['connector_surface']*MM,1.4,1.2*MM)
     for p in ports: model.mesher.set_face_size(p,MESH_MM['coax_port']*MM)
+    gmsh.option.setNumber('General.NumThreads',12)   # default is one; edges and faces mesh in parallel
     model.generate_mesh()
     gmsh.write(str(OUT/'coupon_coax.msh'))
     report['nodes']=len(gmsh.model.mesh.getNodes()[0])
@@ -380,6 +517,8 @@ def load_mesh(model,report):
         assert saved[key]==report[key], f'Saved mesh mismatch: {key}; regenerate with --mesh'
     assert saved.get('l2_opening_mm')==report.get('l2_opening_mm'), 'Saved mesh cutout mismatch'
     assert saved.get('l3_opening_mm')==report.get('l3_opening_mm'), 'Saved mesh L3 cutout mismatch'
+    assert saved.get('launch_ground_gap_mm')==report.get('launch_ground_gap_mm'), 'Saved mesh launch ground mismatch'
+    assert saved.get('half_model',False)==report['half_model'], 'Saved mesh half/full mismatch'
     assert saved.get('launch_transition','taper')==report['launch_transition'], 'Saved mesh transition mismatch'
     gmsh.merge(str(OUT/'coupon_coax.msh'))
     assert len(gmsh.model.mesh.getNodes()[0])==saved['nodes']
@@ -391,14 +530,16 @@ def load_mesh(model,report):
 
 
 def solve(model,report):
-    """One explicit frequency sweep; preserve native and 50-ohm references."""
+    """One explicit frequency sweep; preserve native and 50-ohm references.
+
+    Half a 50-ohm coax carries half the current, so its reference is 100 ohm."""
     from emerge._emerge.physics.microwave.microwave_data import renormalise_s
     result_stem=report['result_stem']
     path=HERE/f'{result_stem}.json'
     model.mw.set_basis_space(element_order=1)
     report.update(status='running',solver_started=True,element_order=1,
                   frequency_group_size=1,
-                  reference_planes='coax annuli x=-8.10 and 28.26 mm; connectors included')
+                  reference_planes=f'coax annuli x={report["port_x_mm"][0]:.2f} and {report["port_x_mm"][1]:.2f} mm; connectors included')
     path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     start=time.perf_counter()
     try:
@@ -418,7 +559,7 @@ def solve(model,report):
         assert s.shape==(len(report['frequencies_GHz']),2,2) and np.all(np.isfinite(s))
         assert np.allclose(f,np.asarray(report['frequencies_GHz'])*1e9)
         np.savez(HERE/f'{result_stem}.npz',f=f,Smat=s,Z0=z,beta=beta,
-                 Smat50=renormalise_s(s,z,50.))
+                 Smat50=renormalise_s(s,z,100. if report['half_model'] else 50.))
         report.update(status='completed',solve_seconds=time.perf_counter()-start)
     except Exception as error:
         report.update(status='failed',error=repr(error),solve_seconds=time.perf_counter()-start)
@@ -442,10 +583,18 @@ def main():
                         help='Also remove L3 copper in the matching L2 windows; Bottom stays intact')
     parser.add_argument('--pcb-er',type=float,default=4.5,
                         help='Relative permittivity of the homogeneous PCB substrate; tan(delta) remains 0.02')
+    parser.add_argument('--extra-length',type=float,default=0.,metavar='MM',
+                        help='Insert this much extra uniform track; launches and connectors are unchanged')
+    parser.add_argument('--stitched',action='store_true',
+                        help='Add ground-via rows beside the track (not on the real board) to suppress plane resonances')
+    parser.add_argument('--launch-ground',type=float,metavar='GAP_MM',
+                        help='Top ground this far from the signal pad, with close vias (today: 1.35 mm, no extra vias)')
+    parser.add_argument('--half',action='store_true',
+                        help='Solve only y>0 with a magnetic wall on the symmetry plane; same S-parameters')
     parser.add_argument('--transition',choices=('taper','step'),default='taper',
                         help='Original KiCad tapers or abrupt 1.2-to-0.37 mm shoulders at pad inner edges')
-    parser.add_argument('--frequency-grid',choices=('broadband','flatness','broadband-check'),default='broadband',
-                        help='Original 20 points; 11 flatness points; or 0.5–6.5 GHz check including both earlier grids')
+    parser.add_argument('--frequency-grid',choices=('broadband','flatness','launch','broadband-check'),default='broadband',
+                        help='Original 20 points; 11 flatness points; 5 launch points; or 0.5–6.5 GHz check including both earlier grids')
     parser.add_argument('--solve',action='store_true',help='Explicit first-order EM sweep')
     viewer=parser.add_mutually_exclusive_group()
     viewer.add_argument('--view',action='store_true',help='EMerge native interactive geometry')
@@ -457,6 +606,13 @@ def main():
         parser.error(f'Cutout width must be >0 and <= {max_width:g} mm (inner ground-pin edges); length >0 and <=6.0 mm (through taper).')
     if args.l3_opening and not args.l2_opening:parser.error('--l3-opening requires --l2-opening WIDTH LENGTH')
     OUT,_=variant_paths(args.l2_opening,args.transition,args.l3_opening)
+    if args.extra_length<0:parser.error('--extra-length must be zero or positive')
+    if args.extra_length:OUT=OUT.with_name(OUT.name+f'_plus{args.extra_length:g}mm'.replace('.','p'))
+    if args.stitched:OUT=OUT.with_name(OUT.name+'_stitched')
+    if args.launch_ground is not None:
+        if not .2<=args.launch_ground<1.35:parser.error('--launch-ground must be at least 0.2 and below 1.35 mm')
+        OUT=OUT.with_name(OUT.name+f'_ground{args.launch_ground:g}'.replace('.','p'))
+    if args.half:OUT=OUT.with_name(OUT.name+'_half')
     if args.mesh_profile!='standard':
         MESH_MM=({'refined':REFINED_MESH_MM,'finer':FINER_MESH_MM}[args.mesh_profile]).copy()
         OUT=OUT.with_name(OUT.name+'_mesh_'+args.mesh_profile)
@@ -466,12 +622,13 @@ def main():
         parser.error('Save CAD images and inspect the FEM mesh in separate commands.')
     frequencies=FLATNESS_FREQUENCIES_GHZ if args.frequency_grid=='flatness' else FREQUENCIES_GHZ
     suffix='_5p3to6p3GHz' if args.frequency_grid=='flatness' else ''
+    if args.frequency_grid=='launch':frequencies,suffix=LAUNCH_FREQUENCIES_GHZ,'_launch5'
     if args.frequency_grid=='broadband-check':
         frequencies=sorted(set(FREQUENCIES_GHZ+FLATNESS_FREQUENCIES_GHZ+
                                [round(.5*k,10) for k in range(1,14)]))
         suffix='_0p5to6p5GHz'
     if args.mesh_profile!='standard':suffix+='_mesh_'+args.mesh_profile
-    model,pcb,signal,pieces,ports,report=build(args.l2_opening,args.transition,frequencies,suffix,args.l3_opening,args.pcb_er)
+    model,pcb,signal,pieces,ports,report=build(args.l2_opening,args.transition,frequencies,suffix,args.l3_opening,args.pcb_er,args.extra_length,args.stitched,args.launch_ground,args.half)
     report['mesh_profile']=args.mesh_profile
     if args.images:images(pcb,pieces,ports,args.l2_opening,args.transition,args.l3_opening)
     if args.reuse_mesh:load_mesh(model,report)
