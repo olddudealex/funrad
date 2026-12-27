@@ -1,0 +1,2013 @@
+(kicad_sch
+	(version 20250610)
+	(generator "konnect")
+	(generator_version "10.0")
+	(uuid "4e3610db-1415-465b-bc37-fa06157698a7")
+	(paper "A3")
+	(lib_symbols
+		(symbol "Frontend:SMA_BWSMA-KE-P001"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 2.794 -0.762 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "BWSMA-KE-P001"
+				(at 9.398 -2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C496550"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SMA_BWSMA-KE-P001_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy -0.508 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.778 0)
+					(mid 0.222 -1.8079)
+					(end -1.778 -0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -1.778 0.508)
+					(mid 0.2221 1.8084)
+					(end 1.778 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.508)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54)
+						(xy 0 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SMA_BWSMA-KE-P001_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "In"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "Ext"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(wire
+		(pts
+			(xy 33.02 182.88)
+			(xy 30.48 182.88)
+		)
+		(uuid "874c1763-de19-4610-81be-633b15785664")
+	)
+	(wire
+		(pts
+			(xy 83.82 182.88)
+			(xy 81.28 182.88)
+		)
+		(uuid "b334cbe5-0479-4a59-b4d8-fd7388b4f3c1")
+	)
+	(wire
+		(pts
+			(xy 38.1 187.96)
+			(xy 38.1 190.5)
+		)
+		(uuid "f7ccfaab-bcf9-4bd7-b00b-793beb32e097")
+	)
+	(wire
+		(pts
+			(xy 88.9 187.96)
+			(xy 88.9 190.5)
+		)
+		(uuid "c1fb36ec-a41a-4215-8093-8c089c3654e0")
+	)
+	(wire
+		(pts
+			(xy 38.1 50.8)
+			(xy 38.1 53.34)
+		)
+		(uuid "1695f0a5-36bc-4a86-945a-9b080ac17e02")
+	)
+	(wire
+		(pts
+			(xy 88.9 50.8)
+			(xy 88.9 53.34)
+		)
+		(uuid "025b118e-4c6b-4a71-b4be-39974d355780")
+	)
+	(wire
+		(pts
+			(xy 165.1 50.8)
+			(xy 165.1 53.34)
+		)
+		(uuid "af648479-0a89-49f7-9937-a0a3f9a70663")
+	)
+	(wire
+		(pts
+			(xy 215.9 50.8)
+			(xy 215.9 53.34)
+		)
+		(uuid "659fc2f2-72aa-469b-aadf-840f7783ee3a")
+	)
+	(wire
+		(pts
+			(xy 292.1 50.8)
+			(xy 292.1 53.34)
+		)
+		(uuid "9c5a72a1-9663-422a-8389-d6c1bf2414fe")
+	)
+	(wire
+		(pts
+			(xy 342.9 50.8)
+			(xy 342.9 53.34)
+		)
+		(uuid "23af9106-cce7-4861-9c26-cf02a08cd10e")
+	)
+	(wire
+		(pts
+			(xy 38.1 96.52)
+			(xy 38.1 99.06)
+		)
+		(uuid "a8a75782-d2ca-4b20-a1bb-a1ac34f5931e")
+	)
+	(wire
+		(pts
+			(xy 88.9 96.52)
+			(xy 88.9 99.06)
+		)
+		(uuid "422f14a4-9bf1-4fb5-a2d2-375ab451843e")
+	)
+	(wire
+		(pts
+			(xy 165.1 96.52)
+			(xy 165.1 99.06)
+		)
+		(uuid "9918e6f6-345f-43b1-a5e8-e1c8521d0205")
+	)
+	(wire
+		(pts
+			(xy 215.9 96.52)
+			(xy 215.9 99.06)
+		)
+		(uuid "1bc572c9-8241-4246-9334-e255fc7e1d7d")
+	)
+	(wire
+		(pts
+			(xy 292.1 96.52)
+			(xy 292.1 99.06)
+		)
+		(uuid "45bff707-2224-4567-844b-822e98dcb494")
+	)
+	(wire
+		(pts
+			(xy 342.9 96.52)
+			(xy 342.9 99.06)
+		)
+		(uuid "f56bc901-da7f-4c0f-ab39-177aadbc9d48")
+	)
+	(wire
+		(pts
+			(xy 33.02 137.16)
+			(xy 30.48 137.16)
+		)
+		(uuid "a94610ef-08dd-4843-ac18-387e00ebb372")
+	)
+	(wire
+		(pts
+			(xy 38.1 142.24)
+			(xy 38.1 144.78)
+		)
+		(uuid "da5a9389-6411-44a8-a655-88fe0dc3e00c")
+	)
+	(wire
+		(pts
+			(xy 165.1 142.24)
+			(xy 165.1 144.78)
+		)
+		(uuid "2e73455e-f4cc-49d5-aa98-148dfbaf24bf")
+	)
+	(wire
+		(pts
+			(xy 215.9 140.97)
+			(xy 215.9 143.51)
+		)
+		(uuid "6f7cb210-8206-4af3-bb41-0a1c9957381b")
+	)
+	(wire
+		(pts
+			(xy 33.02 45.72)
+			(xy 30.48 45.72)
+		)
+		(uuid "95590be8-b75d-420d-acd3-f15c15640422")
+	)
+	(wire
+		(pts
+			(xy 83.82 45.72)
+			(xy 81.28 45.72)
+		)
+		(uuid "c030479d-86e4-4bec-9b7a-8e41a65c904d")
+	)
+	(wire
+		(pts
+			(xy 160.02 45.72)
+			(xy 157.48 45.72)
+		)
+		(uuid "d83be46e-d223-464c-b39e-b6c8faddbe93")
+	)
+	(wire
+		(pts
+			(xy 210.82 45.72)
+			(xy 208.28 45.72)
+		)
+		(uuid "915e6bf9-aa2c-4ac3-bfdc-390cf5d1ab7a")
+	)
+	(wire
+		(pts
+			(xy 287.02 45.72)
+			(xy 284.48 45.72)
+		)
+		(uuid "00772dc9-1800-492e-b1fb-598790e75116")
+	)
+	(wire
+		(pts
+			(xy 337.82 45.72)
+			(xy 335.28 45.72)
+		)
+		(uuid "a8768ea3-6b26-4900-92b1-03a4732cb2f1")
+	)
+	(wire
+		(pts
+			(xy 33.02 91.44)
+			(xy 30.48 91.44)
+		)
+		(uuid "4430d4d8-4ad0-466e-a7fb-e192a287b8a5")
+	)
+	(wire
+		(pts
+			(xy 83.82 91.44)
+			(xy 81.28 91.44)
+		)
+		(uuid "398034cb-5ee2-472f-bd5a-4b6b4c7c8318")
+	)
+	(wire
+		(pts
+			(xy 160.02 91.44)
+			(xy 157.48 91.44)
+		)
+		(uuid "51506a32-14fa-415a-bd67-c9b9f1877786")
+	)
+	(wire
+		(pts
+			(xy 210.82 91.44)
+			(xy 208.28 91.44)
+		)
+		(uuid "96614bc4-4d66-4faf-a522-d1eaf56d5636")
+	)
+	(wire
+		(pts
+			(xy 287.02 91.44)
+			(xy 284.48 91.44)
+		)
+		(uuid "0c092a39-d6af-44f1-a0de-555ca19f4e92")
+	)
+	(wire
+		(pts
+			(xy 337.82 91.44)
+			(xy 335.28 91.44)
+		)
+		(uuid "d73b1bc9-f099-466a-8209-0c897703e457")
+	)
+	(wire
+		(pts
+			(xy 160.02 137.16)
+			(xy 157.48 137.16)
+		)
+		(uuid "fc188f6c-57da-4be3-a547-2ec5999ac003")
+	)
+	(wire
+		(pts
+			(xy 215.9 133.35)
+			(xy 215.9 130.81)
+		)
+		(uuid "3a53df3e-fc70-4625-bd92-5c7953d895c1")
+	)
+	(label "LONG"
+		(at 30.48 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "00354854-551d-4433-9db5-0e6fd075678d")
+	)
+	(label "LONG"
+		(at 81.28 182.88 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "051a9286-9071-4a4f-9aa2-f630f850439a")
+	)
+	(label "GND"
+		(at 38.1 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "74873d58-2eb8-4172-b597-c5300015042f")
+	)
+	(label "GND"
+		(at 88.9 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b9febbd-1970-4ae1-ae61-d37ab253abbd")
+	)
+	(label "GND"
+		(at 38.1 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "eae9389b-0243-4e43-a398-d592bd7de8da")
+	)
+	(label "GND"
+		(at 88.9 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf51ef48-bab1-4ae2-b3a4-8a3d03ff646d")
+	)
+	(label "GND"
+		(at 165.1 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "88bef3e5-794a-408c-be09-6613f66c3131")
+	)
+	(label "GND"
+		(at 215.9 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "157d5222-e9e7-4197-bdd3-9d63b9306026")
+	)
+	(label "GND"
+		(at 292.1 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0dcba519-8001-4e14-b7ac-147258555f9b")
+	)
+	(label "GND"
+		(at 342.9 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6cf2383d-034b-40fb-99de-dde99f0566a4")
+	)
+	(label "GND"
+		(at 38.1 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a456ad83-6222-4314-90b1-96586a27fc66")
+	)
+	(label "GND"
+		(at 88.9 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9563e3bf-e747-4e38-9b93-132d0ece6c7a")
+	)
+	(label "GND"
+		(at 165.1 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "97052d90-2094-4209-a815-180ce3c4814a")
+	)
+	(label "GND"
+		(at 215.9 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "24ee7cab-457e-4545-8546-37a7557fe1ab")
+	)
+	(label "GND"
+		(at 292.1 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c7f719d1-85ee-4e73-a22f-83b1f4cc9ad5")
+	)
+	(label "GND"
+		(at 342.9 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4a9d5cd1-ee25-4362-a410-f58c85d2b0bd")
+	)
+	(label "GND"
+		(at 30.48 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6fc0bc4c-2967-4087-bf03-b3a43c8cfb23")
+	)
+	(label "GND"
+		(at 38.1 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "92fdd54d-b29c-4cbf-a792-22bd7747b05f")
+	)
+	(label "GND"
+		(at 165.1 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "74618523-9d99-4bf3-bc15-5f0b3bdcf933")
+	)
+	(label "GND"
+		(at 215.9 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "713f6dc6-8615-43bf-b9e4-6ca1dfffa7f7")
+	)
+	(label "A10"
+		(at 30.48 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5309f3c2-ba3a-4851-a320-e0dc5fe0ffb4")
+	)
+	(label "A10"
+		(at 81.28 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f9a8a3c5-e226-47d8-8c28-bb163e52c565")
+	)
+	(label "B10"
+		(at 157.48 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c8dc5509-c342-47f5-981b-54ecf1ffee08")
+	)
+	(label "B10"
+		(at 208.28 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fd023922-2d4d-4c43-9c49-e77aafd3a816")
+	)
+	(label "C10"
+		(at 284.48 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "36fa7f69-ef0f-4361-a3ab-5235bebba569")
+	)
+	(label "C10"
+		(at 335.28 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7342be5e-b128-4a34-8a0b-18e5334f1307")
+	)
+	(label "A17"
+		(at 30.48 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "97465f30-4309-40a5-bd1a-89b147c5a917")
+	)
+	(label "A17"
+		(at 81.28 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a17d1eb5-f35a-410d-89f5-a5ea6dc19cbf")
+	)
+	(label "B17"
+		(at 157.48 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "22157744-08b4-44e2-ba64-16c701979df7")
+	)
+	(label "B17"
+		(at 208.28 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5548104c-f7af-4d8c-8b7b-057c9c9804a6")
+	)
+	(label "C17"
+		(at 284.48 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e3773591-7885-4808-b465-c4b923af90ca")
+	)
+	(label "C17"
+		(at 335.28 91.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9efc24b9-42b2-4a6e-9ce3-22d2f4a8ffbc")
+	)
+	(label "LOAD"
+		(at 157.48 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "53b83d15-b718-473b-a527-2147a6d4f607")
+	)
+	(label "LOAD"
+		(at 215.9 130.81 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ab89029b-2b37-4d1a-b498-f47909961d2e")
+	)
+  (text "LONG 89.5 mm | launch A, L2 opening 2 x 5.65 mm"
+    (at 25.400000000000002 167.64 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "4f42d5a0-b9e8-46fd-882c-945e86fe602e")
+  )
+  (text "if loss or Dk look different from revision B"
+    (at 25.400000000000002 171.45 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "6c5a5ca6-8461-46bf-8a21-2a9a79309f12")
+  )
+  (text "A 10 mm | launch A, L2 opening 2 x 5.65 mm"
+    (at 25.400000000000002 30.479999999999997 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "88f3776f-72ef-401e-a42a-ebe947a2559d")
+  )
+  (text "solder first"
+    (at 25.400000000000002 34.29 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "9d580ef5-b81f-4a57-845a-76b67295a27d")
+  )
+  (text "B 10 mm | launch B, L2 opening 2 x 5.5 mm"
+    (at 152.4 30.479999999999997 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "e5624d6f-15b6-47c1-aaa5-6501ae0e9a1c")
+  )
+  (text "if launch A is worse than -30 dB"
+    (at 152.4 34.29 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "0e7840a9-4b18-46ca-b605-a515acf29e6d")
+  )
+  (text "C 10 mm | launch C, L2 opening 1.85 x 5.65 mm"
+    (at 279.40000000000003 30.479999999999997 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "dfc47183-af8c-4281-be96-7b56665dbd24")
+  )
+  (text "if launch A is worse than -30 dB"
+    (at 279.40000000000003 34.29 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "af36ea49-b924-4505-a640-98fd415cf229")
+  )
+  (text "A 17 mm | launch A, L2 opening 2 x 5.65 mm"
+    (at 25.400000000000002 76.2 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "5bd6185d-3380-4c3d-bae2-b982ed0b04e2")
+  )
+  (text "solder first"
+    (at 25.400000000000002 80.00999999999999 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "8a60e7aa-37df-4bd4-ac5f-6b87783a2562")
+  )
+  (text "B 17 mm | launch B, L2 opening 2 x 5.5 mm"
+    (at 152.4 76.2 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "71b395b8-78e4-4932-b8b4-3cec3e276a24")
+  )
+  (text "if launch A is worse than -30 dB"
+    (at 152.4 80.00999999999999 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "030d5e7b-7767-4ed4-84a4-8063887735bf")
+  )
+  (text "C 17 mm | launch C, L2 opening 1.85 x 5.65 mm"
+    (at 279.40000000000003 76.2 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "283a6b6c-2d41-48cd-8993-fedf3f55bcaa")
+  )
+  (text "if launch A is worse than -30 dB"
+    (at 279.40000000000003 80.00999999999999 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "4f9f3eae-9c5a-4de8-a537-cbce1bf87bab")
+  )
+  (text "SHORT | launch A, L2 opening 2 x 5.65 mm"
+    (at 25.400000000000002 121.92 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "82b98d6e-2a85-49bd-953a-a39f0cd2edab")
+  )
+  (text "solder first"
+    (at 25.400000000000002 125.72999999999999 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "eb9876f1-d676-4c86-b743-8b6da3aed3bd")
+  )
+  (text "50 OHM | launch A, L2 opening 2 x 5.65 mm"
+    (at 152.4 121.92 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "a6737e58-1558-40b6-8cf4-c3c8aa4ed752")
+  )
+  (text "to choose a load for the radar"
+    (at 152.4 125.72999999999999 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "56f1aad7-d7ef-4629-9a01-a82c1b75f9aa")
+  )
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 38.1 182.88 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5f065913-42c6-4b7f-8e86-691ec12361e1")
+		(property "Reference" "J14"
+			(at 40.894 183.642 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 47.498 185.674 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 38.1 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 38.1 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 38.1 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 88.9 182.88 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4828824f-86a2-4d3a-b6a7-5f3eb5e03634")
+		(property "Reference" "J15"
+			(at 91.694 183.642 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 98.298 185.674 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 88.9 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 88.9 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 88.9 182.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 38.1 45.72 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7acb9d20-fcb1-4d0c-9ad0-04c92b540719")
+		(property "Reference" "J1"
+			(at 40.894 46.482 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 47.498 48.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 38.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 38.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 38.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 88.9 45.72 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ec69d628-1790-48bc-a9fb-0b21631d3c2b")
+		(property "Reference" "J2"
+			(at 91.694 46.482 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 98.298 48.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 88.9 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 88.9 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 88.9 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 165.1 45.72 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "052a256d-5ddc-4700-ac94-0f59a29823f3")
+		(property "Reference" "J6"
+			(at 167.894 46.482 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 174.498 48.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 165.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 165.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 165.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 215.9 45.72 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7fd69060-ecdf-4b7d-beff-1bdf20c87f56")
+		(property "Reference" "J7"
+			(at 218.694 46.482 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 225.298 48.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 215.9 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 215.9 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 215.9 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 292.1 45.72 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "31944c84-b988-41ea-af76-292976959aac")
+		(property "Reference" "J10"
+			(at 294.894 46.482 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 301.498 48.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 292.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 292.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 292.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 342.9 45.72 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5b24ae90-4c25-468d-9871-4d8a696148dd")
+		(property "Reference" "J11"
+			(at 345.694 46.482 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 352.298 48.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 342.9 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 342.9 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 342.9 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 38.1 91.44 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c8a92d9f-7b09-4356-84d1-df00a718d3a4")
+		(property "Reference" "J3"
+			(at 40.894 92.202 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 47.498 94.234 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 38.1 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 38.1 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 38.1 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 88.9 91.44 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "834a4f19-6ec9-4de7-93a5-0396910a7dd3")
+		(property "Reference" "J4"
+			(at 91.694 92.202 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 98.298 94.234 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 88.9 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 88.9 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 88.9 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 165.1 91.44 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "528f8bb1-6aab-4a55-ad74-08c2f2c83bf9")
+		(property "Reference" "J8"
+			(at 167.894 92.202 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 174.498 94.234 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 165.1 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 165.1 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 165.1 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 215.9 91.44 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6005072e-44e7-4a3f-a2aa-f665ab079ddc")
+		(property "Reference" "J9"
+			(at 218.694 92.202 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 225.298 94.234 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 215.9 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 215.9 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 215.9 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 292.1 91.44 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f2ddaa86-fc79-4f86-ad44-74159f8f4b5e")
+		(property "Reference" "J12"
+			(at 294.894 92.202 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 301.498 94.234 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 292.1 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 292.1 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 292.1 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 342.9 91.44 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "162785d1-f8ae-4993-ab47-e1d96c368045")
+		(property "Reference" "J13"
+			(at 345.694 92.202 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 352.298 94.234 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 342.9 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 342.9 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 342.9 91.44 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 38.1 137.16 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "422d7820-d95b-4057-9ade-6c39dc935b5c")
+		(property "Reference" "J5"
+			(at 40.894 137.922 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 47.498 139.954 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 38.1 137.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 38.1 137.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 38.1 137.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 165.1 137.16 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "17dd6baf-56b0-4a7b-bc64-602f51b715ec")
+		(property "Reference" "J16"
+			(at 167.894 137.922 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 174.498 139.954 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 165.1 137.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 165.1 137.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 165.1 137.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "J16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 137.16 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6ae0fff4-40dc-498d-978b-b96b0582231c")
+		(property "Reference" "R1"
+			(at 217.932 137.16 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "49.9 1%"
+			(at 215.9 137.16 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 215.9 137.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 137.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 137.16 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Lines"
+				(path "/4e3610db-1415-465b-bc37-fa06157698a7"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+)

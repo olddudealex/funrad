@@ -1,0 +1,1362 @@
+(kicad_sch
+	(version 20250610)
+	(generator "konnect")
+	(generator_version "10.0")
+	(uuid "26665120-589c-4d42-84cb-616f1f7cb4c2")
+	(paper "A3")
+	(lib_symbols
+		(symbol "Frontend:SMA_BWSMA-KE-P001"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 2.794 -0.762 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "BWSMA-KE-P001"
+				(at 9.398 -2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C496550"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SMA_BWSMA-KE-P001_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy -0.508 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.778 0)
+					(mid 0.222 -1.8079)
+					(end -1.778 -0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -1.778 0.508)
+					(mid 0.2221 1.8084)
+					(end 1.778 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.508)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54)
+						(xy 0 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SMA_BWSMA-KE-P001_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "In"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "Ext"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Frontend:DirCoupler_HalfWave"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "PD"
+				(at 0 6.3500 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "DirCoupler_HalfWave"
+				(at 0 -6.3500 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "DirCoupler_HalfWave_0_1"
+				(rectangle
+					(start -10.16 3.81)
+					(end 10.16 -3.81)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -12.7 2.54 0)
+					(length 2.54)
+					(name "In"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 2.54 180)
+					(length 2.54)
+					(name "Thru"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -2.54 0)
+					(length 2.54)
+					(name "Isolated"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "Coupled"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(wire
+		(pts
+			(xy 33.02 45.72)
+			(xy 30.48 45.72)
+		)
+		(uuid "ff10d60a-f35d-4715-bf2e-89d9345a22de")
+	)
+	(wire
+		(pts
+			(xy 64.77 63.5)
+			(xy 62.23 63.5)
+		)
+		(uuid "8fd8110e-cdfe-4cee-83a7-cf5041d585f4")
+	)
+	(wire
+		(pts
+			(xy 38.1 50.8)
+			(xy 38.1 53.34)
+		)
+		(uuid "82a1f082-0ff9-4500-8589-1371db535e43")
+	)
+	(wire
+		(pts
+			(xy 116.84 50.8)
+			(xy 116.84 53.34)
+		)
+		(uuid "6a246fc9-d947-4eec-a673-b0a186c2e479")
+	)
+	(wire
+		(pts
+			(xy 38.1 91.44)
+			(xy 38.1 93.98)
+		)
+		(uuid "90638b82-35c9-4bf6-a356-04f7c726c091")
+	)
+	(wire
+		(pts
+			(xy 116.84 91.44)
+			(xy 116.84 93.98)
+		)
+		(uuid "dd6d87ec-1af9-4a48-9325-018720728a57")
+	)
+	(wire
+		(pts
+			(xy 165.1 50.8)
+			(xy 165.1 53.34)
+		)
+		(uuid "2d61bd56-8548-4d47-9a33-7f86556f29a6")
+	)
+	(wire
+		(pts
+			(xy 243.84 50.8)
+			(xy 243.84 53.34)
+		)
+		(uuid "699bac82-f826-4c0e-aa2b-cffa0fc1a4f0")
+	)
+	(wire
+		(pts
+			(xy 165.1 91.44)
+			(xy 165.1 93.98)
+		)
+		(uuid "932f9f72-7eac-4998-a4d5-f2fc9f248595")
+	)
+	(wire
+		(pts
+			(xy 243.84 91.44)
+			(xy 243.84 93.98)
+		)
+		(uuid "6ce90163-2caf-432a-a7f7-33ab5b14723c")
+	)
+	(wire
+		(pts
+			(xy 111.76 45.72)
+			(xy 109.22 45.72)
+		)
+		(uuid "889d55f3-944c-48ad-b66d-62dcc17bf609")
+	)
+	(wire
+		(pts
+			(xy 90.17 63.5)
+			(xy 92.71 63.5)
+		)
+		(uuid "334c4fba-7df9-4196-bc82-40861c2f19a5")
+	)
+	(wire
+		(pts
+			(xy 33.02 86.36)
+			(xy 30.48 86.36)
+		)
+		(uuid "76416455-a9d2-4920-859e-db097ea97e00")
+	)
+	(wire
+		(pts
+			(xy 64.77 68.58)
+			(xy 62.23 68.58)
+		)
+		(uuid "e1db9039-a85e-4b4d-812e-843a315f7c73")
+	)
+	(wire
+		(pts
+			(xy 111.76 86.36)
+			(xy 109.22 86.36)
+		)
+		(uuid "554b3ea9-9754-4b9e-b01c-49a6484ff0e0")
+	)
+	(wire
+		(pts
+			(xy 90.17 68.58)
+			(xy 92.71 68.58)
+		)
+		(uuid "f0247ec0-ae8c-4924-9ba8-4fb071cc8ddb")
+	)
+	(wire
+		(pts
+			(xy 160.02 45.72)
+			(xy 157.48 45.72)
+		)
+		(uuid "e9cc07f9-7087-4a94-880d-635461f877b7")
+	)
+	(wire
+		(pts
+			(xy 191.77 63.5)
+			(xy 189.23 63.5)
+		)
+		(uuid "82da3bd5-fd83-4e3d-8078-5e12dd75a116")
+	)
+	(wire
+		(pts
+			(xy 238.76 45.72)
+			(xy 236.22 45.72)
+		)
+		(uuid "de868fc7-7f5a-4230-b029-eed9b894abff")
+	)
+	(wire
+		(pts
+			(xy 217.17 63.5)
+			(xy 219.71 63.5)
+		)
+		(uuid "467b4bbb-0aa3-4338-9bd4-2141de618f4f")
+	)
+	(wire
+		(pts
+			(xy 160.02 86.36)
+			(xy 157.48 86.36)
+		)
+		(uuid "ff4df0ea-50ca-48f8-af62-3a4a59eef85a")
+	)
+	(wire
+		(pts
+			(xy 191.77 68.58)
+			(xy 189.23 68.58)
+		)
+		(uuid "a8258a97-52b0-41a5-8469-a5937e63c756")
+	)
+	(wire
+		(pts
+			(xy 238.76 86.36)
+			(xy 236.22 86.36)
+		)
+		(uuid "18226b62-b9aa-41d9-a147-9e5584bd35a6")
+	)
+	(wire
+		(pts
+			(xy 217.17 68.58)
+			(xy 219.71 68.58)
+		)
+		(uuid "12d1754d-5983-4419-a697-2a8a5408343b")
+	)
+	(label "C136_IN"
+		(at 30.48 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d5669c8e-eb42-479a-9ead-e7519b25c3d9")
+	)
+	(label "C136_IN"
+		(at 62.23 63.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d9a2e424-de9c-4b2d-8fce-d773a852d973")
+	)
+	(label "GND"
+		(at 38.1 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "32dc02d1-2ddb-4eeb-8a91-296165b27b96")
+	)
+	(label "GND"
+		(at 116.84 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ddfe9b00-eb45-4e39-b520-e069e8ebecf1")
+	)
+	(label "GND"
+		(at 38.1 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c58c6a11-ff36-419e-b5c9-d031557e3bc4")
+	)
+	(label "GND"
+		(at 116.84 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7e9bc86e-5b57-4726-95cf-c4585af5b793")
+	)
+	(label "GND"
+		(at 165.1 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3d7f5821-d614-471c-b945-d8047ce13d61")
+	)
+	(label "GND"
+		(at 243.84 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0ef5c80-13c4-41ea-a4ce-550244f8d724")
+	)
+	(label "GND"
+		(at 165.1 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "98676505-a908-4c87-b15d-632477c32d23")
+	)
+	(label "GND"
+		(at 243.84 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c79a5a13-27b3-4dd6-8066-668eee8731d4")
+	)
+	(label "C136_THRU"
+		(at 109.22 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "460775ed-6c50-4475-ae0b-075cee0fc683")
+	)
+	(label "C136_THRU"
+		(at 92.71 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5fb5be49-4edc-45b7-acb8-9330d38c9e48")
+	)
+	(label "C136_ISO"
+		(at 30.48 86.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "33c34544-12b9-4b35-a904-dd6c5cbd598e")
+	)
+	(label "C136_ISO"
+		(at 62.23 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fcbe42d6-6f85-40d1-b54c-0b45a2a2dfd9")
+	)
+	(label "C136_CPL"
+		(at 109.22 86.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "09b7bfcd-ed85-4292-83b8-fcaa0e421e82")
+	)
+	(label "C136_CPL"
+		(at 92.71 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "76612669-3aa7-4a17-9c94-e1a014796a35")
+	)
+	(label "C140_IN"
+		(at 157.48 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "040a20eb-e0f1-4352-8762-474c936ce6a2")
+	)
+	(label "C140_IN"
+		(at 189.23 63.5 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "560ac1d6-a019-43a8-b3bf-917369b1e423")
+	)
+	(label "C140_THRU"
+		(at 236.22 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1eebdac1-cf5b-4c51-b4c8-694b0d24d1c8")
+	)
+	(label "C140_THRU"
+		(at 219.71 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b1d2cf43-d6fd-49a2-9c81-30f52e9a3b27")
+	)
+	(label "C140_ISO"
+		(at 157.48 86.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6d452fba-0116-4652-ae27-3faee97540af")
+	)
+	(label "C140_ISO"
+		(at 189.23 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "30e07abe-7c6d-4afd-bc5b-d26280fe66df")
+	)
+	(label "C140_CPL"
+		(at 236.22 86.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0cf437f3-12c9-47bc-a7ed-0bba13e20dc0")
+	)
+	(label "C140_CPL"
+		(at 219.71 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c350f369-78a3-43b9-8b4d-ff41296e3711")
+	)
+  (text "COUPLER 13.6 | launch A, L2 opening 2 x 5.65 mm"
+    (at 25.400000000000002 30.479999999999997 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "723de11e-632a-4cf5-8083-dddf72023dd2")
+  )
+  (text "solder first"
+    (at 25.400000000000002 34.29 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "d43d9390-08c7-41ef-a1bb-3186b5a71a1b")
+  )
+  (text "COUPLER 14.0 | launch A, L2 opening 2 x 5.65 mm"
+    (at 152.4 30.479999999999997 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "47e1d7ef-7263-4cd2-bd05-2fa929f897de")
+  )
+  (text "if the 13.6 mm coupler peaks above 5.8 GHz"
+    (at 152.4 34.29 0)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "80d31db4-775b-4a45-9861-6bfe411e2ab9")
+  )
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 38.1 45.72 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cdae6ee0-759e-458f-bbb9-c3d6c8c3aa37")
+		(property "Reference" "J1"
+			(at 40.894 46.482 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 47.498 48.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 38.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 38.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 38.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Couplers"
+				(path "/26665120-589c-4d42-84cb-616f1f7cb4c2"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 116.84 45.72 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4593b4e1-fd45-4481-97b3-7f40f0d481ff")
+		(property "Reference" "J2"
+			(at 119.634 46.482 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 126.238 48.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 116.84 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 116.84 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 116.84 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Couplers"
+				(path "/26665120-589c-4d42-84cb-616f1f7cb4c2"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 38.1 86.36 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "91c76e35-5c84-41b6-80d3-e92b75b51cfd")
+		(property "Reference" "J3"
+			(at 40.894 87.122 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 47.498 89.154 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 38.1 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 38.1 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 38.1 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Couplers"
+				(path "/26665120-589c-4d42-84cb-616f1f7cb4c2"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 116.84 86.36 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d41fa38a-809f-4709-8132-f876d656df6a")
+		(property "Reference" "J4"
+			(at 119.634 87.122 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 126.238 89.154 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 116.84 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 116.84 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 116.84 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Couplers"
+				(path "/26665120-589c-4d42-84cb-616f1f7cb4c2"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:DirCoupler_HalfWave")
+		(at 77.47 66.04 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d43268b2-11b9-4b8b-aafe-7a3f38806a5a")
+		(property "Reference" "PD1"
+			(at 77.47 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Half-wave 13.6 mm"
+			(at 77.47 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:FunRad_Coupler_5GHz8_HalfWave_L13.6"
+			(at 77.47 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 77.47 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 77.47 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Couplers"
+				(path "/26665120-589c-4d42-84cb-616f1f7cb4c2"
+					(reference "PD1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 165.1 45.72 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "efc37450-b612-4861-b7ff-deca0f393bc9")
+		(property "Reference" "J5"
+			(at 167.894 46.482 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 174.498 48.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 165.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 165.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 165.1 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Couplers"
+				(path "/26665120-589c-4d42-84cb-616f1f7cb4c2"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 243.84 45.72 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6693dbc9-f29e-4547-982d-b340223a259a")
+		(property "Reference" "J6"
+			(at 246.634 46.482 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 253.238 48.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 243.84 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 243.84 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 243.84 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Couplers"
+				(path "/26665120-589c-4d42-84cb-616f1f7cb4c2"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 165.1 86.36 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "26ebc051-f131-4f67-8f99-d2e1bf2df089")
+		(property "Reference" "J7"
+			(at 167.894 87.122 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 174.498 89.154 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 165.1 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 165.1 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 165.1 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Couplers"
+				(path "/26665120-589c-4d42-84cb-616f1f7cb4c2"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:SMA_BWSMA-KE-P001")
+		(at 243.84 86.36 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cfd32fbb-c25d-4575-bfbc-7ccfd508909d")
+		(property "Reference" "J8"
+			(at 246.634 87.122 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BWSMA-KE-P001"
+			(at 253.238 89.154 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12"
+			(at 243.84 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C496550.html"
+			(at 243.84 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack, edge/straddle mount for 1.6 mm board, DC-6 GHz, 50 Ohm, LCSC C496550"
+			(at 243.84 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Couplers"
+				(path "/26665120-589c-4d42-84cb-616f1f7cb4c2"
+					(reference "J8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Frontend:DirCoupler_HalfWave")
+		(at 204.47 66.04 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bd084afa-8fd0-43fd-942d-b622f75b97f1")
+		(property "Reference" "PD2"
+			(at 204.47 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Half-wave 14 mm"
+			(at 204.47 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:FunRad_Coupler_5GHz8_HalfWave_L14.0"
+			(at 204.47 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 204.47 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 204.47 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FrontendPCBCouponRevC_Couplers"
+				(path "/26665120-589c-4d42-84cb-616f1f7cb4c2"
+					(reference "PD2")
+					(unit 1)
+				)
+			)
+		)
+	)
+)

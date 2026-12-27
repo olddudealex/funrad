@@ -1,7 +1,7 @@
 # Shared KiCad libraries
 
 Symbols and footprints shared by the KiCad projects in `Frontend/kicad/`
-(`Frontend/`, `FrontendPCBCoupon/`). Kept here, outside any one project, so a
+(`Frontend/`, `FrontendPCBCoupon/`, `FrontendPCBCouponRevC_Couplers/`, `FrontendPCBCouponRevC_Lines/`). Kept here, outside any one project, so a
 part drawn once is usable from all of them.
 
 | Path | Contents |
@@ -53,6 +53,38 @@ and L3 / Bottom remain filled beneath the windows. From this library directory:
 
 The script writes its temporary board and check results under
 `Frontend/kicad/validation/sma_l2_cutout/` (ignored by Git).
+
+## BWSMA launch for coupon revision C
+
+**`Frontend:SMA_BWSMA-KE-P001_EdgeMount_Launch2026-12`** has the same pads as the
+revision B footprint, plus the top ground 0.5 mm from the signal pad and seven more
+ground vias per side. Results are in the
+[launch report](../../../Notes/FunRad/Frontend/Coupon/13_LAUNCH_S_PARAMETERS.md).
+
+Two parts of this launch are **not in the footprint** and must be drawn on the board:
+
+- **In1.Cu (L2) opening:** 2.0 mm wide, from the board edge to 5.93 mm behind it
+  (5.65 mm counted from the start of the pad). L3 and Bottom stay closed.
+- **F.Cu taper:** from the 1.2 mm pad to the 0.37 mm track, 5.08 to 6.27 mm from the board edge.
+
+## Half-wave coupler, 5.8 GHz
+
+Symbol **`Frontend:DirCoupler_HalfWave`**, two footprints:
+
+| Footprint | Coupled length | Size of the copper |
+|---|---:|---:|
+| `FunRad_Coupler_5GHz8_HalfWave_L13.6` | 13.6 mm (simulated) | 19.2 x 6.3 mm |
+| `FunRad_Coupler_5GHz8_HalfWave_L14.0` | 14.0 mm (same outline, 0.4 mm longer) | 19.6 x 6.3 mm |
+
+- Track 0.37 mm, gap 0.43 mm. The copper is the simulated outline without the horizontal feeds:
+  it ends on the 45 degree legs, and the track continues straight from there. See the
+  [design note](../../../Notes/FunRad/Frontend/Coupler/Half-wave%20Coupler%20Design.md).
+- **The pins differ from the comb coupler `DirCoupler`:** 1 in, 2 through,
+  3 isolated (beside the input), 4 coupled (far end).
+- The footprint opens the solder mask over the coupler. L2 below it must be closed ground.
+  Keep ground copper and vias on the top layer at least 2 mm away.
+- **Set by hand in Footprint Properties:** pad groups allowed to short, `1,2` and `3,4`, and
+  "Allow bridged solder mask apertures between pads". Without them DRC reports the coupler copper as a short.
 
 ## How projects reach these
 
