@@ -1656,7 +1656,7 @@
 	(footprint "Package_CSP:Analog_LFCSP-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm"
 		(layer "F.Cu")
 		(uuid "3071a64a-fb4c-4a80-b775-073d9f999a45")
-		(at 158 86)
+		(at 150.025 91.025)
 		(descr "Analog  LFCSP, 16 Pin (https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/lfcspcp/cp-16/cp_16_23.pdf, CP-16-23)")
 		(tags "Analog LFCSP NoLead")
 		(property "Reference" "U5"
@@ -2642,7 +2642,7 @@
 	(footprint "Package_CSP:Analog_LFCSP-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm"
 		(layer "F.Cu")
 		(uuid "4660e928-30a9-4d49-b8c5-53089fd1d4c7")
-		(at 171 86)
+		(at 173 91)
 		(descr "Analog  LFCSP, 16 Pin (https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/lfcspcp/cp-16/cp_16_23.pdf, CP-16-23)")
 		(tags "Analog LFCSP NoLead")
 		(property "Reference" "U6"
@@ -7855,6 +7855,146 @@
 			)
 		)
 	)
+	(footprint "Frontend:FunRad_Coupler_5GHz8_HalfWave_L14.0"
+		(layer "F.Cu")
+		(uuid "9e4d08ac-5c7c-4a59-8f6a-e5d38a9594e7")
+		(at 161 79)
+		(descr "Half-wave directional coupler for 5.8 GHz on FR-4, 0.21 mm above a closed L2 ground. Track 0.37 mm, gap 0.43 mm, coupled length 14 mm. Pads: 1 in, 2 through, 3 isolated (beside the input), 4 coupled (far end). Copper of the simulated outline, no solder mask on it. Net ties needed in the footprint properties: 1,2 and 3,4.")
+		(tags "RF directional coupler 5.8GHz half-wave net-tie")
+		(property "Reference" "REF**"
+			(at 0 -6.185 0)
+			(layer "F.SilkS")
+			(uuid "8cb0845b-79e5-46a6-9061-b1b85233f930")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "FunRad_Coupler_5GHz8_HalfWave_L14.0"
+			(at -1.025 10.71 0)
+			(layer "F.Fab")
+			(uuid "966de614-4ee2-4ff2-9186-eecf55e3e950")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "89018302-bf9a-4b80-b648-097edd2c4f80")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4f0de926-0319-41c2-a6ae-6737f982a56d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr smd exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_poly
+			(pts
+				(xy -10.753259 -2.815) (xy -9.753259 -2.815) (xy -7.153259 -0.215) (xy -7 -0.215) (xy 7.153259 -0.215)
+				(xy 7.26163 -0.32337) (xy 9.753259 -2.815) (xy 10.753259 -2.815) (xy 10.753259 -3.185) (xy 9.753259 -3.185)
+				(xy 9.6 -3.185) (xy 7 -0.585) (xy -7 -0.585) (xy -9.49163 -3.07663) (xy -9.6 -3.185) (xy -10.753259 -3.185)
+			)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.Cu")
+			(uuid "0b1531e0-6323-472a-a610-6e346a6a8ca5")
+		)
+		(fp_poly
+			(pts
+				(xy -10.753259 3.185) (xy -9.6 3.185) (xy -9.49163 3.07663) (xy -7 0.585) (xy 7 0.585) (xy 9.6 3.185)
+				(xy 9.753259 3.185) (xy 10.753259 3.185) (xy 10.753259 2.815) (xy 9.753259 2.815) (xy 7.26163 0.32337)
+				(xy 7.153259 0.215) (xy -7 0.215) (xy -7.153259 0.215) (xy -9.753259 2.815) (xy -10.753259 2.815)
+			)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.Cu")
+			(uuid "a35bf11c-7f10-4086-92ee-06ead6c8dadd")
+		)
+		(fp_rect
+			(start -10.753259 -4.685)
+			(end 10.753259 4.685)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.Mask")
+			(uuid "51384dcd-76e5-40d9-8a35-359f609a2426")
+		)
+		(fp_rect
+			(start -12.7533 -5.185)
+			(end 12.7533 5.185)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "568aba6a-f63d-4182-b888-1f1f26a697d6")
+		)
+		(fp_poly
+			(pts
+				(xy -10.7532 -2.185) (xy -9.7532 -3.185) (xy 10.7532 -3.185) (xy 10.7532 3.185) (xy -10.7532 3.185)
+			)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "13fb559a-78b4-4c57-9c43-6f6ddcd131f7")
+		)
+		(pad "1" smd rect
+			(at -10.568259 -3)
+			(size 0.37 0.37)
+			(layers "F.Cu")
+			(uuid "fdb377e6-e1fe-4c46-88bc-70cd4ca5e0fa")
+		)
+		(pad "2" smd rect
+			(at 10.568259 -3)
+			(size 0.37 0.37)
+			(layers "F.Cu")
+			(uuid "9c7d5f52-800d-4501-8437-dfdc22e249ed")
+		)
+		(pad "3" smd rect
+			(at -10.568259 3)
+			(size 0.37 0.37)
+			(layers "F.Cu")
+			(uuid "315a9595-2729-4fad-861f-9067148c22da")
+		)
+		(pad "4" smd rect
+			(at 10.568259 3)
+			(size 0.37 0.37)
+			(layers "F.Cu")
+			(uuid "12c75093-2912-4558-8b47-261c4612795a")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Frontend:LFCSP-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm"
 		(layer "F.Cu")
 		(uuid "a124409f-8998-4cb4-9b76-689b1655b753")
@@ -11385,335 +11525,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "Frontend:FunRad_Coupler_5GHz8_Symmetric_15dB"
-		(layer "F.Cu")
-		(uuid "ff4bd50b-4f93-498f-bd23-754fdc4be8af")
-		(at 164 77)
-		(descr "Prototype; exact final51 EM copper. L2 intact ground at h=0.2104 mm; er=4.4; top copper 35um. No soldermask over RF region.")
-		(tags "RF directional coupler 5.8GHz 15dB net-tie prototype")
-		(property "Reference" "PD2"
-			(at 0 -4.035 0)
-			(layer "F.SilkS")
-			(uuid "1bbe8496-5e2f-476f-a3fb-a5b24ba173c6")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Value" "Dir Coupler (C=15dB)"
-			(at 0 4.035 0)
-			(layer "F.Fab")
-			(uuid "3f5d91c5-d995-4295-9a62-9823e3c0cadb")
-			(effects
-				(font
-					(size 0.65 0.65)
-					(thickness 0.1)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3ca56c95-5098-462b-9edc-7385301039c4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Directional Coupler C=15dB"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f02a07ea-76e2-4149-bc81-2588276a72d2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/403ee0aa-09a0-488a-9c58-25feb5868867/d3e87f3d-1133-4e4c-802b-711a2288a2b1")
-		(sheetname "/Power Detector/")
-		(sheetfile "power_detector.kicad_sch")
-		(units
-			(unit
-				(name "A")
-				(pins "1" "3" "2" "4")
-			)
-		)
-		(clearance 0.09)
-		(zone_connect 0)
-		(attr smd allow_soldermask_bridges)
-		(net_tie_pad_groups "1,2" "3,4")
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_rect
-			(start -6.806518 -1.685)
-			(end 6.806518 1.685)
-			(stroke
-				(width 0)
-				(type default)
-			)
-			(fill yes)
-			(layer "F.Mask")
-			(uuid "7e3077e9-7cc5-4b00-b785-a1c45177f48a")
-		)
-		(fp_rect
-			(start -8.556518 -3.435)
-			(end 8.556518 3.435)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "6ffb14ad-4296-4588-a038-339566da8a45")
-		)
-		(fp_rect
-			(start -6.656518 -1.535)
-			(end 6.656518 1.535)
-			(stroke
-				(width 0.05)
-				(type default)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "fa0498d3-4233-474e-9954-a4f8fdbab74d")
-		)
-		(fp_text user "P1"
-			(at -6.371518 -1.8 0)
-			(layer "F.Fab")
-			(uuid "c8bb9a84-258c-4bcb-8542-400666d3e443")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.08)
-				)
-			)
-		)
-		(fp_text user "P3"
-			(at -6.371518 1.8 0)
-			(layer "F.Fab")
-			(uuid "9deb1483-2c3e-46c7-8732-61f87c17421c")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.08)
-				)
-			)
-		)
-		(fp_text user "P2"
-			(at 6.371518 -1.8 0)
-			(layer "F.Fab")
-			(uuid "0e7eca24-9187-4bc8-914e-89380f2b6b35")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.08)
-				)
-			)
-		)
-		(fp_text user "P4"
-			(at 6.371518 1.8 0)
-			(layer "F.Fab")
-			(uuid "1c9c3db6-01a3-43d5-aa2a-bde51e9af70d")
-			(effects
-				(font
-					(size 0.5 0.5)
-					(thickness 0.08)
-				)
-			)
-		)
-		(pad "1" smd custom
-			(at -6.371518 -1.25)
-			(size 0.37 0.37)
-			(layers "F.Cu")
-			(net "unconnected-(PD2-In-Pad1)")
-			(pinfunction "In_1")
-			(pintype "input")
-			(options
-				(clearance outline)
-				(anchor rect)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -0.185 0.185) (xy 1.315 0.185) (xy 2.04 0.91) (xy 2.193259 0.91) (xy 3.393259 0.91) (xy 3.668259 1.185)
-						(xy 3.821518 1.185) (xy 9.074777 1.185) (xy 9.183148 1.07663) (xy 9.349777 0.91) (xy 10.703036 0.91)
-						(xy 10.811407 0.80163) (xy 11.428036 0.185) (xy 12.928036 0.185) (xy 12.928036 -0.185) (xy 11.428036 -0.185)
-						(xy 11.274777 -0.185) (xy 10.549777 0.54) (xy 9.349777 0.54) (xy 9.196518 0.54) (xy 8.921518 0.815)
-						(xy 3.821518 0.815) (xy 3.654889 0.64837) (xy 3.546518 0.54) (xy 2.193259 0.54) (xy 1.57663 -0.07663)
-						(xy 1.468259 -0.185) (xy -0.185 -0.185)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 2.243259 0.87) (xy 2.243259 1.49) (xy 2.343259 1.49) (xy 2.343259 0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 2.643259 0.87) (xy 2.643259 1.49) (xy 2.743259 1.49) (xy 2.743259 0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 3.043259 0.87) (xy 3.043259 1.49) (xy 3.143259 1.49) (xy 3.143259 0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 9.399777 0.87) (xy 9.399777 1.49) (xy 9.499777 1.49) (xy 9.499777 0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 9.799777 0.87) (xy 9.799777 1.49) (xy 9.899777 1.49) (xy 9.899777 0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 10.199777 0.87) (xy 10.199777 1.49) (xy 10.299777 1.49) (xy 10.299777 0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "c0c33d6b-836a-4846-8ac0-f3791def0e80")
-		)
-		(pad "2" smd rect
-			(at 6.371518 -1.25)
-			(size 0.37 0.37)
-			(layers "F.Cu")
-			(net "unconnected-(PD2-Thru-Pad2)")
-			(pinfunction "Thru_2")
-			(pintype "output")
-			(uuid "c77ee935-2d6e-4a74-8f09-063a085a618e")
-		)
-		(pad "3" smd custom
-			(at -6.371518 1.25)
-			(size 0.37 0.37)
-			(layers "F.Cu")
-			(net "unconnected-(PD2-Coupled-Pad3)")
-			(pinfunction "Coupled_3")
-			(pintype "output")
-			(options
-				(clearance outline)
-				(anchor rect)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -0.185 0.185) (xy 1.468259 0.185) (xy 1.57663 0.07663) (xy 2.193259 -0.54) (xy 3.546518 -0.54)
-						(xy 3.654889 -0.64837) (xy 3.821518 -0.815) (xy 8.921518 -0.815) (xy 9.196518 -0.54) (xy 9.349777 -0.54)
-						(xy 10.549777 -0.54) (xy 11.274777 0.185) (xy 11.428036 0.185) (xy 12.928036 0.185) (xy 12.928036 -0.185)
-						(xy 11.428036 -0.185) (xy 10.811407 -0.80163) (xy 10.703036 -0.91) (xy 9.349777 -0.91) (xy 9.183148 -1.07663)
-						(xy 9.074777 -1.185) (xy 3.821518 -1.185) (xy 3.668259 -1.185) (xy 3.393259 -0.91) (xy 2.193259 -0.91)
-						(xy 2.04 -0.91) (xy 1.315 -0.185) (xy -0.185 -0.185)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 2.543259 -0.87) (xy 2.543259 -1.49) (xy 2.443259 -1.49) (xy 2.443259 -0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 2.943259 -0.87) (xy 2.943259 -1.49) (xy 2.843259 -1.49) (xy 2.843259 -0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 3.343259 -0.87) (xy 3.343259 -1.49) (xy 3.243259 -1.49) (xy 3.243259 -0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 9.699777 -0.87) (xy 9.699777 -1.49) (xy 9.599777 -1.49) (xy 9.599777 -0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 10.099777 -0.87) (xy 10.099777 -1.49) (xy 9.999777 -1.49) (xy 9.999777 -0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-				(gr_poly
-					(pts
-						(xy 10.499777 -0.87) (xy 10.499777 -1.49) (xy 10.399777 -1.49) (xy 10.399777 -0.87)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "b415f693-5a66-42ec-a30a-ecc62205e1d7")
-		)
-		(pad "4" smd rect
-			(at 6.371518 1.25)
-			(size 0.37 0.37)
-			(layers "F.Cu")
-			(net "unconnected-(PD2-Isolated-Pad4)")
-			(pinfunction "Isolated_4")
-			(pintype "output")
-			(uuid "685daf85-9cfd-4f90-8be4-7aa0ba9af430")
-		)
-		(zone
-			(layer "F.Cu")
-			(uuid "f8d4aa35-edf0-4605-b06c-680f008b5e2d")
-			(hatch edge 0.5)
-			(connect_pads
-				(clearance 0)
-			)
-			(min_thickness 0.25)
-			(keepout
-				(tracks allowed)
-				(vias not_allowed)
-				(pads allowed)
-				(copperpour not_allowed)
-				(footprints allowed)
-			)
-			(placement
-				(enabled no)
-				(sheetname "")
-			)
-			(fill
-				(thermal_gap 0.3)
-				(thermal_bridge_width 0.3)
-				(island_removal_mode 0)
-			)
-			(polygon
-				(pts
-					(xy 157.193482 73.565) (xy 170.806518 73.565) (xy 170.806518 80.435) (xy 157.193482 80.435)
-				)
-			)
-		)
-		(embedded_fonts no)
 	)
 	(footprint "Package_DFN_QFN:WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm"
 		(layer "B.Cu")

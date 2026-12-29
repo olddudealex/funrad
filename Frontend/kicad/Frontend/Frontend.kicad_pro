@@ -485,7 +485,9 @@
   },
   "libraries": {
     "pinned_footprint_libs": [],
-    "pinned_symbol_libs": []
+    "pinned_symbol_libs": [
+      "Frontend"
+    ]
   },
   "meta": {
     "filename": "Frontend.kicad_pro",
@@ -661,7 +663,7 @@
         "uuid": "fdfdb172-77bf-4caf-97d1-cb395630431f"
       }
     ],
-    "used_designators": "U1-23,J1-6,Y1-4,PD1-3,SH1-2",
+    "used_designators": "U1-25,R1,J1-6,Y1-4,PD1-3,SH1-2,#PWR1-2,C1",
     "variants": []
   },
   "sheets": [

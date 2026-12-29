@@ -1,0 +1,33 @@
+{
+ "what": "comb",
+ "case": "rough_er4.5",
+ "Dk": 4.5,
+ "tand": 0.02,
+ "Rq_underside_um": 2.8,
+ "Rq_L2_um": 0.6,
+ "nickel": true,
+ "mesh": "wilk_fast",
+ "design": "hairpin",
+ "set": {},
+ "etch_per_edge_mm": 0.0125,
+ "resistor": 100.0,
+ "inductance_nH": 0.3,
+ "size": [
+  3.59,
+  7.350265844189677
+ ],
+ "arm_length": 8.2,
+ "xout": 3.59,
+ "tetrahedra": 115260,
+ "mesh_sha256": "402705bbbdf5678abbecf97730f297b7a3d26e4dc9b9c3904d16613ed4dc7440",
+ "solve_seconds": 33.38007299997844,
+ "peak_RAM_GB": 6.22395392,
+ "reciprocity": 8.96027160881127e-08,
+ "largest_singular_value": 0.9570758629485928,
+ "length_mm": 6.99,
+ "faces": {
+  "underside": 1,
+  "top_and_sides": 142,
+  "L2": 1
+ }
+}

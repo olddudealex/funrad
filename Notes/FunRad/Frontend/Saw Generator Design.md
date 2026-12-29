@@ -5,7 +5,7 @@ To match the signal level of PLL charge pump output and VCO control input the ac
 
 Design Steps:
 1. Uploaded the oscillator and VCO noise characteristic on the tab Phase Noise of PLLatinum SIM app from TI. The characteristics are extracted by Claude from datasheets of those components and converted to the format required for PLLatinum SIM.
-   ![[input-curves.png|941]]
+   ![[images/saw-generator/oscillator_vco_phase_noise.png|941]]
 2. Then on the Filter Design tab the central output frequency 5800MHz was set, VCO characteristics inserted and the active filter A was chosen (most optimal out of 3 different options in app according to user guide):
    ![[images/saw-generator/pllatinum_filter_designer.png|1121]]
     I choose the 300kHz loop BW because high filter BW allow fast lock time, which you can find on the tab "Lock Time" in PLLatinum SIM app:

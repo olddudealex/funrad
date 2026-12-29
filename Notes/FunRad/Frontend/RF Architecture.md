@@ -15,15 +15,27 @@ FunRad is a small 5.8 GHz FMCW radar. This page describes the signal path and th
 
 ![[FunRadBlockDiagram.excalidraw.svg|697]]
 
-The VCO output is split into TX and LO paths. The TX attenuator sets the transmitted level without changing the PA operating point definition. The LO branch is amplified and divided for the receive channels. Each receiver converts the 5.8 GHz echo directly to differential baseband, limits the noise bandwidth to 1 MHz, drives the ADC with a fully differential amplifier, and then forms a range spectrum digitally.
+The VCO output is split twice. The first Wilkinson divider sits right after the VCO: one output goes back to the PLL, the other goes on to the second divider, which feeds the TX and LO paths. The TX attenuator sets the transmitted level without changing the PA operating point definition. The LO branch is amplified and divided for the receive channels. Each receiver converts the 5.8 GHz echo directly to differential baseband, limits the noise bandwidth to 1 MHz, drives the ADC with a fully differential amplifier, and then forms a range spectrum digitally.
+
+## VCO and PLL feedback
+
+| Stage | Part | Nominal gain/loss (dB) | Nominal output (dBm) | Comment |
+| --- | --- | ---: | ---: | --- |
+| VCO | HMC431 | — | 2 | Datasheet minimum is -1 dBm |
+| First 1:2 divider | Planar Wilkinson | -3 | -1 | One output to the PLL, the other to the TX/LO divider |
+| PLL input Fin | LMX2491 | — | -1 | Allowed: -5 to +5 dBm |
+
+With the weakest VCO, Fin gets -4 dBm, minus the extra loss of the divider and the track. That leaves less than 1 dB of margin, so keep the track to Fin short. In simulation the [[Wilkinson Divider Options|divider]] itself loses about 0.4 dB more than the ideal 3 dB.
+
+**Why a Wilkinson and not a resistive divider?** A resistive divider that takes only a little power from the VCO is too weak for Fin here. The Wilkinson also isolates its outputs, so reflections from the PLL input disturb the TX and LO paths less. The price is 3 dB less power for TX and LO.
 
 ## TX path
 
 | Stage | Part | Nominal gain/loss (dB) | Nominal output (dBm) | Comment |
 | --- | --- | ---: | ---: | --- |
-| VCO | HMC431 | — | 2 | Current source level |
-| 1:2 divider | Planar Wilkinson | -3 | -1 | Ideal division shown; layout loss must be added later |
-| Step attenuator | PE43711B-Z | -16 | -17 | One operating example, not the only setting |
+| First 1:2 divider | Planar Wilkinson | -3 | -1 | From the VCO, see above |
+| Second 1:2 divider | Planar Wilkinson | -3 | -4 | Ideal division shown; layout loss must be added later |
+| Step attenuator | PE43711B-Z | -13 | -17 | One operating example, not the only setting |
 | PA | QPA9127 | +19 | 2 | Nominal output for the example setting |
 
 The directional coupler after the PA provides a measurement or monitoring path. Its coupling, through loss, directivity, detector/interface, and calibration method still need to be selected during schematic work.
@@ -32,9 +44,8 @@ The directional coupler after the PA provides a measurement or monitoring path. 
 
 | Stage | Part | Nominal gain/loss (dB) | Nominal output (dBm) | Comment |
 | --- | --- | ---: | ---: | --- |
-| VCO | HMC431 | — | 2 | Shared with TX path |
-| 1:2 divider | Planar Wilkinson | -3 | -1 | LO branch input |
-| Fixed attenuator | To be selected | -5 | -6 | Provides matching/isolation and sets drive |
+| Second 1:2 divider | Planar Wilkinson | -3 | -4 | LO branch input, shared with the TX path |
+| Fixed attenuator | To be selected | -2 | -6 | Was -5 dB before the PLL divider was added; improves matching and sets the drive |
 | LO amplifier | GALI-84+ | +12 | 6 | Nominal value |
 | 1:4 divider | Planar Wilkinson | -6 | 0 per output | Four-way receive distribution |
 

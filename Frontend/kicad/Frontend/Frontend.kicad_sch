@@ -3047,7 +3047,8 @@
 			(symbol "SMA_132289_0_1"
 				(polyline
 					(pts
-						(xy -2.54 0) (xy -0.508 0)
+						(xy -2.54 0)
+						(xy -0.508 0)
 					)
 					(stroke
 						(width 0)
@@ -3094,7 +3095,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 -2.54) (xy 0 -1.778)
+						(xy 0 -2.54)
+						(xy 0 -1.778)
 					)
 					(stroke
 						(width 0)
@@ -3276,17 +3278,426 @@
 			(embedded_fonts no)
 		)
 	)
+	(wire
+		(pts
+			(xy 101.6 38.1)
+			(xy 107.95 38.1)
+		)
+		(uuid "9ba00c9e-fb5d-409b-a688-3504c6293e64")
+	)
+	(sheet
+		(at 88.9 137.16)
+		(size 77.47 8.89)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0dbd0f2d-7b48-4dee-91e4-afcf5616635d")
+		(property "Sheetname" "RX Channel 3"
+			(at 88.9 136.4484 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rx_channel.kicad_sch"
+			(at 88.9 146.6346 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Frontend"
+				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 97.79 58.42)
+		(size 35.56 16.51)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "19485c42-2085-40fc-abd0-fa0f60614813")
+		(property "Sheetname" "LO Distribution"
+			(at 97.79 57.7084 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "lo_distribution.kicad_sch"
+			(at 97.79 75.5146 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Frontend"
+				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 88.9 152.4)
+		(size 77.47 8.89)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1a97131c-7fcc-4de1-bec5-8c1ed4c6de33")
+		(property "Sheetname" "RX Channel 4"
+			(at 88.9 151.6884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rx_channel.kicad_sch"
+			(at 88.9 161.8746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Frontend"
+				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 186.69 58.42)
+		(size 27.94 16.51)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "403ee0aa-09a0-488a-9c58-25feb5868867")
+		(property "Sheetname" "Power Detector"
+			(at 186.69 57.7084 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power_detector.kicad_sch"
+			(at 186.69 75.5146 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Frontend"
+				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 88.9 104.14)
+		(size 77.47 8.89)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "95821d7c-2631-4b4b-afcb-37bde5130a48")
+		(property "Sheetname" "RX Channel 1"
+			(at 88.9 103.4284 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rx_channel.kicad_sch"
+			(at 88.9 113.6146 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Frontend"
+				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 66.04 24.13)
+		(size 35.56 21.59)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b1b939fc-74c8-4255-a1fa-65d0649658bc")
+		(property "Sheetname" "Ramp Generator"
+			(at 66.04 23.4184 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ramp_generator.kicad_sch"
+			(at 66.04 43.7646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "PLL_TRIG1" bidirectional
+			(at 66.04 25.4 180)
+			(uuid "3bbfba43-7671-4540-bc87-465dba4f3d56")
+		)
+		(pin "PLL_TRIG2" bidirectional
+			(at 66.04 27.94 180)
+			(uuid "82d52b45-d273-4bea-8bba-8dadf551afb7")
+		)
+		(pin "PLL_MOD" bidirectional
+			(at 66.04 30.48 180)
+			(uuid "ed57ae85-f458-49fe-b6fd-d3b12f2aed36")
+		)
+		(pin "PLL_CE" input
+			(at 66.04 35.56 180)
+			(uuid "f95cc867-893d-453f-956c-d3cdaa6df342")
+		)
+		(pin "PLL_CLK" input
+			(at 66.04 38.1 180)
+			(uuid "e9954e5a-d22b-43e9-8fe0-2ef14cd910a0")
+		)
+		(pin "PLL_DATA" input
+			(at 66.04 40.64 180)
+			(uuid "1692411c-ea6a-4120-b441-e92dae3a1fd3")
+		)
+		(pin "PLL_LE" input
+			(at 66.04 43.18 180)
+			(uuid "48b98135-bd7a-4c5e-848f-a5ab5008d464")
+		)
+		(pin "VCO_RF" output
+			(at 101.6 38.1 0)
+			(uuid "4deab14e-cd4d-407d-b62f-3d88051967a2")
+		)
+		(pin "PLL_MUXOUT" bidirectional
+			(at 66.04 33.02 180)
+			(uuid "d4c09c0b-7f4a-4556-9026-1a5c8121ef38")
+		)
+		(instances
+			(project "Frontend"
+				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 130.81 24.13)
+		(size 40.64 19.05)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "cb189527-1c27-440f-aef7-235abb70c638")
+		(property "Sheetname" "VGA"
+			(at 130.81 23.4184 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "vga.kicad_sch"
+			(at 130.81 43.7646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Frontend"
+				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 88.9 120.65)
+		(size 77.47 8.89)
+		(fields_autoplaced)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "f56646a0-2038-4053-8823-380d3a4e601a")
+		(property "Sheetname" "RX Channel 2"
+			(at 88.9 119.9384 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rx_channel.kicad_sch"
+			(at 88.9 130.1246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "Frontend"
+				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
+					(page "7")
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Frontend:SMA_132289")
 		(at 218.44 138.43 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced)
 		(uuid "5ab127d1-c097-48e9-aa98-2755061f686d")
 		(property "Reference" "J4"
 			(at 222.25 137.4531 0)
@@ -3343,6 +3754,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "9673598b-f883-43e8-a8cf-63e70ecc13be")
 		)
@@ -3362,13 +3775,11 @@
 		(lib_id "Frontend:SMA_132289")
 		(at 218.44 121.92 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced)
 		(uuid "5fc8e116-7407-4e5a-9a9c-8a42c92cd90f")
 		(property "Reference" "J3"
 			(at 222.25 120.9431 0)
@@ -3425,6 +3836,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "76fba8cb-b6ae-4d54-a532-1315171c4a6c")
 		)
@@ -3444,13 +3857,11 @@
 		(lib_id "Frontend:SMA_132289")
 		(at 218.44 153.67 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced)
 		(uuid "7a353b91-9df5-44fb-82ce-b8ef0cabdd22")
 		(property "Reference" "J5"
 			(at 222.25 152.6931 0)
@@ -3507,6 +3918,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "98510c02-0ba7-4273-a63f-1dcd90f606ae")
 		)
@@ -3526,13 +3939,11 @@
 		(lib_id "Frontend:SMA_132289")
 		(at 218.44 107.95 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced)
 		(uuid "a59eb775-8c06-4596-aa10-019ef98b1060")
 		(property "Reference" "J2"
 			(at 222.25 106.9731 0)
@@ -3589,6 +4000,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "db13799f-fa7f-4618-9894-411e3fe6bf38")
 		)
@@ -3608,13 +4021,11 @@
 		(lib_id "Frontend:Wilkinson_1_2")
 		(at 114.3 38.1 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced)
 		(uuid "a7369d03-4b20-440c-b639-cb6a5df194be")
 		(property "Reference" "PD1"
 			(at 114.3 29.21 0)
@@ -3669,6 +4080,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "9cc9616b-55a0-4361-9168-33e390954119")
 		)
@@ -3691,13 +4104,11 @@
 		(lib_id "Frontend:SMA_132289")
 		(at 241.3 66.04 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced)
 		(uuid "bd126350-f045-4eae-ae90-ba297da97eaa")
 		(property "Reference" "J6"
 			(at 245.11 65.0631 0)
@@ -3754,6 +4165,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "1"
 			(uuid "a46363df-7f5d-41ca-80aa-e40ba043d65f")
 		)
@@ -3773,13 +4186,11 @@
 		(lib_id "Frontend:ERM8-050-09.0-L-DV-K-TR")
 		(at 46.99 116.84 0)
 		(unit 1)
-		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced)
 		(uuid "f54cd932-cbf9-4242-a8b7-5539a77f4b3b")
 		(property "Reference" "J1"
 			(at 46.99 49.53 0)
@@ -3834,6 +4245,8 @@
 				)
 			)
 		)
+		(body_style 1)
+		(in_pos_files yes)
 		(pin "8"
 			(uuid "12589d66-0b78-4d07-8f43-3255ed4ed047")
 		)
@@ -4143,378 +4556,10 @@
 			)
 		)
 	)
-	(sheet
-		(at 88.9 137.16)
-		(size 77.47 8.89)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "0dbd0f2d-7b48-4dee-91e4-afcf5616635d")
-		(property "Sheetname" "RX Channel 3"
-			(at 88.9 136.4484 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "rx_channel.kicad_sch"
-			(at 88.9 146.6346 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "Frontend"
-				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
-					(page "8")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 97.79 58.42)
-		(size 35.56 16.51)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "19485c42-2085-40fc-abd0-fa0f60614813")
-		(property "Sheetname" "LO Distribution"
-			(at 97.79 57.7084 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "lo_distribution.kicad_sch"
-			(at 97.79 75.5146 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "Frontend"
-				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
-					(page "5")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 88.9 152.4)
-		(size 77.47 8.89)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "1a97131c-7fcc-4de1-bec5-8c1ed4c6de33")
-		(property "Sheetname" "RX Channel 4"
-			(at 88.9 151.6884 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "rx_channel.kicad_sch"
-			(at 88.9 161.8746 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "Frontend"
-				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
-					(page "9")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 186.69 58.42)
-		(size 27.94 16.51)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "403ee0aa-09a0-488a-9c58-25feb5868867")
-		(property "Sheetname" "Power Detector"
-			(at 186.69 57.7084 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "power_detector.kicad_sch"
-			(at 186.69 75.5146 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "Frontend"
-				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
-					(page "4")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 88.9 104.14)
-		(size 77.47 8.89)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "95821d7c-2631-4b4b-afcb-37bde5130a48")
-		(property "Sheetname" "RX Channel 1"
-			(at 88.9 103.4284 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "rx_channel.kicad_sch"
-			(at 88.9 113.6146 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "Frontend"
-				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
-					(page "6")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 66.04 24.13)
-		(size 35.56 19.05)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "b1b939fc-74c8-4255-a1fa-65d0649658bc")
-		(property "Sheetname" "Ramp Generator"
-			(at 66.04 23.4184 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "ramp_generator.kicad_sch"
-			(at 66.04 43.7646 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "Frontend"
-				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
-					(page "2")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 130.81 24.13)
-		(size 40.64 19.05)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "cb189527-1c27-440f-aef7-235abb70c638")
-		(property "Sheetname" "VGA"
-			(at 130.81 23.4184 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "vga.kicad_sch"
-			(at 130.81 43.7646 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "Frontend"
-				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
-					(page "3")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 88.9 120.65)
-		(size 77.47 8.89)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "f56646a0-2038-4053-8823-380d3a4e601a")
-		(property "Sheetname" "RX Channel 2"
-			(at 88.9 119.9384 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "rx_channel.kicad_sch"
-			(at 88.9 130.1246 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "Frontend"
-				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
-					(page "7")
-				)
-			)
-		)
-	)
+	(embedded_fonts no)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

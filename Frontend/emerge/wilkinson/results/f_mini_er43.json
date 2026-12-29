@@ -1,0 +1,38 @@
+{
+ "what": "comb",
+ "case": "rough_er4.3",
+ "Dk": 4.3,
+ "tand": 0.02,
+ "Rq_underside_um": 2.8,
+ "Rq_L2_um": 0.6,
+ "nickel": true,
+ "mesh": "wilk_fast",
+ "design": "folded",
+ "set": {
+  "legs": 6.0,
+  "pitch": 0.42,
+  "w": 0.14,
+  "top": 1.62
+ },
+ "etch_per_edge_mm": 0.0,
+ "resistor": 100.0,
+ "inductance_nH": 0.3,
+ "size": [
+  3.01,
+  3.3800000000000003
+ ],
+ "arm_length": 9.919999999999998,
+ "xout": 3.01,
+ "tetrahedra": 99765,
+ "mesh_sha256": "5070083645d3f1c7c62d54214fa8319f9c2e009bde00cadb89a418a0987b4d65",
+ "solve_seconds": 43.68840149999596,
+ "peak_RAM_GB": 5.559996416,
+ "reciprocity": 1.9104420696907402e-07,
+ "largest_singular_value": 0.9541891444871332,
+ "length_mm": 6.41,
+ "faces": {
+  "underside": 1,
+  "top_and_sides": 70,
+  "L2": 1
+ }
+}
