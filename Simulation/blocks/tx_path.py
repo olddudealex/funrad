@@ -10,14 +10,14 @@ from .base import Block, SingleIOBlock, Port, PlotData
 
 
 
-def _chirp_plot(sig: SignalState) -> PlotData:
+def _chirp_plot(sig: SignalState, waveform: str = "Triangular") -> PlotData:
     """Instantaneous frequency vs time  -  triangular sweep, multiple periods."""
     T = sig.chirp_duration_s
     sim_t = (len(sig.samples) / sig.sample_rate_hz
              if len(sig.samples) and sig.sample_rate_hz > 0 else T * 4)
     n_pts = min(int(sim_t / T * 200), 4000)   # ~200 pts per ramp, cap at 4 k
     t_s = np.linspace(0.0, sim_t, n_pts)
-    period = 2.0 * T
+    period = (2.0 if waveform == "Triangular" else 1.0) * T
     t_mod = t_s % period
     sweep_rate = sig.bandwidth_hz / T
     f_inst_hz = np.where(t_mod < T,
@@ -37,6 +37,8 @@ class PLLChirpBlock(Block):
     category = "TX"
     model_help = (
         "PLL-based linear FMCW chirp source.\n"
+        "Chirp duration is the sweep time. Inter-chirp idle is optional (0 by default).\n"
+        "Idle affects repetition-time/velocity metrics only; samples omit the pause.\n"
         "\n"
         "Waveform:\n"
         "  Sawtooth:   f(t) = f_c−B/2 + (B/T)·t  [0≤t<T]\n"
@@ -60,10 +62,12 @@ class PLLChirpBlock(Block):
             "center_freq_ghz": 5.8,
             "bandwidth_mhz": 150.0,
             "chirp_duration_ms": 1.0,
+            "reset_idle_ms": 0.0,
             "simulation_time_ms": 5.0,
             "power_dbm": 10.0,
             "phase_noise_dbc_hz": -90.0,
         }
+        self.param_labels["reset_idle_ms"] = "Inter-chirp idle (ms)"
         self.param_options = {"waveform": ["Sawtooth", "Triangular"]}
 
     def process(self, inputs):
@@ -87,12 +91,12 @@ class PLLChirpBlock(Block):
         pn_psd = np.clip(pn_psd, -180, 0)
 
         pn_plot = PlotData(
-            title=f"Phase noise PSD  L(f) = {pn0} + 20*log10({f_ref/1e3:.0f} kHz / f)",
+            title=f"Illustrative phase noise PSD  L(f) = {pn0} + 20*log10({f_ref/1e3:.0f} kHz / f)",
             x_label="Offset (Hz)", y_label="Phase noise (dBc/Hz)",
             x=offsets, y=pn_psd,
         )
 
-        return {"Chirp sweep": _chirp_plot(sig), "Phase noise PSD": pn_plot}
+        return {"Chirp sweep": _chirp_plot(sig, self.params["waveform"]), "Phase noise PSD (illustrative)": pn_plot}
 
 
 class DACIQBlock(Block):
@@ -123,6 +127,7 @@ class DACIQBlock(Block):
             "center_freq_ghz": 5.8,
             "bandwidth_mhz": 150.0,
             "chirp_duration_ms": 1.0,
+            "reset_idle_ms": 0.0,
             "simulation_time_ms": 5.0,
             "power_dbm": 10.0,
             "dac_bits": 12,

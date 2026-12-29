@@ -15,6 +15,16 @@ from .registry import _BLOCK_REGISTRY
 
 @dataclass
 class RadarMetrics:
+    snr_threshold_db: float = 10.0
+    detectable: bool = False
+    snr_limit_range_m: float = 0.0
+    adc_limit_range_m: float | None = None
+    adc_margin_db: float | None = None
+    acquired_samples: int = 0
+    range_bin_spacing_m: float = 0.0
+    observed_bandwidth_hz: float = 0.0
+    window_coherent_gain: float = 1.0
+    window_enbw_bins: float = 1.0
     range_resolution_m: float = 0.0
     max_range_m: float = 0.0
     max_doppler_velocity_ms: float = 0.0
@@ -206,6 +216,7 @@ class NodeGraph:
             outputs = self._last_signals.get(block.block_id, {})
             if not outputs:
                 continue
+            selected_port = next((p for p in self._BUDGET_PORT_PREF if p in outputs), next(iter(outputs)))
             sig = None
             for p in self._BUDGET_PORT_PREF:
                 if p in outputs:
@@ -219,7 +230,19 @@ class NodeGraph:
             label = f"{name} {n}" if n > 1 else name
             snr = sig.power_dbm - sig.noise_floor_dbm
             is_if = math.isfinite(sig.voltage_dbv)
+            headroom = None
+            validity = "not hardware-qualified"
+            if type(block).__name__ == "ADCBlock" and is_if:
+                peak_v = math.sqrt(2.0) * 10.0 ** (sig.voltage_dbv / 20.0)
+                headroom = 20.0 * math.log10(block.params["full_scale_pm_v"] / peak_v)
+                if math.isfinite(sig.desired_power_dbm):
+                    validity = "combined-signal overload" if headroom < 0 else "combined-signal headroom; ADC waveform clips at full scale"
+                else:
+                    validity = "target-only overload" if headroom < 0 else "target-only headroom; leakage/DC/noise excluded"
             budget.append({
+                "port": selected_port,
+                "headroom_db": headroom,
+                "validity": validity,
                 "block_id":     block.block_id,
                 "block_type":   type(block).__name__,
                 "label":        label,
@@ -236,7 +259,7 @@ class NodeGraph:
     # Metrics
     # ------------------------------------------------------------------
 
-    def compute_metrics(self, snr_min_db: float | None = None) -> RadarMetrics:
+    def compute_metrics(self, snr_min_db: float | None = None, detection_block_id: str | None = None) -> RadarMetrics:
         """Derive radar performance metrics from the last simulation run."""
         if not self._last_signals:
             self.run()
@@ -246,12 +269,16 @@ class NodeGraph:
         from blocks.rx_path import ADCBlock
         adc_signal: SignalState | None = None
 
+        detection_block_id = detection_block_id or self.document_metadata.get("analyses", {}).get("selected_fft_id")
+        selected_fft = None
         for bid, block in self.blocks.items():
+            if detection_block_id and bid != detection_block_id: continue
             if isinstance(block, RangeFFTBlock) and bid in self._last_signals:
                 outputs = self._last_signals[bid]
                 sig = outputs.get("range_out") or next(iter(outputs.values()), None)
                 if sig is not None:
                     adc_signal = sig
+                    selected_fft = block
                     break
 
         if adc_signal is None:
@@ -272,46 +299,88 @@ class NodeGraph:
         if adc_signal is None:
             return RadarMetrics()
 
-        rr = range_resolution_m(adc_signal.chirp_bandwidth_hz)
-        # Triangular chirp: T_rep = 2 × T_chirp (up-ramp to next up-ramp)
-        T_rep = 2.0 * adc_signal.chirp_duration_s
+        relevant_ids = set(self.blocks)
+        if selected_fft is not None:
+            relevant_ids = {selected_fft.block_id}
+            todo = [selected_fft.block_id]
+            while todo:
+                bid = todo.pop()
+                for c in self.connections:
+                    if c.dst_block_id == bid and c.src_block_id not in relevant_ids:
+                        relevant_ids.add(c.src_block_id); todo.append(c.src_block_id)
+        fft_block = selected_fft
+        if snr_min_db is None:
+            snr_min_db = selected_fft.params["snr_min_db"] if selected_fft else 10.0
+        count = len(adc_signal.samples) or adc_signal.analytical_sample_count
+        observed_bw = adc_signal.chirp_bandwidth_hz
+        bin_spacing = 0.0
+        coherent_gain, enbw = 1.0, 1.0
+        if fft_block is not None and count:
+            from blocks.signal_plots import window_statistics
+            observed_bw = min(observed_bw, adc_signal.sweep_rate_hz_per_s * count / adc_signal.sample_rate_hz)
+            bin_spacing = 299792458.0 * adc_signal.sample_rate_hz / (2 * adc_signal.sweep_rate_hz_per_s * fft_block.params["nfft"])
+            coherent_gain, enbw = window_statistics(count, fft_block.params["window"])
+        rr = range_resolution_m(observed_bw)
+        source = next((b for b in self.blocks.values() if b.block_id in relevant_ids and "chirp_duration_ms" in b.params), None)
+        triangular = source is not None and source.params["waveform"] == "Triangular"
+        T_rep = (2.0 if triangular else 1.0) * adc_signal.chirp_duration_s
+        T_rep += source.params.get("reset_idle_ms", 0.0) * 1e-3 if source else 0.0
         v_max = max_unambiguous_velocity_ms(T_rep, adc_signal.carrier_freq_hz)
 
         from blocks.target import TargetBlock
         target_block = next(
-            (b for b in self.blocks.values() if isinstance(b, TargetBlock)), None
+            (b for b in self.blocks.values() if b.block_id in relevant_ids and isinstance(b, TargetBlock)), None
         )
-        if target_block is not None and adc_signal.snr_db > -200:
+        if target_block is not None and adc_signal.desired_snr_db > -200:
             if snr_min_db is None:
                 snr_min_db = float(
                     self.document_metadata.get("analyses", {}).get("snr_min_db", 10.0)
                 )
             r = float(target_block.params["distance_m"])
-            mr = r * 10.0 ** ((adc_signal.snr_db - snr_min_db) / 40.0)
+            mr = r * 10.0 ** ((adc_signal.desired_snr_db - snr_min_db) / 40.0)
         else:
             mr = 0.0
 
-        # ADC dead-zone constraint: signal voltage must exceed ½ LSB.
-        # Use the ADC block's own per-channel output voltage — NOT adc_signal
-        # (which may be IQ-combined by RangeFFT and carry a spurious +3 dB).
-        adc_block = next((b for b in self.blocks.values() if isinstance(b, ADCBlock)), None)
-        if adc_block is not None and target_block is not None:
-            adc_outs = self._last_signals.get(adc_block.block_id, {})
-            adc_ch = adc_outs.get("I_out") or next(iter(adc_outs.values()), None)
-            if adc_ch is not None and math.isfinite(adc_ch.voltage_dbv):
-                bits = int(adc_block.params["bits"])
-                fs_v = float(adc_block.params["full_scale_pm_v"])
-                lsb_half_dbv = 20.0 * math.log10(fs_v / (2 ** bits))
-                r_adc = float(target_block.params["distance_m"]) * 10.0 ** (
-                    (adc_ch.voltage_dbv - lsb_half_dbv) / 40.0)
-                mr = min(mr, r_adc)
-
+        snr_range = mr
+        adc_range = None
+        adc_margin = None
+        from level_limits import graph_checks
+        checks = [c for c in graph_checks(self) if c["id"].split(".")[0] in relevant_ids]
+        for adc in (b for b in self.blocks.values() if b.block_id in relevant_ids and isinstance(b, ADCBlock)):
+            threshold = adc.params["minimum_signal_lsb"] * 2 * adc.params["full_scale_pm_v"] / 2 ** adc.params["bits"]
+            if threshold > 0:
+                for port in adc.input_ports():
+                    conn = self.get_connection_to(adc.block_id, port.name)
+                    sig = self._last_signals.get(conn.src_block_id, {}).get(conn.src_port_name) if conn else None
+                    if sig is not None and math.isfinite(sig.voltage_dbv):
+                        desired_vdbv = sig.voltage_dbv
+                        if math.isfinite(sig.desired_power_dbm):
+                            desired_vdbv += sig.desired_power_dbm - sig.power_dbm
+                        margin = desired_vdbv - 20 * math.log10(threshold)
+                        adc_margin = margin if adc_margin is None else min(adc_margin, margin)
+                        if target_block is not None:
+                            limit = float(target_block.params["distance_m"]) * 10 ** (margin / 40)
+                            adc_range = limit if adc_range is None else min(adc_range, limit)
+        if adc_range is not None:
+            mr = min(mr, adc_range)
+        threshold_snr = snr_min_db if snr_min_db is not None else float(self.document_metadata.get("analyses", {}).get("snr_min_db", 10))
+        detectable = selected_fft is not None and target_block is not None and adc_signal.desired_snr_db >= threshold_snr and (adc_margin is None or adc_margin >= -1e-12) and all(c["status"] == "pass" for c in checks)
         return RadarMetrics(
+            snr_threshold_db=threshold_snr,
+            detectable=detectable,
+            snr_limit_range_m=snr_range,
+            adc_limit_range_m=adc_range,
+            adc_margin_db=adc_margin,
+            acquired_samples=count,
+            observed_bandwidth_hz=observed_bw,
+            range_bin_spacing_m=bin_spacing,
+            window_coherent_gain=coherent_gain,
+            window_enbw_bins=enbw,
             range_resolution_m=rr,
             max_range_m=mr,
             max_doppler_velocity_ms=v_max,
             beat_freq_hz=adc_signal.beat_freq_hz,
-            snr_db=adc_signal.snr_db,
+            snr_db=adc_signal.desired_snr_db,
             bandwidth_hz=adc_signal.chirp_bandwidth_hz,
             center_freq_hz=adc_signal.carrier_freq_hz,
             chirp_duration_s=adc_signal.chirp_duration_s,

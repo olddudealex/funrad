@@ -28,6 +28,7 @@ class SignalState:
     chirp_duration_s: float = 1e-3      # T_chirp (one ramp, half the triangular period)
     sweep_rate_hz_per_s: float = 0.0    # = B / T_chirp (derived, 0 = auto)
     power_dbm: float = 10.0             # signal power at this node
+    desired_power_dbm: float = float('nan')  # Wanted input of RF Sum, tracked separately from total power
     noise_floor_dbm: float = float('nan')  # noise power in bandwidth; auto-computed if nan
     noise_figure_db: float = 0.0        # cumulative noise figure from source
     beat_freq_hz: float = 0.0           # set by TargetBlock; used for range calculation
@@ -38,6 +39,7 @@ class SignalState:
 
     # Complex baseband samples flowing through the chain
     sample_rate_hz: float = field(default=0.0, compare=False, repr=False)
+    analytical_sample_count: int = field(default=0, compare=False)
     samples: np.ndarray = field(
         default_factory=lambda: np.array([], dtype=np.complex64),
         compare=False, repr=False,
@@ -54,7 +56,15 @@ class SignalState:
                                -174.0 + 10.0 * math.log10(max(self.bandwidth_hz, 1.0)))
 
     def copy(self, **overrides) -> SignalState:
+        if (math.isfinite(self.desired_power_dbm) and 'power_dbm' in overrides
+                and 'desired_power_dbm' not in overrides):
+            overrides['desired_power_dbm'] = self.desired_power_dbm + overrides['power_dbm'] - self.power_dbm
         return replace(self, **overrides)
+
+    @property
+    def desired_snr_db(self) -> float:
+        power = self.desired_power_dbm if math.isfinite(self.desired_power_dbm) else self.power_dbm
+        return power - self.noise_floor_dbm
 
     @property
     def snr_db(self) -> float:

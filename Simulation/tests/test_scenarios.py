@@ -20,7 +20,7 @@ class ScenarioTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.document, _ = load_configuration(
-            SIMULATION_DIR / "configs" / "FunRad.RevA.toyradar"
+            SIMULATION_DIR / "tests" / "fixtures" / "reference_reva.toyradar"
         )
 
     def test_effective_configuration_applies_same_overrides_as_report(self):
@@ -38,6 +38,28 @@ class ScenarioTests(unittest.TestCase):
         effective = session.effective_document()
         target = next(block for block in effective["blocks"] if block["id"] == "target")
         self.assertEqual(60.0, target["params"]["distance_m"])
+
+    def test_rename_preserves_id_overrides_and_selection(self):
+        session = ConfigurationSession(self.document)
+        session.select('far_plus10dbsm')
+        before = session.effective_document()
+        self.assertTrue(session.rename_active_scenario('  Distant car  '))
+        self.assertEqual('far_plus10dbsm', session.active_scenario_id)
+        self.assertIn(('far_plus10dbsm', 'Distant car'), session.scenarios())
+        after = session.effective_document()
+        self.assertEqual(before['blocks'], after['blocks'])
+        self.assertEqual(before['connections'], after['connections'])
+        self.assertEqual([s['overrides'] for s in before['scenarios']],
+                         [s['overrides'] for s in after['scenarios']])
+        self.assertFalse(session.rename_active_scenario('Distant car'))
+
+    def test_rename_rejects_empty_name_and_base(self):
+        session = ConfigurationSession(self.document)
+        with self.assertRaises(ValueError): session.rename_active_scenario('Renamed base')
+        session.select('far_plus10dbsm')
+        before = session.scenarios()
+        with self.assertRaises(ValueError): session.rename_active_scenario('   ')
+        self.assertEqual(before, session.scenarios())
 
     def test_reset_and_promote_are_explicit(self):
         session = ConfigurationSession(self.document)

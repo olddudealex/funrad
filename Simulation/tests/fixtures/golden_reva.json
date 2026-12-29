@@ -1,0 +1,462 @@
+{
+  "qualification": "Software regression baseline; independent workbook/hardware acceptance open",
+  "engine_version": "1.2",
+  "cases": {
+    "close_0dbsm": {
+      "metrics": {
+        "acquired_samples": 1024,
+        "range_bin_spacing_m": 3.4156041764322915,
+        "observed_bandwidth_hz": 43885714.28571428,
+        "window_coherent_gain": 0.49951171875,
+        "window_enbw_bins": 1.501466275659824,
+        "range_resolution_m": 3.415604176432292,
+        "max_range_m": 18.01197989014422,
+        "max_doppler_velocity_ms": 12.922088706896552,
+        "beat_freq_hz": 1000.6922855944562,
+        "snr_db": 82.14621405066399,
+        "bandwidth_hz": 150000000.0,
+        "center_freq_hz": 5800000000.0,
+        "chirp_duration_s": 0.001
+      },
+      "checkpoints": {
+        "pll_vco": {
+          "signal_level": 2.0,
+          "noise_level": -92.2142746036713,
+          "snr_db": 94.2142746036713
+        },
+        "source_divider": {
+          "signal_level": -1.2999999999999998,
+          "noise_level": -92.2142746036713,
+          "snr_db": 90.9142746036713
+        },
+        "tx_attenuator": {
+          "signal_level": -34.3,
+          "noise_level": -92.2142746036713,
+          "snr_db": 57.9142746036713
+        },
+        "lo_level_trim": {
+          "signal_level": 10.7,
+          "noise_level": -77.2142746036713,
+          "snr_db": 87.9142746036713
+        },
+        "tx_pa": {
+          "signal_level": -15.299999999999997,
+          "noise_level": -71.8142746036713,
+          "snr_db": 56.514274603671296
+        },
+        "lo_split": {
+          "signal_level": 7.3999999999999995,
+          "noise_level": -80.36073774669192,
+          "snr_db": 87.76073774669193
+        },
+        "tx_coupler": {
+          "signal_level": -15.799999999999997,
+          "noise_level": -72.30944436827312,
+          "snr_db": 56.50944436827312
+        },
+        "lo_split_a": {
+          "signal_level": 4.1,
+          "noise_level": -83.34963044829638,
+          "snr_db": 87.44963044829638
+        },
+        "lo_split_b": {
+          "signal_level": 4.1,
+          "noise_level": -83.34963044829638,
+          "snr_db": 87.44963044829638
+        },
+        "tx_antenna": {
+          "signal_level": -3.799999999999997,
+          "noise_level": -60.30944436827312,
+          "snr_db": 56.50944436827312
+        },
+        "target": {
+          "signal_level": -62.50844173336307,
+          "noise_level": -119.0178861016362,
+          "snr_db": 56.50944436827312
+        },
+        "rx_antenna": {
+          "signal_level": -50.50844173336307,
+          "noise_level": -92.07291157609058,
+          "snr_db": 41.564469842727505
+        },
+        "rx_lna": {
+          "signal_level": -32.60844173336307,
+          "noise_level": -73.53256538102964,
+          "snr_db": 40.92412364766657
+        },
+        "iq_demodulator": {
+          "signal_level": -39.81874169000288,
+          "noise_level": -79.07825755898654,
+          "snr_db": 39.259515868983655
+        },
+        "if_filter_1": {
+          "signal_level": -40.81874169000288,
+          "noise_level": -101.83917014954335,
+          "snr_db": 61.02042845954047
+        },
+        "if_fda": {
+          "signal_level": -20.81874169000288,
+          "noise_level": -80.84585030658832,
+          "snr_db": 60.02710861658544
+        },
+        "if_filter_2": {
+          "signal_level": -21.81874169000288,
+          "noise_level": -81.84585030658832,
+          "snr_db": 60.02710861658544
+        },
+        "adc": {
+          "signal_level": -21.81874169000288,
+          "noise_level": -75.62711199410208,
+          "snr_db": 53.8083703040992
+        },
+        "range_fft": {
+          "signal_level": -18.80844173336307,
+          "noise_level": -100.95465578402705,
+          "snr_db": 82.14621405066399
+        }
+      }
+    },
+    "close_minus10dbsm": {
+      "metrics": {
+        "acquired_samples": 1024,
+        "range_bin_spacing_m": 3.4156041764322915,
+        "observed_bandwidth_hz": 43885714.28571428,
+        "window_coherent_gain": 0.49951171875,
+        "window_enbw_bins": 1.501466275659824,
+        "range_resolution_m": 3.415604176432292,
+        "max_range_m": 10.128880640725615,
+        "max_doppler_velocity_ms": 12.922088706896552,
+        "beat_freq_hz": 1000.6922855944562,
+        "snr_db": 72.16022696970268,
+        "bandwidth_hz": 150000000.0,
+        "center_freq_hz": 5800000000.0,
+        "chirp_duration_s": 0.001
+      },
+      "checkpoints": {
+        "pll_vco": {
+          "signal_level": 2.0,
+          "noise_level": -92.2142746036713,
+          "snr_db": 94.2142746036713
+        },
+        "source_divider": {
+          "signal_level": -1.2999999999999998,
+          "noise_level": -92.2142746036713,
+          "snr_db": 90.9142746036713
+        },
+        "tx_attenuator": {
+          "signal_level": -34.3,
+          "noise_level": -92.2142746036713,
+          "snr_db": 57.9142746036713
+        },
+        "lo_level_trim": {
+          "signal_level": 10.7,
+          "noise_level": -77.2142746036713,
+          "snr_db": 87.9142746036713
+        },
+        "tx_pa": {
+          "signal_level": -15.299999999999997,
+          "noise_level": -71.8142746036713,
+          "snr_db": 56.514274603671296
+        },
+        "lo_split": {
+          "signal_level": 7.3999999999999995,
+          "noise_level": -80.36073774669192,
+          "snr_db": 87.76073774669193
+        },
+        "tx_coupler": {
+          "signal_level": -15.799999999999997,
+          "noise_level": -72.30944436827312,
+          "snr_db": 56.50944436827312
+        },
+        "lo_split_a": {
+          "signal_level": 4.1,
+          "noise_level": -83.34963044829638,
+          "snr_db": 87.44963044829638
+        },
+        "lo_split_b": {
+          "signal_level": 4.1,
+          "noise_level": -83.34963044829638,
+          "snr_db": 87.44963044829638
+        },
+        "tx_antenna": {
+          "signal_level": -3.799999999999997,
+          "noise_level": -60.30944436827312,
+          "snr_db": 56.50944436827312
+        },
+        "target": {
+          "signal_level": -72.50844173336307,
+          "noise_level": -129.01788610163618,
+          "snr_db": 56.50944436827311
+        },
+        "rx_antenna": {
+          "signal_level": -60.50844173336307,
+          "noise_level": -92.19992943346433,
+          "snr_db": 31.691487700101263
+        },
+        "rx_lna": {
+          "signal_level": -42.60844173336307,
+          "noise_level": -73.64194904147207,
+          "snr_db": 31.033507308109
+        },
+        "iq_demodulator": {
+          "signal_level": -49.81874169000289,
+          "noise_level": -79.1525152713751,
+          "snr_db": 29.333773581372206
+        },
+        "if_filter_1": {
+          "signal_level": -50.81874169000289,
+          "noise_level": -101.91342786193191,
+          "snr_db": 51.09468617192902
+        },
+        "if_fda": {
+          "signal_level": -30.818741690002888,
+          "noise_level": -80.9048224970475,
+          "snr_db": 50.08608080704462
+        },
+        "if_filter_2": {
+          "signal_level": -31.818741690002888,
+          "noise_level": -81.9048224970475,
+          "snr_db": 50.08608080704462
+        },
+        "adc": {
+          "signal_level": -31.818741690002888,
+          "noise_level": -75.64112491314079,
+          "snr_db": 43.8223832231379
+        },
+        "range_fft": {
+          "signal_level": -28.808441733363075,
+          "noise_level": -100.96866870306576,
+          "snr_db": 72.16022696970268
+        }
+      }
+    },
+    "far_0dbsm": {
+      "metrics": {
+        "acquired_samples": 1024,
+        "range_bin_spacing_m": 3.4156041764322915,
+        "observed_bandwidth_hz": 43885714.28571428,
+        "window_coherent_gain": 0.49951171875,
+        "window_enbw_bins": 1.501466275659824,
+        "range_resolution_m": 3.415604176432292,
+        "max_range_m": 47.92492627029891,
+        "max_doppler_velocity_ms": 12.922088706896552,
+        "beat_freq_hz": 45031.15285175053,
+        "snr_db": 33.0332862005494,
+        "bandwidth_hz": 150000000.0,
+        "center_freq_hz": 5800000000.0,
+        "chirp_duration_s": 0.001
+      },
+      "checkpoints": {
+        "pll_vco": {
+          "signal_level": 2.0,
+          "noise_level": -92.2142746036713,
+          "snr_db": 94.2142746036713
+        },
+        "source_divider": {
+          "signal_level": -1.2999999999999998,
+          "noise_level": -92.2142746036713,
+          "snr_db": 90.9142746036713
+        },
+        "tx_attenuator": {
+          "signal_level": -17.3,
+          "noise_level": -92.2142746036713,
+          "snr_db": 74.9142746036713
+        },
+        "lo_level_trim": {
+          "signal_level": 10.7,
+          "noise_level": -77.2142746036713,
+          "snr_db": 87.9142746036713
+        },
+        "tx_pa": {
+          "signal_level": 1.6999999999999993,
+          "noise_level": -71.8142746036713,
+          "snr_db": 73.5142746036713
+        },
+        "lo_split": {
+          "signal_level": 7.3999999999999995,
+          "noise_level": -80.36073774669192,
+          "snr_db": 87.76073774669193
+        },
+        "tx_coupler": {
+          "signal_level": 1.1999999999999993,
+          "noise_level": -72.30944436827312,
+          "snr_db": 73.50944436827312
+        },
+        "lo_split_a": {
+          "signal_level": 4.1,
+          "noise_level": -83.34963044829638,
+          "snr_db": 87.44963044829638
+        },
+        "lo_split_b": {
+          "signal_level": 4.1,
+          "noise_level": -83.34963044829638,
+          "snr_db": 87.44963044829638
+        },
+        "tx_antenna": {
+          "signal_level": 13.2,
+          "noise_level": -60.30944436827312,
+          "snr_db": 73.50944436827312
+        },
+        "target": {
+          "signal_level": -111.63694228437683,
+          "noise_level": -185.14638665264994,
+          "snr_db": 73.50944436827311
+        },
+        "rx_antenna": {
+          "signal_level": -99.63694228437683,
+          "noise_level": -92.21427456863056,
+          "snr_db": -7.422667715746272
+        },
+        "rx_lna": {
+          "signal_level": -81.73694228437682,
+          "noise_level": -73.65427457357083,
+          "snr_db": -8.082667710805993
+        },
+        "iq_demodulator": {
+          "signal_level": -88.94724224101664,
+          "noise_level": -79.16084503341793,
+          "snr_db": -9.78639720759871
+        },
+        "if_filter_1": {
+          "signal_level": -89.94724224101664,
+          "noise_level": -101.92175762397474,
+          "snr_db": 11.974515382958103
+        },
+        "if_fda": {
+          "signal_level": -69.94724224101664,
+          "noise_level": -80.91142465184718,
+          "snr_db": 10.964182410830546
+        },
+        "if_filter_2": {
+          "signal_level": -70.94724224101664,
+          "noise_level": -81.91142465184718,
+          "snr_db": 10.964182410830546
+        },
+        "adc": {
+          "signal_level": -70.94724224101664,
+          "noise_level": -75.64268469500125,
+          "snr_db": 4.695442453984612
+        },
+        "range_fft": {
+          "signal_level": -67.93694228437683,
+          "noise_level": -100.97022848492622,
+          "snr_db": 33.0332862005494
+        }
+      }
+    },
+    "far_plus10dbsm": {
+      "metrics": {
+        "acquired_samples": 1024,
+        "range_bin_spacing_m": 3.4156041764322915,
+        "observed_bandwidth_hz": 43885714.28571428,
+        "window_coherent_gain": 0.49951171875,
+        "window_enbw_bins": 1.501466275659824,
+        "range_resolution_m": 3.415604176432292,
+        "max_range_m": 85.22390961410619,
+        "max_doppler_velocity_ms": 12.922088706896552,
+        "beat_freq_hz": 85058.84427552877,
+        "snr_db": 31.98502972380733,
+        "bandwidth_hz": 150000000.0,
+        "center_freq_hz": 5800000000.0,
+        "chirp_duration_s": 0.001
+      },
+      "checkpoints": {
+        "pll_vco": {
+          "signal_level": 2.0,
+          "noise_level": -92.2142746036713,
+          "snr_db": 94.2142746036713
+        },
+        "source_divider": {
+          "signal_level": -1.2999999999999998,
+          "noise_level": -92.2142746036713,
+          "snr_db": 90.9142746036713
+        },
+        "tx_attenuator": {
+          "signal_level": -17.3,
+          "noise_level": -92.2142746036713,
+          "snr_db": 74.9142746036713
+        },
+        "lo_level_trim": {
+          "signal_level": 10.7,
+          "noise_level": -77.2142746036713,
+          "snr_db": 87.9142746036713
+        },
+        "tx_pa": {
+          "signal_level": 1.6999999999999993,
+          "noise_level": -71.8142746036713,
+          "snr_db": 73.5142746036713
+        },
+        "lo_split": {
+          "signal_level": 7.3999999999999995,
+          "noise_level": -80.36073774669192,
+          "snr_db": 87.76073774669193
+        },
+        "tx_coupler": {
+          "signal_level": 1.1999999999999993,
+          "noise_level": -72.30944436827312,
+          "snr_db": 73.50944436827312
+        },
+        "lo_split_a": {
+          "signal_level": 4.1,
+          "noise_level": -83.34963044829638,
+          "snr_db": 87.44963044829638
+        },
+        "lo_split_b": {
+          "signal_level": 4.1,
+          "noise_level": -83.34963044829638,
+          "snr_db": 87.44963044829638
+        },
+        "tx_antenna": {
+          "signal_level": 13.2,
+          "noise_level": -60.30944436827312,
+          "snr_db": 73.50944436827312
+        },
+        "target": {
+          "signal_level": -112.68519876193477,
+          "noise_level": -186.1946431302079,
+          "snr_db": 73.50944436827314
+        },
+        "rx_antenna": {
+          "signal_level": -100.68519876193477,
+          "noise_level": -92.21427457614502,
+          "snr_db": -8.470924185789755
+        },
+        "rx_lna": {
+          "signal_level": -82.78519876193477,
+          "noise_level": -73.65427458002584,
+          "snr_db": -9.130924181908924
+        },
+        "iq_demodulator": {
+          "signal_level": -89.99549871857457,
+          "noise_level": -79.16084503777829,
+          "snr_db": -10.83465368079628
+        },
+        "if_filter_1": {
+          "signal_level": -90.99549871857457,
+          "noise_level": -101.9217576283351,
+          "snr_db": 10.926258909760534
+        },
+        "if_fda": {
+          "signal_level": -70.99549871857457,
+          "noise_level": -80.91142465530253,
+          "snr_db": 9.915925936727959
+        },
+        "if_filter_2": {
+          "signal_level": -71.99549871857457,
+          "noise_level": -81.91142465530253,
+          "snr_db": 9.915925936727959
+        },
+        "adc": {
+          "signal_level": -71.99549871857457,
+          "noise_level": -75.64268469581711,
+          "snr_db": 3.6471859772425432
+        },
+        "range_fft": {
+          "signal_level": -68.98519876193475,
+          "noise_level": -100.97022848574208,
+          "snr_db": 31.98502972380733
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import copy
 import sys
 import unittest
 from pathlib import Path
@@ -18,7 +19,7 @@ class ReportingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.document, cls.warnings = load_configuration(
-            SIMULATION_DIR / "configs" / "FunRad.RevA.toyradar"
+            SIMULATION_DIR / "tests" / "fixtures" / "reference_reva.toyradar"
         )
 
     def test_report_is_deterministic_and_complete(self) -> None:
@@ -27,15 +28,21 @@ class ReportingTests(unittest.TestCase):
         self.assertEqual(first, second)
         self.assertEqual(configuration_hash(self.document), first["source_configuration_sha256"])
         self.assertEqual(4, len(first["scenarios"]))
-        self.assertTrue(all(len(case["budget"]) == 16 for case in first["scenarios"]))
+        self.assertTrue(all(len(case["budget"]) == len(self.document["blocks"]) for case in first["scenarios"]))
         for case in first["scenarios"]:
-            has_adc_warning = any(
-                "ADC half-LSB" in warning for warning in case["warnings"]
-            )
-            self.assertEqual(case["metrics"]["snr_db"] <= -200.0, has_adc_warning)
+            self.assertTrue(math.isfinite(case["metrics"]["snr_db"]))
+            self.assertEqual(2048, case["tolerance_envelope"]["corner_count"])
+            self.assertEqual([], case["lo_outputs"])
+            self.assertIn("range_fft", case["fft_metrics"])
 
     def test_ten_db_rcs_change_has_expected_power_and_range_scaling(self) -> None:
-        report = calculate_document(self.document, self.warnings)
+        document = copy.deepcopy(self.document)
+        # A controlled physics fixture, independent of the user's scenario choices.
+        document["scenarios"] = [
+            {"id": f"rcs_{i}", "overrides": {"target": {"distance_m": 45.0, "rcs_dbsm": rcs}}}
+            for i, rcs in enumerate((-10.0, 0.0))
+        ]
+        report = calculate_document(document, self.warnings)
         by_distance: dict[float, list[dict]] = {}
         for case in report["scenarios"]:
             distance = case["overrides"]["target"]["distance_m"]

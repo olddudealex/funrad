@@ -16,6 +16,7 @@ from blocks import (
 from gui.node_editor import NodeEditor
 from gui.palette import Palette
 from gui.property_panel import PropertyPanel
+from gui.wrapped_text import add_wrapped_input, text_value
 from gui.plot_panel import PlotPanel
 from gui.metrics_panel import MetricsPanel
 
@@ -30,7 +31,7 @@ class App:
         self._current_file: str | None = None
         self._unsaved = False
         self._scenario_combo_tag: int | str = 0
-        self._delete_scenario_tag: int | str = 0
+        self._edit_scenario_tag: int | str = 0
         self._scenario_display_to_id: dict[str, str | None] = {}
 
         self._metrics = MetricsPanel()
@@ -40,6 +41,9 @@ class App:
         )
         self._props = PropertyPanel(
             on_apply=self._on_params_changed,
+            on_tolerances=self._on_tolerances_changed,
+            on_limits=self._on_limits_changed,
+            on_identity=self._on_identity_changed,
             on_mirror=self._on_mirror_block,
             on_reset_override=self._on_reset_override,
             on_promote_overrides=self._on_promote_overrides,
@@ -73,6 +77,9 @@ class App:
                                       shortcut="Ctrl+S")
                     dpg.add_menu_item(label="Save As…",
                                       callback=self._file_save_as)
+                    dpg.add_menu_item(label="Export HTML + Markdown report", callback=self._export_report)
+                with dpg.menu(label="Design"):
+                    dpg.add_menu_item(label="Design settings", callback=self._design_settings)
                 with dpg.menu(label="Edit"):
                     dpg.add_menu_item(label="Delete selected block",
                                       callback=self._node_editor.remove_selected_block)
@@ -85,7 +92,7 @@ class App:
             with dpg.group(horizontal=False, tag="main_vgroup"):
                 # Metrics bar
                 with dpg.group(horizontal=True) as _metrics_group:
-                    dpg.add_text("Scenario:")
+                    dpg.add_text("Scenario:", wrap=0)
                     self._scenario_combo_tag = dpg.add_combo(
                         items=[BASE_SCENARIO_LABEL],
                         default_value=BASE_SCENARIO_LABEL,
@@ -94,49 +101,41 @@ class App:
                     )
                     dpg.add_button(
                         label="Add scenario",
-                        width=100,
+                        width=120,
                         callback=self._open_add_scenario_dialog,
                     )
-                    self._delete_scenario_tag = dpg.add_button(
-                        label="Delete scenario",
-                        width=110,
+                    self._edit_scenario_tag = dpg.add_button(
+                        label="Edit scenario",
+                        width=120,
                         enabled=False,
-                        callback=self._delete_active_scenario,
+                        callback=self._open_edit_scenario_dialog,
                     )
                     dpg.add_spacer(width=10)
                     self._metrics.build(_metrics_group)
 
                 dpg.add_separator()
 
-                # Top half: palette | node editor | properties
-                _top_h = max(200, (dpg.get_viewport_height() - _PANEL_OVERHEAD_PX) // 2)
-                with dpg.child_window(height=_top_h, border=False,
-                                      tag="_top_panel"):
-                    with dpg.table(header_row=False,
-                                   borders_innerH=False, borders_innerV=True,
-                                   borders_outerH=False, borders_outerV=False,
-                                   resizable=True):
-                        dpg.add_table_column(width_fixed=True, init_width_or_weight=152)
-                        dpg.add_table_column()
-                        dpg.add_table_column(width_fixed=True, init_width_or_weight=360)
-
-                        with dpg.table_row():
-                            # Palette (left)
-                            with dpg.table_cell():
-                                self._palette.build(dpg.last_item())
-
-                            # Node editor (centre)
-                            with dpg.table_cell():
-                                with dpg.child_window(border=False, tag="editor_cell"):
-                                    self._node_editor.build("editor_cell")
-
-                            # Properties (right)
-                            with dpg.table_cell():
-                                self._props.build(dpg.last_item())
-
-                # Bottom half: signal plots for selected block
-                with dpg.child_window(height=-1, border=False) as _plot_cell:
-                    self._plot.build(_plot_cell)
+                # Full-height properties beside a vertically split editor/plots area.
+            with dpg.table(header_row=False, resizable=True, borders_innerV=True, height=-1):
+                dpg.add_table_column()
+                dpg.add_table_column(width_fixed=True, init_width_or_weight=580)
+                with dpg.table_row():
+                    with dpg.table_cell():
+                        with dpg.child_window(height=-1, border=False):
+                            _top_h = max(200, (dpg.get_viewport_height() - _PANEL_OVERHEAD_PX) // 2)
+                            with dpg.child_window(height=_top_h, border=False, tag="_top_panel"):
+                                with dpg.table(header_row=False, resizable=True, borders_innerV=True):
+                                    dpg.add_table_column(width_fixed=True, init_width_or_weight=150)
+                                    dpg.add_table_column()
+                                    with dpg.table_row():
+                                        with dpg.table_cell(): self._palette.build(dpg.last_item())
+                                        with dpg.table_cell():
+                                            with dpg.child_window(border=False, tag="editor_cell"):
+                                                self._node_editor.build("editor_cell")
+                            with dpg.child_window(height=-1, border=False) as plot_cell:
+                                self._plot.build(plot_cell)
+                    with dpg.table_cell():
+                        self._props.build(dpg.last_item())
 
         dpg.set_primary_window("primary_window", True)
         dpg.set_viewport_resize_callback(self._on_viewport_resize)
@@ -163,6 +162,7 @@ class App:
         self._session.load(document)
         self._graph.from_dict(self._session.effective_document())
         self._refresh_scenario_selector()
+        self._update_title()
         self._node_editor.refresh_all()
         self._plot.clear_selection()
         self._props.show_block(None)
@@ -185,15 +185,18 @@ class App:
                 items=list(self._scenario_display_to_id),
             )
             dpg.set_value(self._scenario_combo_tag, active_display)
-        if dpg.does_item_exist(self._delete_scenario_tag):
+        if dpg.does_item_exist(self._edit_scenario_tag):
             dpg.configure_item(
-                self._delete_scenario_tag,
+                self._edit_scenario_tag,
                 enabled=self._session.active_scenario_id is not None,
             )
 
     def _sync_structure_from_graph(self) -> None:
         self._node_editor.update_node_positions()
         self._session.sync_graph_structure(self._graph.to_dict())
+        selected = self._session.document.get("analyses", {}).get("selected_fft_id")
+        if selected and selected not in self._graph.blocks:
+            self._session.document["analyses"]["selected_fft_id"] = ""
 
     def _rebuild_effective_graph(self, selected_block_id: str | None = None) -> None:
         pinned = self._plot.pinned_block
@@ -237,6 +240,7 @@ class App:
             signal,
             override_keys=self._session.override_keys(block.block_id),
             base_params=self._session.base_params(block.block_id),
+            level_checks=[c for c in __import__("level_limits").graph_checks(self._graph) if c["id"].startswith(block.block_id + ".")],
         )
 
     def _refresh_panels(self):
@@ -266,11 +270,124 @@ class App:
         self._refresh_panels()
 
     def _on_params_changed(self, block_id: str, changes: dict):
+        from copy import deepcopy
+        from config import validate_configuration
+        candidate = deepcopy(self._session)
         for key, value in changes.items():
-            self._session.set_parameter(block_id, key, value)
+            candidate.set_parameter(block_id, key, value)
+        try:
+            validate_configuration(candidate.document, require_connected=False)
+        except ValueError as exc:
+            self._rebuild_effective_graph(block_id)
+            self._error_dialog(str(exc))
+            return
+        self._session = candidate
         self._unsaved = True
         self._run_and_update()
         self._refresh_panels()
+
+    def _update_title(self):
+        design = self._session.document.get('design', {})
+        title = 'ToyRadar - '+design.get('name', 'Untitled')+' '+design.get('revision', '')
+        dpg.set_viewport_title(title.strip())
+
+    def _design_settings(self):
+        if dpg.does_item_exist('_design_settings'): dpg.delete_item('_design_settings')
+        design = self._session.document.get('design', {})
+        with dpg.window(tag='_design_settings', label='Design settings', modal=True, width=650, height=360):
+            tags = {}
+            for key in ('name', 'revision', 'description'):
+                dpg.add_text(key.title(), wrap=0)
+                editor = add_wrapped_input if key == 'description' else dpg.add_input_text
+                tags[key] = editor(label='##design_'+key, default_value=design.get(key,''), width=-1)
+            fft_blocks = [b for b in self._session.document['blocks'] if b['type']=='RangeFFTBlock']
+            choices = {'Automatic (first FFT)': ''}
+            choices.update({b['name']+' ['+b['id']+']': b['id'] for b in fft_blocks})
+            selected = self._session.document.get('analyses', {}).get('selected_fft_id', '')
+            default = next((label for label, bid in choices.items() if bid==selected), 'Automatic (first FFT)')
+            output = dpg.add_combo(label='Summary FFT output', items=list(choices), default_value=default, width=430)
+            def apply():
+                from copy import deepcopy
+                from config import validate_configuration
+                candidate = deepcopy(self._session.document)
+                candidate['design'].update({k: text_value(t) for k,t in tags.items()})
+                candidate.setdefault('analyses', {})['selected_fft_id'] = choices[dpg.get_value(output)]
+                try: validate_configuration(candidate, require_connected=False)
+                except ValueError as exc: self._error_dialog(str(exc)); return
+                self._session.document = candidate
+                self._unsaved = True
+                self._rebuild_effective_graph()
+                self._update_title()
+                self._refresh_scenario_selector()
+                dpg.delete_item('_design_settings')
+            dpg.add_button(label='Apply design settings', callback=apply)
+            dpg.add_button(label='Cancel', callback=lambda: dpg.delete_item('_design_settings'))
+
+    def _on_identity_changed(self, block_id, fields):
+        from copy import deepcopy
+        from config import validate_configuration
+        candidate = deepcopy(self._session.document)
+        block = next(b for b in candidate['blocks'] if b['id']==block_id)
+        block.update(fields)
+        try: validate_configuration(candidate, require_connected=False)
+        except ValueError as exc: self._error_dialog(str(exc)); return
+        self._session.document = candidate
+        self._unsaved = True
+        self._rebuild_effective_graph(block_id)
+
+    def _on_limits_changed(self, block_id: str, limits: dict):
+        from copy import deepcopy
+        from config import validate_configuration
+        candidate = deepcopy(self._session.document)
+        block = next(b for b in candidate["blocks"] if b["id"] == block_id)
+        block["level_limits"] = limits
+        try:
+            validate_configuration(candidate, require_connected=False)
+        except ValueError as exc:
+            self._error_dialog(str(exc))
+            return
+        self._session.document = candidate
+        self._unsaved = True
+        self._rebuild_effective_graph(block_id)
+
+    def _on_tolerances_changed(self, block_id: str, tolerances: dict):
+        from copy import deepcopy
+        from config import validate_configuration
+        candidate = deepcopy(self._session.document)
+        block = next(b for b in candidate["blocks"] if b["id"] == block_id)
+        metadata = block.setdefault("parameter_metadata", {})
+        for item in metadata.values():
+            item.pop("tolerance", None)
+        for key, tolerance in tolerances.items():
+            metadata.setdefault(key, {})["tolerance"] = tolerance
+        try:
+            validate_configuration(candidate, require_connected=False)
+        except ValueError as exc:
+            self._error_dialog(str(exc))
+            return
+        self._session.document = candidate
+        self._unsaved = True
+        self._rebuild_effective_graph(block_id)
+
+    def _export_report(self):
+        from pathlib import Path
+        from reporting import calculate_document, write_results_json, write_markdown_report, write_html_report
+        from config import validate_configuration
+        import webbrowser
+        try:
+            self._sync_structure_from_graph()
+            document = self._session.document
+            validate_configuration(document)
+            stem = Path(self._current_file).stem if self._current_file else "Untitled"
+            folder = Path(__file__).resolve().parent / "generated"
+            results = calculate_document(document)
+            html_path = folder / f"{stem}.results.html"
+            write_results_json(results, folder / f"{stem}.results.json")
+            write_html_report(document, results, html_path)
+            write_markdown_report(document, results, folder / f"{stem}.results.md", html_path)
+            webbrowser.open(html_path.as_uri())
+        except Exception as exc:
+            self._error_dialog(str(exc))
 
     def _on_reset_override(self, block_id: str, key: str):
         self._session.reset_override(block_id, key)
@@ -303,7 +420,7 @@ class App:
             tag="_add_scenario_dlg",
             no_resize=True,
         ):
-            dpg.add_text("Scenario name")
+            dpg.add_text("Scenario name", wrap=0)
             dpg.add_input_text(tag="_scenario_name_input", width=-1)
             dpg.add_checkbox(
                 label="Copy active scenario overrides",
@@ -311,7 +428,7 @@ class App:
                 tag="_scenario_copy_active",
                 enabled=active,
             )
-            dpg.add_text("", tag="_scenario_add_error", color=(255, 120, 120))
+            dpg.add_text("", tag="_scenario_add_error", color=(255, 120, 120), wrap=0)
             with dpg.group(horizontal=True):
                 dpg.add_button(
                     label="Add",
@@ -338,6 +455,43 @@ class App:
         self._refresh_scenario_selector()
         self._rebuild_effective_graph()
 
+    def _open_edit_scenario_dialog(self):
+        scenario_id = self._session.active_scenario_id
+        if scenario_id is None:
+            return
+        if dpg.does_item_exist('_edit_scenario_dlg'):
+            if not dpg.get_item_configuration('_edit_scenario_dlg')['show']:
+                dpg.delete_item('_edit_scenario_dlg')
+            else:
+                dpg.delete_item('_edit_scenario_dlg', children_only=True)
+                dpg.configure_item('_edit_scenario_dlg', label='Edit scenario', height=165,
+                                   user_data=None,
+                                   on_close=lambda: dpg.delete_item('_edit_scenario_dlg'))
+        if not dpg.does_item_exist('_edit_scenario_dlg'):
+            dpg.add_window(label='Edit scenario', modal=True, width=390, height=165,
+                           tag='_edit_scenario_dlg', no_resize=True)
+        label = next(label for sid, label in self._session.scenarios() if sid == scenario_id)
+        dpg.add_text('Scenario name', wrap=0, parent='_edit_scenario_dlg')
+        dpg.add_input_text(tag='_scenario_edit_name', default_value=label, width=-1,
+                           parent='_edit_scenario_dlg')
+        dpg.add_text('', tag='_scenario_edit_error', color=(255, 120, 120), wrap=0,
+                     parent='_edit_scenario_dlg')
+        with dpg.group(horizontal=True, parent='_edit_scenario_dlg'):
+            dpg.add_button(label='Save', width=90, callback=self._rename_scenario_from_dialog)
+            dpg.add_button(label='Cancel', width=90,
+                           callback=lambda: dpg.delete_item('_edit_scenario_dlg'))
+            dpg.add_button(label='Delete scenario', width=140, callback=self._delete_active_scenario)
+
+    def _rename_scenario_from_dialog(self):
+        try:
+            changed = self._session.rename_active_scenario(dpg.get_value('_scenario_edit_name') or '')
+        except ValueError as exc:
+            dpg.set_value('_scenario_edit_error', str(exc))
+            return
+        self._unsaved = self._unsaved or changed
+        self._refresh_scenario_selector()
+        dpg.delete_item('_edit_scenario_dlg')
+
     def _delete_active_scenario(self):
         scenario_id = self._session.active_scenario_id
         if scenario_id is None:
@@ -353,11 +507,19 @@ class App:
 
         def _delete():
             self._session.delete_active_scenario()
+            if dpg.does_item_exist('_edit_scenario_dlg'):
+                dpg.delete_item('_edit_scenario_dlg')
             self._unsaved = True
             self._refresh_scenario_selector()
             self._rebuild_effective_graph()
 
-        self._confirm_dialog(f"Delete scenario '{label}'?", _delete)
+        # Reuse the active edit modal: a sibling confirmation popup is hidden
+        # by Dear PyGui while the editor's modal popup is open.
+        if dpg.does_item_exist('_edit_scenario_dlg'):
+            self._confirm_dialog(f"Delete scenario '{label}'?", _delete,
+                                 tag='_edit_scenario_dlg', on_cancel=self._open_edit_scenario_dialog)
+        else:
+            self._confirm_dialog(f"Delete scenario '{label}'?", _delete)
 
     def _on_mirror_block(self, block_id: str):
         self._node_editor.redraw_block(block_id)
@@ -436,6 +598,7 @@ class App:
             self._graph.from_dict(self._session.effective_document())
             self._node_editor.refresh_all()
             self._refresh_scenario_selector()
+            self._update_title()
             self._plot.clear_selection()
             self._current_file = None
             self._unsaved = False
@@ -511,16 +674,40 @@ class App:
     # Utility dialogs
     # ------------------------------------------------------------------
 
-    def _confirm_dialog(self, message: str, on_yes):
-        with dpg.window(label="Confirm", modal=True, width=340, height=120,
-                        tag="_confirm_dlg", no_resize=True):
-            dpg.add_text(message, wrap=320)
-            dpg.add_spacer(height=8)
-            with dpg.group(horizontal=True):
-                dpg.add_button(label="Yes", width=80, callback=lambda: (
-                    dpg.delete_item("_confirm_dlg"), on_yes()))
-                dpg.add_button(label="Cancel", width=80,
-                               callback=lambda: dpg.delete_item("_confirm_dlg"))
+    def _confirm_dialog(self, message: str, on_yes, *, tag='_confirm_dlg', on_cancel=None):
+        if dpg.does_item_exist(tag):
+            if tag == '_confirm_dlg' and dpg.get_item_configuration(tag)['show']:
+                return
+            if on_cancel is not None:
+                dpg.delete_item(tag, children_only=True)
+                dpg.configure_item(tag, label='Confirm', height=165)
+            else:
+                dpg.delete_item(tag)
+        if not dpg.does_item_exist(tag):
+            dpg.add_window(label='Confirm', modal=True, width=340, height=120,
+                           tag=tag, no_resize=True)
+        dialog = dpg.get_alias_id(tag)
+        confirmation_token = object()
+
+        def close(confirmed=False, cancelled=False):
+            # A queued callback must never act on a newer dialog with this alias.
+            if (not dpg.does_item_exist(dialog) or
+                    dpg.get_item_user_data(dialog) is not confirmation_token):
+                return
+            if cancelled and on_cancel is not None:
+                # Keep this same modal alive when returning to the editor.
+                on_cancel()
+                return
+            dpg.delete_item(dialog)
+            if confirmed:
+                on_yes()
+
+        dpg.configure_item(dialog, on_close=lambda: close(), user_data=confirmation_token)
+        dpg.add_text(message, wrap=320, parent=dialog)
+        dpg.add_spacer(height=8, parent=dialog)
+        with dpg.group(horizontal=True, parent=dialog):
+            dpg.add_button(label='Yes', width=80, callback=lambda: close(True))
+            dpg.add_button(label='Cancel', width=80, callback=lambda: close(cancelled=True))
 
     def _error_dialog(self, message: str):
         with dpg.window(label="Error", modal=True, width=380, height=140,

@@ -14,51 +14,87 @@
   ],
   "additionalProperties": false,
   "properties": {
-    "schema_version": {"const": 1},
+    "schema_version": {
+      "const": 1
+    },
     "design": {
       "type": "object",
-      "required": ["name", "revision"],
+      "required": [
+        "name",
+        "revision"
+      ],
       "additionalProperties": true,
       "properties": {
-        "name": {"type": "string", "minLength": 1},
-        "revision": {"type": "string", "minLength": 1},
-        "description": {"type": "string"}
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
       }
     },
     "environment": {
       "type": "object",
-      "required": ["reference_temperature_k", "rf_impedance_ohm"],
+      "required": [
+        "reference_temperature_k",
+        "rf_impedance_ohm"
+      ],
       "additionalProperties": false,
       "properties": {
-        "reference_temperature_k": {"type": "number", "exclusiveMinimum": 0},
-        "rf_impedance_ohm": {"type": "number", "exclusiveMinimum": 0}
+        "reference_temperature_k": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rf_impedance_ohm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
       }
     },
     "blocks": {
       "type": "array",
       "minItems": 1,
-      "items": {"$ref": "#/$defs/block"}
+      "items": {
+        "$ref": "#/$defs/block"
+      }
     },
     "connections": {
       "type": "array",
-      "items": {"$ref": "#/$defs/connection"}
+      "items": {
+        "$ref": "#/$defs/connection"
+      }
     },
     "scenarios": {
       "type": "array",
-      "items": {"$ref": "#/$defs/scenario"}
+      "items": {
+        "$ref": "#/$defs/scenario"
+      }
     },
     "analyses": {
       "type": "object",
-      "required": ["snr_min_db"],
+      "required": [],
       "additionalProperties": true,
       "properties": {
-        "snr_min_db": {"type": "number"}
+        "snr_min_db": {
+          "type": "number"
+        }
       }
     }
   },
   "$defs": {
     "status": {
-      "enum": ["chosen", "working", "provisional", "open", "measured"]
+      "enum": [
+        "chosen",
+        "working",
+        "provisional",
+        "open",
+        "measured"
+      ]
     },
     "parameterMetadata": {
       "type": "object",
@@ -66,51 +102,192 @@
         "type": "object",
         "additionalProperties": true,
         "properties": {
-          "status": {"$ref": "#/$defs/status"},
-          "note": {"type": "string"},
-          "source": {"type": "string"}
+          "status": {
+            "$ref": "#/$defs/status"
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "tolerance": {
+            "type": "object",
+            "required": [
+              "minus",
+              "plus"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "minus": {
+                "type": "number",
+                "minimum": 0
+              },
+              "plus": {
+                "type": "number",
+                "minimum": 0
+              },
+              "status": {
+                "enum": [
+                  "provisional",
+                  "datasheet",
+                  "measured"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
         }
       }
     },
     "block": {
       "type": "object",
-      "required": ["type", "id", "name", "params"],
+      "required": [
+        "type",
+        "id",
+        "name",
+        "params"
+      ],
       "additionalProperties": false,
       "properties": {
-        "type": {"type": "string", "minLength": 1},
-        "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"},
-        "name": {"type": "string", "minLength": 1},
-        "part_number": {"type": "string"},
-        "role": {"type": "string"},
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "part_number": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
         "pos": {
           "type": "array",
-          "prefixItems": [{"type": "number"}, {"type": "number"}],
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
           "minItems": 2,
           "maxItems": 2
         },
-        "mirrored": {"type": "boolean"},
-        "params": {"type": "object"},
-        "parameter_metadata": {"$ref": "#/$defs/parameterMetadata"}
+        "mirrored": {
+          "type": "boolean"
+        },
+        "params": {
+          "type": "object"
+        },
+        "parameter_metadata": {
+          "$ref": "#/$defs/parameterMetadata"
+        },
+        "level_limits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "unit"
+            ],
+            "properties": {
+              "unit": {
+                "enum": [
+                  "dBm",
+                  "V_rms",
+                  "V_peak"
+                ]
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "source": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "conditions": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "min"
+                ]
+              },
+              {
+                "required": [
+                  "max"
+                ]
+              }
+            ]
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
       }
     },
     "connection": {
       "type": "object",
-      "required": ["src_block", "src_port", "dst_block", "dst_port"],
+      "required": [
+        "src_block",
+        "src_port",
+        "dst_block",
+        "dst_port"
+      ],
       "additionalProperties": false,
       "properties": {
-        "src_block": {"type": "string"},
-        "src_port": {"type": "string"},
-        "dst_block": {"type": "string"},
-        "dst_port": {"type": "string"}
+        "src_block": {
+          "type": "string"
+        },
+        "src_port": {
+          "type": "string"
+        },
+        "dst_block": {
+          "type": "string"
+        },
+        "dst_port": {
+          "type": "string"
+        }
       }
     },
     "scenario": {
       "type": "object",
-      "required": ["id", "overrides"],
+      "required": [
+        "id",
+        "overrides"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"},
-        "label": {"type": "string"},
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "label": {
+          "type": "string"
+        },
         "overrides": {
           "type": "object",
           "additionalProperties": {

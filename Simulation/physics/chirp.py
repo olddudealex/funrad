@@ -1,5 +1,8 @@
 from __future__ import annotations
 import numpy as np
+from contextvars import ContextVar
+
+ANALYTICAL_ONLY = ContextVar("analytical_only", default=False)
 
 from .signal import SignalState, power_to_amplitude
 from .noise import thermal_noise_dbm
@@ -81,7 +84,11 @@ def pll_chirp_signal(center_freq_hz: float = 58e8,
     noise_floor = thermal_noise_dbm(bandwidth_hz)
 
     _gen = _sawtooth_chirp_samples if waveform == "Sawtooth" else _triangular_chirp_samples
-    samples, fs = _gen(bandwidth_hz, chirp_duration_s, sim_t, power_dbm)
+    if ANALYTICAL_ONLY.get():
+        fs = 2.0 * bandwidth_hz
+        samples = np.array([], dtype=np.complex64)
+    else:
+        samples, fs = _gen(bandwidth_hz, chirp_duration_s, sim_t, power_dbm)
 
     return SignalState(
         center_freq_hz=center_freq_hz,
@@ -93,6 +100,7 @@ def pll_chirp_signal(center_freq_hz: float = 58e8,
         noise_floor_dbm=noise_floor,
         noise_figure_db=0.0,
         sample_rate_hz=fs,
+        analytical_sample_count=min(int(fs * sim_t), _MAX_SAMPLES) if ANALYTICAL_ONLY.get() else 0,
         samples=samples,
     )
 

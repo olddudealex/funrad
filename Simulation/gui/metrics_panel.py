@@ -21,10 +21,10 @@ class MetricsPanel:
         ),
         "max_range": (
             "Maximum Detection Range",
-            "R_max = R * 10^( (SNR - SNR_min) / 40 )\n\n"
+            "R_max = min(SNR-limited range, ADC-threshold range)\n\n"
             "Derived from the radar range equation: SNR ~ 1/R^4.\n"
             "If the simulated chain detects the target at range R with SNR (dB),\n"
-            "the maximum detectable range scales with the fourth root of SNR margin.\n\n"
+            "ADC minimum signal is configurable in LSB RMS; 0 disables it.\nStage limits flag invalid points separately; range remains a conditional estimate.\n\n"
             "Variables:\n"
             "  R        = actual target range in the simulation (m)\n"
             "  SNR      = signal-to-noise ratio at ADC output (dB)\n"
@@ -109,5 +109,5 @@ class MetricsPanel:
         _set("range_res", f"{m.range_resolution_m:.2f} m")
         _set("max_range", f"{m.max_range_m:.0f} m")
         _set("doppler_res", f"{m.max_doppler_velocity_ms:.2f} m/s")
-        _set("snr", f"{m.snr_db:.1f} dB")
+        _set("snr", f"{m.snr_db:.1f} dB | {'detectable' if m.detectable else 'below threshold / limit violation'}")
         _set("beat_freq", f"{m.beat_freq_hz/1e3:.1f} kHz")

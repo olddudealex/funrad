@@ -171,24 +171,12 @@ class ADCBlock(SingleIOBlock):
     display_name = "ADC"
     category = "RX"
     model_help = (
-        "Analog-to-Digital Converter.\n"
-        "\n"
-        "Quantisation noise (voltage domain, no 50 Ω):\n"
-        "  SQNR = 6.02·bits + 1.76              [dB]\n"
-        "  qn_dbv = 20·log10(full_scale_pm_v)\n"
-        "           − SQNR\n"
-        "  total_noise_dbv = 10·log10(\n"
-        "      10^(noise_in/10) + 10^(qn/10))\n"
-        "\n"
-        "Sampling: decimates by M = round(fs_in / fs_adc).\n"
-        "  No anti-alias filter inside this block.\n"
-        "  Add an IFFilterBlock upstream for AA filtering.\n"
-        "\n"
-        "Dead zone: |V_signal| < ½ LSB → signal = 0.\n"
-        "  ½ LSB = full_scale_pm_v / 2^bits\n"
-        "\n"
-        "full_scale_pm_v: peak amplitude (V), i.e.\n"
-        "  the ADC accepts ±full_scale_pm_v."
+        "Ideal bipolar ADC; differential span = 2 * full_scale_pm_v.\n"
+        "LSB = span / 2^bits; analytical RMS quantization noise = LSB/sqrt(12).\n"
+        "Signed codes: -2^(bits-1) through 2^(bits-1)-1.\n"
+        "Configurable minimum_signal_lsb is a per-channel RMS engineering cutoff (0 disables).\n"
+        "Sample plots use clipped ideal codes. Datasheet SINAD/ENOB, common mode,\n"
+        "settling, jitter and overload from leakage remain separate hardware checks."
     )
 
     def _setup_ports(self):
@@ -207,20 +195,21 @@ class ADCBlock(SingleIOBlock):
 
     def _setup_params(self):
         self.params = {
+            "minimum_signal_lsb": 0.5,  # per-channel RMS engineering threshold; 0 disables
             "bits": 12,
             "sample_rate_mhz": 10.0,
             "full_scale_pm_v": 4.096,     # peak amplitude (V), +/-V_fs
         }
-        self.param_labels = {"full_scale_pm_v": "Full Scale ±V"}
+        self.param_labels = {"full_scale_pm_v": "Full Scale ±V", "minimum_signal_lsb": "Minimum signal (LSB RMS; 0=off)"}
 
     def transform(self, sig: SignalState) -> SignalState:
         bits = self.params["bits"]
         fs_hz = self.params["sample_rate_mhz"] * 1e6
         fs_v  = self.params["full_scale_pm_v"]       # peak amplitude (V)
-        sqnr_db = 6.02 * bits + 1.76
+        lsb_v = 2.0 * fs_v / (2 ** bits)
         # Work in the voltage domain  -  no impedance assumption.
         # Noise floor in dBV is derived from the tracked SNR (dimensionless dB).
-        quant_noise_dbv  = 20.0 * math.log10(fs_v) - sqnr_db
+        quant_noise_dbv  = 20.0 * math.log10(lsb_v / math.sqrt(12.0))
         noise_floor_dbv  = sig.voltage_dbv - sig.snr_db
         total_noise_dbv  = 10.0 * math.log10(
             10.0 ** (noise_floor_dbv / 10.0) + 10.0 ** (quant_noise_dbv / 10.0)
@@ -230,35 +219,27 @@ class ADCBlock(SingleIOBlock):
         total_noise = sig.power_dbm - new_snr_db
 
         new_samples = sig.samples
-        new_fs = fs_hz
+        fs_in = sig.sample_rate_hz if sig.sample_rate_hz > 0 else sig.bandwidth_hz
+        sample_count = int(math.ceil(sig.analytical_sample_count * fs_hz / fs_in))
         if len(sig.samples):
-            fs_in = sig.sample_rate_hz if sig.sample_rate_hz > 0 else sig.bandwidth_hz
-            M = max(1, int(round(fs_in / fs_hz)))
-            # Plain downsampling  -  no implicit filtering.
-            # Add an explicit FilterBlock (LP, cutoff = fs_adc/2) before the
-            # ADC if anti-aliasing is needed.
-            decimated = sig.samples[::M].astype(np.complex64)
-
-            # Uniform scalar quantization on I and Q
-            levels = 2 ** bits
-            half = levels / 2
-            real_q = np.round(decimated.real / fs_v * half) / half * fs_v
-            imag_q = np.round(decimated.imag / fs_v * half) / half * fs_v
+            # Interpolate at actual ADC times; upstream filters own anti-aliasing.
+            count = int(math.ceil(len(sig.samples) * fs_hz / fs_in))
+            positions = np.arange(count) * fs_in / fs_hz
+            source_positions = np.arange(len(sig.samples))
+            real = np.interp(positions, source_positions, sig.samples.real)
+            imag = np.interp(positions, source_positions, sig.samples.imag)
+            half = 2 ** (bits - 1)
+            real_q = np.clip(np.rint(real / lsb_v), -half, half - 1) * lsb_v
+            imag_q = np.clip(np.rint(imag / lsb_v), -half, half - 1) * lsb_v
             new_samples = (real_q + 1j * imag_q).astype(np.complex64)
-
-            # Dead-zone: signal rounds to 0 when per-channel amplitude < 1/2 LSB.
-            lsb_half  = fs_v / (2 ** bits)
-            sig_amp_v = (10.0 ** (sig.voltage_dbv / 20.0)
-                         if math.isfinite(sig.voltage_dbv)
-                         else power_to_amplitude(sig.power_dbm))
-            out_power_dbm = -300.0 if sig_amp_v < lsb_half else sig.power_dbm
-        else:
-            out_power_dbm = sig.power_dbm
+        out_power_dbm = sig.power_dbm
+        new_fs = fs_hz
 
         return sig.copy(
             power_dbm=out_power_dbm,
             noise_floor_dbm=total_noise,
             sample_rate_hz=new_fs,
+            analytical_sample_count=sample_count,
             samples=new_samples,
             voltage_dbv=sig.voltage_dbv,
         )
@@ -266,18 +247,27 @@ class ADCBlock(SingleIOBlock):
     def get_plot_data(self, output_signal: SignalState) -> PlotData:
         bits = self.params["bits"]
         fs = self.params["sample_rate_mhz"] * 1e6
+        if len(output_signal.samples):
+            count = min(len(output_signal.samples), 2048)
+            times = np.arange(count) / fs * 1e6
+            values = output_signal.samples[:count]
+            extras = [("Q", times, values.imag)] if output_signal.kind == SignalKind.IF_IQ else []
+            return PlotData(
+                title=f"ADC output - {bits}-bit, fs={fs/1e6:.2f} MHz",
+                x_label="Time (us)", y_label="Differential voltage (V)",
+                x=times, y=values.real, extra_series=extras)
         f_beat = output_signal.beat_freq_hz if output_signal.beat_freq_hz > 0 else 1e5
         n_samples = 256
         t_us = np.arange(n_samples) / fs * 1e6
         # Simulate a sinusoidal beat signal at beat_freq plus quantization
-        amplitude = 10 ** ((output_signal.power_dbm - 10) / 20)
+        amplitude = math.sqrt(2.0) * 10 ** (output_signal.voltage_dbv / 20)
         raw = amplitude * np.sin(2 * math.pi * f_beat * t_us * 1e-6)
         full_scale = self.params["full_scale_pm_v"]
         levels = 2 ** bits
-        quantized = np.round(raw / full_scale * levels / 2) / (levels / 2) * full_scale
+        quantized = np.clip(np.round(raw / full_scale * levels / 2), -levels / 2, levels / 2 - 1) / (levels / 2) * full_scale
         return PlotData(
             title=f"ADC output  -  {bits}-bit, fs={fs/1e6:.0f} MHz",
-            x_label="Time (us)", y_label="Amplitude",
+            x_label="Time (us)", y_label="Differential voltage (V)",
             x=t_us, y=quantized,
             extra_series=[("Continuous", t_us, raw)],
         )

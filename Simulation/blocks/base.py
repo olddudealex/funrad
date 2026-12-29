@@ -54,6 +54,7 @@ _UNIT_SUFFIXES = (
     ("_dbi", "dBi"),
     ("_db", "dB"),
     ("_ms", "ms"),
+    ("_us", "µs"),
     ("_pm_v", "V peak"),
     ("_v", "V"),
     ("_m", "m"),
@@ -82,10 +83,11 @@ def _infer_parameter_spec(block: "Block", key: str, value: Any) -> ParameterSpec
                  "chirp_duration_ms", "simulation_time_ms", "sample_rate_mhz",
                  "cutoff_hz", "full_scale_pm_v"}:
         minimum = 0.0
-    elif key in {"nf_db", "insertion_loss_db", "through_loss_db", "coupling_db"}:
+    elif key in {"reset_idle_ms", "nf_db", "insertion_loss_db", "through_loss_db", "coupling_db"}:
         minimum = 0.0
 
     choices = tuple(block.param_options.get(key, ()))
+    if key == "reset_idle_ms": block.param_labels[key] = "Inter-chirp idle (ms)"
     if key in block.param_labels:
         label = block.param_labels[key]
     else:
@@ -128,6 +130,9 @@ class Block(ABC):
         self.params: dict[str, Any] = {}
         self.param_options: dict[str, list[str]] = {}  # key → allowed values → renders as combo
         self.param_labels: dict[str, str] = {}         # key → override display label in property panel
+        self.note = ""
+        self.source = ""
+        self.level_limits: dict = {}
         self.parameter_metadata: dict[str, dict[str, Any]] = {}
         self.param_specs: dict[str, ParameterSpec] = {}
         self.ports: list[Port] = []
@@ -190,6 +195,10 @@ class Block(ABC):
             result["part_number"] = self.part_number
         if self.role:
             result["role"] = self.role
+        if self.note: result["note"] = self.note
+        if self.source: result["source"] = self.source
+        if self.level_limits:
+            result["level_limits"] = self.level_limits.copy()
         if self.parameter_metadata:
             result["parameter_metadata"] = self.parameter_metadata.copy()
         return result
@@ -202,6 +211,9 @@ class Block(ABC):
         obj.role = str(d.get("role", ""))
         obj._dpg_pos = tuple(d.get("pos", [50, 50]))
         obj.mirrored = bool(d.get("mirrored", False))
+        obj.note = str(d.get("note", ""))
+        obj.source = str(d.get("source", ""))
+        obj.level_limits = dict(d.get("level_limits", {}))
         obj.parameter_metadata = dict(d.get("parameter_metadata", {}))
         for k, v in d.get("params", {}).items():
             if k in obj.params:

@@ -22,9 +22,9 @@ class ConfigurationTests(unittest.TestCase):
         document, warnings = load_configuration(self.config_path)
         self.assertEqual([], warnings)
         self.assertEqual(1, document["schema_version"])
-        self.assertEqual(16, len(document["blocks"]))
-        self.assertEqual(21, len(document["connections"]))
-        self.assertEqual(4, len(document["scenarios"]))
+        self.assertEqual(22, len(document["blocks"]))
+        self.assertEqual(28, len(document["connections"]))
+        self.assertIsInstance(document["scenarios"], list)
 
     def test_portable_json_schema_is_valid_json(self) -> None:
         schema_path = SIMULATION_DIR / "configs" / "toyradar.schema.json"
@@ -47,11 +47,11 @@ class ConfigurationTests(unittest.TestCase):
         round_trip = graph.to_dict()
         self.assertEqual(document["design"], round_trip["design"])
         self.assertEqual(document["scenarios"], round_trip["scenarios"])
-        self.assertEqual("TX PA", round_trip["blocks"][3]["name"])
-        self.assertEqual("QPA9127", round_trip["blocks"][3]["part_number"])
+        self.assertEqual("TX PA", round_trip["blocks"][4]["name"])
+        self.assertEqual("QPA9127", round_trip["blocks"][4]["part_number"])
 
     def test_legacy_preset_migrates_with_explicit_warnings(self) -> None:
-        legacy_path = SIMULATION_DIR / "PLL_Option.toyradar"
+        legacy_path = SIMULATION_DIR / "tests/fixtures/legacy_77ghz.toyradar"
         document, warnings = load_configuration(legacy_path)
         self.assertEqual(1, document["schema_version"])
         self.assertTrue(any("legacy unversioned" in warning for warning in warnings))

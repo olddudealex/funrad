@@ -23,6 +23,20 @@ def _chirp_slope(sig: SignalState) -> float:
 # Shared FFT helper — single implementation used by all callers
 # ---------------------------------------------------------------------------
 
+def window_weights(count: int, window: str) -> np.ndarray:
+    if count < 1:
+        raise ValueError("An FFT needs at least one acquired sample.")
+    # A symmetric Hann of length 2 is identically zero; use rectangular for N<3.
+    return np.hanning(count) if window == "Hanning" and count >= 3 else np.ones(count)
+
+
+def window_statistics(count: int, window: str) -> tuple[float, float]:
+    weights = window_weights(count, window)
+    coherent_gain = float(weights.mean())
+    enbw_bins = float(count * np.dot(weights, weights) / weights.sum() ** 2)
+    return coherent_gain, enbw_bins
+
+
 def _compute_fft(
     samples: np.ndarray,
     nfft: int,
@@ -41,12 +55,12 @@ def _compute_fft(
     Returns
     -------
     freqs_khz   : centred frequency axis in kHz, length = nfft
-    mag_per_bin : |FFT[k]| / nfft  (linear amplitude, caller converts to dB)
+    mag_per_bin : |FFT[k]| / sum(window), coherent amplitude normalization
     n_used      : number of input samples consumed (≤ nfft)
     """
     n_in   = len(samples)
     n_used = min(nfft, n_in)
-    win    = np.hanning(n_used) if window == "Hanning" else np.ones(n_used)
+    win    = window_weights(n_used, window)
     s      = samples[:n_used].astype(np.complex128) * win
     if nfft > n_used:
         padded          = np.zeros(nfft, dtype=np.complex128)
@@ -54,7 +68,7 @@ def _compute_fft(
         s               = padded
     spec      = np.fft.fftshift(np.fft.fft(s))
     freqs_khz = (np.arange(nfft) - nfft // 2) * (fs / nfft) / 1e3
-    return freqs_khz, np.abs(spec) / nfft, n_used
+    return freqs_khz, np.abs(spec) / win.sum(), n_used
 
 
 # ---------------------------------------------------------------------------
@@ -146,6 +160,10 @@ def _if_freq_plot(sig: SignalState, use_hanning: bool,
     noise      = np.full_like(freqs_khz, noise_val)
     title = (f"IF spectrum  f_beat={sig.beat_freq_hz/1e3:.1f} kHz"
              f"  N={n_used}  fs={fs/1e6:.3g} MHz  SNR={sig.snr_db:.1f} dB")
+    if math.isfinite(sig.desired_power_dbm):
+        power_norm = power_db if is_if else power_db + 10*math.log10(1000/50)
+        title = (f"IF spectrum  target beat={sig.beat_freq_hz/1e3:.1f} kHz"
+                 f"  N={n_used}  target SNR={sig.desired_snr_db:.1f} dB (linear estimate)")
     return PlotData(title, "Frequency (kHz)", y_lbl,
                     freqs_khz, power_norm, [("Noise floor", freqs_khz, noise)], x_view)
 

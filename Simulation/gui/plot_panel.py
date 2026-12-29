@@ -102,7 +102,7 @@ class PlotPanel:
             )
         self._content_tag = dpg.add_group(parent=self._container_tag)
         dpg.add_text("Select a block to view its signal plots.",
-                     color=(160, 160, 160), parent=self._content_tag)
+                     color=(160, 160, 160), parent=self._content_tag, wrap=0)
 
         # Persistent series color themes
         with dpg.theme() as self._theme_signal:
@@ -385,14 +385,14 @@ class PlotPanel:
 
         if block is None or signal is None:
             dpg.add_text("Select a block to view its signal plots.",
-                         color=(160, 160, 160), parent=self._content_tag)
+                         color=(160, 160, 160), parent=self._content_tag, wrap=0)
             return
 
         try:
             block_plots = block.get_plots(signal)
         except Exception as exc:
             dpg.add_text(f"Plot error: {exc}", color=(255, 100, 100),
-                         parent=self._content_tag)
+                         parent=self._content_tag, wrap=0)
             return
 
         x_clip_hz = None
@@ -424,7 +424,7 @@ class PlotPanel:
                 try:
                     self._add_signal_plot(pd)
                 except Exception:
-                    dpg.add_text("Plot error", color=(255, 100, 100))
+                    dpg.add_text("Plot error", color=(255, 100, 100), wrap=0)
 
         if remembered in tab_tags:
             dpg.set_value(tab_bar_tag, tab_tags[remembered])
@@ -443,13 +443,13 @@ class PlotPanel:
 
         if not self._get_budget_fn:
             dpg.add_text("No budget function configured.",
-                         color=(160, 160, 160), parent=self._content_tag)
+                         color=(160, 160, 160), parent=self._content_tag, wrap=0)
             return
 
         budget = self._get_budget_fn()
         if not budget:
             dpg.add_text("Run simulation first.",
-                         color=(160, 160, 160), parent=self._content_tag)
+                         color=(160, 160, 160), parent=self._content_tag, wrap=0)
             return
 
         rf_entries = [e for e in budget if e["domain"] == "RF"]

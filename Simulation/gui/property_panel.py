@@ -2,8 +2,9 @@ from __future__ import annotations
 from typing import Callable
 import dearpygui.dearpygui as dpg
 from blocks.base import Block
+from gui.wrapped_text import add_wrapped_input, text_value
 
-_LABEL_COL_W = 155   # px — wide enough for "Tx Antenna Gain Dbi"
+_LABEL_COL_W = 300   # px — wide enough for "Tx Antenna Gain Dbi"
 
 
 class PropertyPanel:
@@ -12,7 +13,16 @@ class PropertyPanel:
     def __init__(self, on_apply: Callable[[str, dict], None],
                  on_mirror: Callable[[str], None],
                  on_reset_override: Callable[[str, str], None],
-                 on_promote_overrides: Callable[[str], None]):
+                 on_promote_overrides: Callable[[str], None],
+                 on_tolerances: Callable[[str, dict], None] | None = None,
+                 on_limits: Callable[[str, dict], None] | None = None,
+                 on_identity: Callable[[str, dict], None] | None = None):
+        self._on_identity = on_identity
+        self._identity_tags = {}
+        self._on_limits = on_limits
+        self._limit_tags = {}
+        self._on_tolerances = on_tolerances
+        self._tolerance_tags = {}
         self._on_apply = on_apply
         self._on_mirror = on_mirror
         self._on_reset_override = on_reset_override
@@ -24,33 +34,45 @@ class PropertyPanel:
 
     def build(self, parent: int | str):
         self._child_window_tag = dpg.add_child_window(
-            parent=parent, width=-1, border=True, label="Properties"
+            parent=parent, width=-1, height=-1, border=True, label="Properties"
         )
         with dpg.group(parent=self._child_window_tag):
             dpg.add_text("Select a block to edit its parameters.",
-                         color=(160, 160, 160), wrap=-1)
+                         color=(160, 160, 160), wrap=0)
 
     def show_block(self, block: Block | None, signal=None,
                    override_keys: set[str] | None = None,
-                   base_params: dict | None = None):
+                   base_params: dict | None = None, level_checks: list | None = None):
         self._block = block
         override_keys = override_keys or set()
         base_params = base_params or {}
         dpg.delete_item(self._child_window_tag, children_only=True)
+        self._identity_tags.clear()
+        self._limit_tags.clear()
+        self._tolerance_tags.clear()
         self._param_tags.clear()
         self._shown_values.clear()
 
         if block is None:
             with dpg.group(parent=self._child_window_tag):
                 dpg.add_text("Select a block to edit its parameters.",
-                             color=(160, 160, 160), wrap=-1)
+                             color=(160, 160, 160), wrap=0)
             return
 
         with dpg.group(parent=self._child_window_tag):
-            dpg.add_text(block.instance_name, color=(100, 200, 255))
-            dpg.add_text(f"Type: {type(block).__name__}", color=(140, 140, 140))
+            dpg.add_text(block.instance_name, wrap=0, color=(100, 200, 255))
+            dpg.add_text(f"Type: {type(block).__name__}", wrap=0, color=(140, 140, 140))
+            for key, label, value in [('name', 'Block name', block.instance_name), ('part_number', 'Component part number', block.part_number), ('note', 'Notes (optional)', block.note)]:
+                dpg.add_text(label, wrap=0)
+                editor = add_wrapped_input if key == 'note' else dpg.add_input_text
+                self._identity_tags[key] = editor(label='##identity_'+key, default_value=value or '', width=-1)
+            dpg.add_button(label='Apply block identity', callback=self._apply_identity)
             if override_keys:
-                dpg.add_text("* Active scenario override", color=(255, 195, 80))
+                dpg.add_text("* Active scenario override", color=(255, 195, 80), wrap=0)
+            for check in level_checks or []:
+                color = (110, 210, 140) if check['status']=='pass' else (255, 135, 90)
+                value = 'unavailable' if check['value'] is None else f"{check['value']:.6g} {check['unit']}"
+                dpg.add_text(f"{check['port']}: {value} — {check['status']} ({check['origin']})", color=color, wrap=0)
             dpg.add_separator()
 
             # Two-column table: fixed label column | stretching input column
@@ -68,12 +90,12 @@ class PropertyPanel:
                     label = f"{spec.label} *" if overridden else spec.label
                     with dpg.table_row():
                         label_tag = dpg.add_text(
-                            label,
+                            label, wrap=0,
                             color=(255, 195, 80) if overridden else (180, 180, 180),
                         )
                         if overridden:
                             with dpg.tooltip(label_tag):
-                                dpg.add_text(f"Base value: {base_params.get(key)!r}")
+                                dpg.add_text(f"Base value: {base_params.get(key)!r}", wrap=0)
                         if isinstance(val, bool):
                             tag = dpg.add_checkbox(
                                 label=f"##{key}", default_value=val)
@@ -98,8 +120,8 @@ class PropertyPanel:
                                     label=f"##{key}", default_value=val, width=-1,
                                 )
                         else:
-                            dpg.add_text(f"{val}", color=(140, 140, 140))
-                            dpg.add_text("")
+                            dpg.add_text(f"{val}", color=(140, 140, 140), wrap=0)
+                            dpg.add_text("", wrap=0)
                             continue
                         self._param_tags[key] = tag
                         self._shown_values[key] = val
@@ -111,7 +133,37 @@ class PropertyPanel:
                                 user_data=key,
                             )
                         else:
-                            dpg.add_text("")
+                            dpg.add_text("", wrap=0)
+
+            with dpg.group():
+                dpg.add_separator()
+                dpg.add_text("Stage operating limits (shared across scenarios)", color=(100,200,255), wrap=0)
+                dpg.add_text("Signal magnitude limits; checks flag operating points without clipping the model.", wrap=0)
+                for port in block.ports:
+                    rule = block.level_limits.get(port.name, {})
+                    units = ["V_rms", "V_peak"] if port.port_type == "if" else ["dBm"]
+                    with dpg.tree_node(label=f"{port.direction}: {port.name}", default_open=bool(rule)):
+                        unit = dpg.add_combo(label="Unit", items=units, default_value=rule.get("unit", units[0]))
+                        lower_on = dpg.add_checkbox(label="Enable minimum", default_value=rule.get("min") is not None)
+                        lower = dpg.add_input_double(label="Minimum", default_value=rule.get("min") or 0.0, step=0, format="%.8g")
+                        upper_on = dpg.add_checkbox(label="Enable maximum", default_value=rule.get("max") is not None)
+                        upper = dpg.add_input_double(label="Maximum", default_value=rule.get("max") or 0.0, step=0, format="%.8g")
+                        self._limit_tags[port.name] = (unit, lower_on, lower, upper_on, upper)
+                dpg.add_button(label="Apply stage limits", callback=self._apply_limits)
+
+            from uncertainty import TOLERANCE_KEYS
+            with dpg.group():
+                dpg.add_separator()
+                dpg.add_text("Component tolerances (shared across scenarios)", color=(100,200,255), wrap=0)
+                dpg.add_text("Absolute deviations in parameter units.", wrap=0)
+                for key in sorted(block.params.keys() & TOLERANCE_KEYS):
+                    tol = block.parameter_metadata.get(key, {}).get("tolerance", {})
+                    with dpg.tree_node(label=block.param_specs[key].label):
+                        enabled = dpg.add_checkbox(label="Include tolerance", default_value=bool(tol))
+                        minus = dpg.add_input_float(label="Minus", default_value=tol.get("minus", 0.0), min_value=0, min_clamped=True, step=0)
+                        plus = dpg.add_input_float(label="Plus", default_value=tol.get("plus", 0.0), min_value=0, min_clamped=True, step=0)
+                        self._tolerance_tags[key] = (enabled, minus, plus)
+                dpg.add_button(label="Apply tolerances", callback=self._apply_tolerances)
 
             dpg.add_spacer(height=8)
             with dpg.group(horizontal=True):
@@ -128,8 +180,9 @@ class PropertyPanel:
 
             if getattr(block, 'model_help', ''):
                 dpg.add_spacer(height=6)
-                with dpg.collapsing_header(label="Model description",
-                                           default_open=False):
+                with dpg.group():
+                    dpg.add_separator()
+                    dpg.add_text("Model description", color=(100,200,255), wrap=0)
                     dpg.add_text(block.model_help, wrap=0)
 
     def _apply(self):
@@ -155,6 +208,40 @@ class PropertyPanel:
                 pass
         if changes:
             self._on_apply(self._block.block_id, changes)
+
+    def _apply_identity(self):
+        if self._block is not None and self._on_identity:
+            self._on_identity(self._block.block_id, {key: text_value(tag) for key, tag in self._identity_tags.items()})
+
+    def _apply_limits(self):
+        if self._block is None or self._on_limits is None:
+            return
+        limits = {}
+        for port, tags in self._limit_tags.items():
+            unit, lower_on, lower, upper_on, upper = (text_value(tag) for tag in tags)
+            if lower_on or upper_on:
+                limits[port] = dict(self._block.level_limits.get(port, {}))
+                old = (limits[port].get("unit"), limits[port].get("min"), limits[port].get("max"))
+                new = (unit, lower if lower_on else None, upper if upper_on else None)
+                if old != new:
+                    for key in ('source', 'conditions', 'note', 'status'):
+                        limits[port].pop(key, None)
+                limits[port].pop("min", None)
+                limits[port].pop("max", None)
+                limits[port]["unit"] = unit
+                if lower_on: limits[port]["min"] = lower
+                if upper_on: limits[port]["max"] = upper
+        self._on_limits(self._block.block_id, limits)
+
+    def _apply_tolerances(self):
+        if self._block is None or self._on_tolerances is None:
+            return
+        tolerances = {}
+        for key, tags in self._tolerance_tags.items():
+            enabled, minus, plus = (text_value(tag) for tag in tags)
+            if enabled:
+                tolerances[key] = dict(minus=minus, plus=plus)
+        self._on_tolerances(self._block.block_id, tolerances)
 
     def _mirror(self):
         if self._block is None:

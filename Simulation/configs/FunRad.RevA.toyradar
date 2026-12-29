@@ -9,11 +9,7 @@
     "reference_temperature_k": 290.0,
     "rf_impedance_ohm": 50.0
   },
-  "analyses": {
-    "snr_min_db": 10.0,
-    "adc_quantization_status": "open",
-    "fft_scaling_status": "open"
-  },
+  "analyses": {},
   "scenarios": [
     {
       "id": "close_0dbsm",
@@ -24,33 +20,7 @@
           "rcs_dbsm": 0.0
         },
         "tx_attenuator": {
-          "attenuation_db": 33.0
-        }
-      }
-    },
-    {
-      "id": "close_minus10dbsm",
-      "label": "Close target, -10 dBsm",
-      "overrides": {
-        "target": {
-          "distance_m": 1.0,
-          "rcs_dbsm": -10.0
-        },
-        "tx_attenuator": {
-          "attenuation_db": 33.0
-        }
-      }
-    },
-    {
-      "id": "far_0dbsm",
-      "label": "Far target, 0 dBsm",
-      "overrides": {
-        "target": {
-          "distance_m": 45.0,
-          "rcs_dbsm": 0.0
-        },
-        "tx_attenuator": {
-          "attenuation_db": 16.0
+          "attenuation_db": 30.0
         }
       }
     },
@@ -59,11 +29,11 @@
       "label": "Far target, +10 dBsm",
       "overrides": {
         "target": {
-          "distance_m": 45.0,
+          "distance_m": 75.0,
           "rcs_dbsm": 10.0
         },
         "tx_attenuator": {
-          "attenuation_db": 16.0
+          "attenuation_db": 13.0
         }
       }
     }
@@ -83,26 +53,48 @@
         "center_freq_ghz": 5.8,
         "bandwidth_mhz": 150.0,
         "chirp_duration_ms": 1.0,
+        "reset_idle_ms": 0.0,
         "simulation_time_ms": 5.0,
         "power_dbm": 2.0,
         "phase_noise_dbc_hz": -90.0
       },
       "part_number": "LMX2491 + HMC431",
-      "role": "chirp_source",
+      "parameter_metadata": {}
+    },
+    {
+      "type": "WilkinsonDividerBlock",
+      "id": "pll_divider",
+      "name": "PLL Split",
+      "pos": [
+        53,
+        110
+      ],
+      "mirrored": false,
+      "params": {
+        "insertion_loss_db": 0.3
+      },
+      "part_number": "Planar Wilkinson",
       "parameter_metadata": {
-        "center_freq_ghz": {
-          "status": "chosen"
-        },
-        "bandwidth_mhz": {
-          "status": "working"
-        },
-        "chirp_duration_ms": {
-          "status": "provisional"
-        },
-        "phase_noise_dbc_hz": {
-          "status": "open"
+        "insertion_loss_db": {
+          "tolerance": {
+            "minus": 0.1,
+            "plus": 0.1,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
         }
-      }
+      },
+      "level_limits": {
+        "out2": {
+          "unit": "dBm",
+          "source": "https://www.ti.com/lit/ds/symlink/lmx2491.pdf",
+          "conditions": "LMX2491 Fin input power range; checked at the divider output, before PCB loss.",
+          "status": "datasheet operating",
+          "min": -5.0,
+          "max": 5.0
+        }
+      },
+      "note": "out1 goes on to the TX/LO split. out2 feeds the PLL feedback input Fin (LMX2491) and is left open here, because the PLL loop is not simulated."
     },
     {
       "type": "WilkinsonDividerBlock",
@@ -117,10 +109,14 @@
         "insertion_loss_db": 0.3
       },
       "part_number": "Planar Wilkinson",
-      "role": "source_splitter",
       "parameter_metadata": {
         "insertion_loss_db": {
-          "status": "provisional"
+          "tolerance": {
+            "minus": 0.1,
+            "plus": 0.1,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
         }
       }
     },
@@ -134,15 +130,29 @@
       ],
       "mirrored": false,
       "params": {
-        "attenuation_db": 16.0
+        "attenuation_db": 13.0
       },
       "part_number": "PE43711B-Z",
-      "role": "tx_level_control",
       "parameter_metadata": {
         "attenuation_db": {
-          "status": "working"
+          "tolerance": {
+            "minus": 0.5,
+            "plus": 0.5,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
         }
-      }
+      },
+      "level_limits": {
+        "rf_in": {
+          "unit": "dBm",
+          "source": "https://www.psemi.com/pdf/datasheets/pe43711ds.pdf",
+          "conditions": "Recommended CW input, >48 MHz–6 GHz, 50 ohm; 5 V architecture rail.",
+          "status": "datasheet operating",
+          "max": 23.0
+        }
+      },
+      "note": "attenuation_db: Effective TOTAL path loss, including insertion loss, not the digital command. 13/30 dB cases, 3 dB less than before because of the PLL split. Programmable span 0–31.75 dB; insertion loss at 4–6 GHz is 2.4 dB typical (datasheet at 3.3 V). Proposed 1.25 dB remains unverified at 5.8 GHz."
     },
     {
       "type": "AmplifierBlock",
@@ -158,7 +168,26 @@
         "nf_db": 1.4
       },
       "part_number": "QPA9127",
-      "role": "tx_power_amplifier"
+      "parameter_metadata": {
+        "gain_db": {
+          "tolerance": {
+            "minus": 1.0,
+            "plus": 1.0,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
+      },
+      "level_limits": {
+        "rf_out": {
+          "unit": "dBm",
+          "source": "Notes/FunRad/Excalidraw/FunRadBlockDiagram.excalidraw.svg; https://www.mouser.com/pdfDocs/QPA9127DataSheet.pdf",
+          "conditions": "5 V architecture rail, 5.8 GHz. Diagram screening value; datasheet tabulated 19.5 dBm is at 3.5 GHz.",
+          "status": "provisional architecture screening",
+          "max": 17.0,
+          "note": "5.8 GHz compression ceiling is not yet independently qualified; do not substitute the 3.5 GHz datasheet number."
+        }
+      }
     },
     {
       "type": "CouplerBlock",
@@ -173,13 +202,14 @@
         "coupling_db": 20.0,
         "through_loss_db": 0.5
       },
-      "role": "tx_monitor",
       "parameter_metadata": {
-        "coupling_db": {
-          "status": "provisional"
-        },
         "through_loss_db": {
-          "status": "provisional"
+          "tolerance": {
+            "minus": 0.2,
+            "plus": 0.2,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
         }
       }
     },
@@ -197,10 +227,14 @@
         "direction": "TX"
       },
       "part_number": "Custom Rev.A",
-      "role": "tx_antenna",
       "parameter_metadata": {
         "gain_dbi": {
-          "status": "provisional"
+          "tolerance": {
+            "minus": 1.0,
+            "plus": 1.0,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
         }
       }
     },
@@ -209,43 +243,50 @@
       "id": "target",
       "name": "Target",
       "pos": [
-        933,
-        33
+        924,
+        34
       ],
       "mirrored": false,
       "params": {
         "distance_m": 45.0,
         "rcs_dbsm": 0.0
       },
-      "role": "analysis_target"
+      "parameter_metadata": {}
     },
     {
-      "type": "AttenuatorBlock",
+      "type": "AmplifierBlock",
       "id": "lo_level_trim",
-      "name": "LO Trim",
+      "name": "LO Amplifier",
       "pos": [
         198,
         163
       ],
       "mirrored": false,
       "params": {
-        "attenuation_db": -1.0
+        "gain_db": 12.0,
+        "nf_db": 3.0
       },
-      "role": "lo_level_control",
-      "parameter_metadata": {
-        "attenuation_db": {
-          "status": "open",
-          "note": "Current simulator simplification; reconcile with the documented GALI-84+ and 1:4 LO path"
+      "part_number": "GALI-84+",
+      "level_limits": {
+        "rf_out": {
+          "unit": "dBm",
+          "source": "https://www.mouser.com/datasheet/3/3705/1/GALI_84_.pdf",
+          "conditions": "6 GHz typical OP1dB, 25 C, 100 mA device bias; device voltage 5.4–6.2 V.",
+          "status": "conditional typical screening",
+          "max": 15.5,
+          "note": "Diagram assigns 5 V upstream rail: insufficient for the specified 100 mA bias without another supply arrangement. Gain and this screening ceiling remain conditional."
         }
-      }
+      },
+      "note": "gain_db: RF Architecture diagram assigns 5 V rail; GALI-84+ specifies 5.4–6.2 V device voltage at 100 mA and a higher feed supply with bias resistor. Resolve rail/bias before qualifying 12 dB gain or P1dB.\ngain_db: FunRad Rev.A Specification: LO amplifier 12 dB working value\nnf_db: Placeholder 3 dB; LO noise is not used by current demodulator performance model.",
+      "parameter_metadata": {}
     },
     {
       "type": "AntennaBlock",
       "id": "rx_antenna",
       "name": "RX Ant.",
       "pos": [
-        933,
-        293
+        931,
+        347
       ],
       "mirrored": true,
       "params": {
@@ -253,10 +294,14 @@
         "direction": "RX"
       },
       "part_number": "Custom Rev.A",
-      "role": "rx_antenna",
       "parameter_metadata": {
         "gain_dbi": {
-          "status": "provisional"
+          "tolerance": {
+            "minus": 1.0,
+            "plus": 1.0,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
         }
       }
     },
@@ -265,8 +310,8 @@
       "id": "rx_lna",
       "name": "RX LNA",
       "pos": [
-        813,
-        293
+        816,
+        348
       ],
       "mirrored": true,
       "params": {
@@ -274,24 +319,35 @@
         "nf_db": 0.66
       },
       "part_number": "QPL9504",
-      "role": "rx_low_noise_amplifier",
       "parameter_metadata": {
         "gain_db": {
-          "status": "working"
-        },
-        "nf_db": {
-          "status": "chosen",
-          "note": "Value at 5.8 GHz"
+          "tolerance": {
+            "minus": 0.8,
+            "plus": 0.8,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
         }
-      }
+      },
+      "level_limits": {
+        "rf_out": {
+          "unit": "dBm",
+          "source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6309/QPL9504EVB-01.pdf",
+          "conditions": "5 V, 25 C, EVB-01 matching, 5–6 GHz. Lowest tabulated typical OP1dB across this band.",
+          "status": "provisional typical screening",
+          "max": 17.5,
+          "note": "Not a guaranteed worst-case ceiling; actual matching and temperature need qualification. Diagram 8.2 dBm is not used as LNA output P1dB."
+        }
+      },
+      "note": "nf_db: Value at 5.8 GHz"
     },
     {
       "type": "MixerBlock",
       "id": "iq_demodulator",
       "name": "I/Q Demod.",
       "pos": [
-        683,
-        293
+        680,
+        346
       ],
       "mirrored": true,
       "params": {
@@ -300,15 +356,57 @@
         "mode": "downconvert"
       },
       "part_number": "ADL5380",
-      "role": "direct_conversion_demodulator"
+      "parameter_metadata": {
+        "voltage_gain_db": {
+          "tolerance": {
+            "minus": 0.5,
+            "plus": 0.5,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
+      },
+      "level_limits": {
+        "lo_in": {
+          "unit": "dBm",
+          "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
+          "conditions": "ADL5380 Table 1 LO drive requirement, differential/balun drive; receiver requirement applied at divider leaves.",
+          "status": "datasheet operating",
+          "min": -6.0,
+          "max": 6.0
+        },
+        "rf_in": {
+          "unit": "dBm",
+          "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
+          "conditions": "5 V, 25 C, 5800 MHz, LO 0 dBm, ADJ open (~2.4 V), Table 1.",
+          "status": "typical compression screening",
+          "max": 8.2
+        },
+        "I_out": {
+          "unit": "V_peak",
+          "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
+          "conditions": "Differential I/Q output swing 2 Vpp into 200 ohm; 5 V, datasheet Table 1.",
+          "status": "conditional typical swing",
+          "max": 1.0,
+          "note": "Signal magnitude only; common mode and actual load remain separate interface checks."
+        },
+        "Q_out": {
+          "unit": "V_peak",
+          "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
+          "conditions": "Differential I/Q output swing 2 Vpp into 200 ohm; 5 V, datasheet Table 1.",
+          "status": "conditional typical swing",
+          "max": 1.0,
+          "note": "Signal magnitude only; common mode and actual load remain separate interface checks."
+        }
+      }
     },
     {
       "type": "IFFilterBlock",
       "id": "if_filter_1",
       "name": "IF Filter",
       "pos": [
-        553,
-        293
+        550,
+        346
       ],
       "mirrored": true,
       "params": {
@@ -317,16 +415,14 @@
         "insertion_loss_db": 1.0
       },
       "part_number": "TBD",
-      "role": "if_noise_bandwidth_filter",
       "parameter_metadata": {
-        "cutoff_hz": {
-          "status": "working"
-        },
-        "order": {
-          "status": "open"
-        },
         "insertion_loss_db": {
-          "status": "provisional"
+          "tolerance": {
+            "minus": 0.2,
+            "plus": 0.2,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
         }
       }
     },
@@ -335,8 +431,8 @@
       "id": "if_fda",
       "name": "IF FDA",
       "pos": [
-        423,
-        293
+        420,
+        346
       ],
       "mirrored": true,
       "params": {
@@ -344,13 +440,32 @@
         "added_noise_dbv": -87.74
       },
       "part_number": "THS4551",
-      "role": "adc_driver",
       "parameter_metadata": {
         "gain_db": {
-          "status": "provisional"
+          "tolerance": {
+            "minus": 0.5,
+            "plus": 0.5,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
+      },
+      "level_limits": {
+        "I_out": {
+          "unit": "V_peak",
+          "source": "https://www.ti.com/lit/ds/symlink/ths4551.pdf",
+          "conditions": "5 V architecture rail, provisional VOCM=2.5 V and differential RL=1 kohm, 25 C. Rail headroom 0.23 V per output (Table 7.5).",
+          "status": "conditional datasheet swing",
+          "max": 4.54,
+          "note": "Differential peak = 2*min(VOCM-0.23, 5-0.23-VOCM). Static swing screening; distortion, gain=10 circuit and filter loading require qualification."
         },
-        "added_noise_dbv": {
-          "status": "working"
+        "Q_out": {
+          "unit": "V_peak",
+          "source": "https://www.ti.com/lit/ds/symlink/ths4551.pdf",
+          "conditions": "5 V architecture rail, provisional VOCM=2.5 V and differential RL=1 kohm, 25 C. Rail headroom 0.23 V per output (Table 7.5).",
+          "status": "conditional datasheet swing",
+          "max": 4.54,
+          "note": "Differential peak = 2*min(VOCM-0.23, 5-0.23-VOCM). Static swing screening; distortion, gain=10 circuit and filter loading require qualification."
         }
       }
     },
@@ -359,8 +474,8 @@
       "id": "if_filter_2",
       "name": "AA Filter",
       "pos": [
-        293,
-        293
+        290,
+        346
       ],
       "mirrored": true,
       "params": {
@@ -369,16 +484,14 @@
         "insertion_loss_db": 1.0
       },
       "part_number": "TBD",
-      "role": "anti_alias_filter",
       "parameter_metadata": {
-        "cutoff_hz": {
-          "status": "working"
-        },
-        "order": {
-          "status": "open"
-        },
         "insertion_loss_db": {
-          "status": "provisional"
+          "tolerance": {
+            "minus": 0.2,
+            "plus": 0.2,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
         }
       }
     },
@@ -387,51 +500,147 @@
       "id": "adc",
       "name": "ADC",
       "pos": [
-        173,
-        293
+        170,
+        346
       ],
       "mirrored": true,
       "params": {
+        "minimum_signal_lsb": 0.5,
         "bits": 14,
         "sample_rate_mhz": 3.5,
         "full_scale_pm_v": 4.096
       },
       "part_number": "TBD",
-      "role": "if_digitizer",
-      "parameter_metadata": {
-        "bits": {
-          "status": "provisional"
-        },
-        "sample_rate_mhz": {
-          "status": "provisional"
-        },
-        "full_scale_pm_v": {
-          "status": "open",
-          "note": "Peak magnitude of the provisional ±4.096 V differential input convention"
-        }
-      }
+      "note": "full_scale_pm_v: Peak magnitude of the provisional Â±4.096 V differential input convention",
+      "parameter_metadata": {}
     },
     {
       "type": "RangeFFTBlock",
       "id": "range_fft",
       "name": "Range FFT",
       "pos": [
-        53,
-        293
+        50,
+        345
       ],
       "mirrored": true,
       "params": {
+        "snr_min_db": 10.0,
         "window": "Hanning",
-        "nfft": 1024
+        "nfft": 1024,
+        "acquisition_start_us": 0.0,
+        "acquisition_duration_us": 0.0
       },
-      "role": "range_processing",
-      "parameter_metadata": {
-        "window": {
-          "status": "open"
+      "note": "acquisition_start_us: 0 start; duration 0 means remainder of first ramp, truncated by FFT length. Hardware settling remains open.\nacquisition_duration_us: 0 start; duration 0 means remainder of first ramp, truncated by FFT length. Hardware settling remains open.",
+      "parameter_metadata": {}
+    },
+    {
+      "type": "WilkinsonDividerBlock",
+      "id": "lo_split",
+      "name": "LO split 1:2",
+      "pos": [
+        350,
+        155
+      ],
+      "mirrored": false,
+      "params": {
+        "insertion_loss_db": 0.3
+      },
+      "part_number": "Planar Wilkinson",
+      "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified.",
+      "parameter_metadata": {}
+    },
+    {
+      "type": "WilkinsonDividerBlock",
+      "id": "lo_split_a",
+      "name": "LO outputs 1/2",
+      "pos": [
+        490,
+        125
+      ],
+      "mirrored": false,
+      "params": {
+        "insertion_loss_db": 0.3
+      },
+      "part_number": "Planar Wilkinson",
+      "level_limits": {
+        "out1": {
+          "unit": "dBm",
+          "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
+          "conditions": "ADL5380 Table 1 LO drive requirement, differential/balun drive; receiver requirement applied at divider leaves.",
+          "status": "datasheet operating",
+          "min": -6.0,
+          "max": 6.0
         },
-        "nfft": {
-          "status": "open"
+        "out2": {
+          "unit": "dBm",
+          "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
+          "conditions": "ADL5380 Table 1 LO drive requirement, differential/balun drive; receiver requirement applied at divider leaves.",
+          "status": "datasheet operating",
+          "min": -6.0,
+          "max": 6.0
         }
+      },
+      "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified.",
+      "parameter_metadata": {}
+    },
+    {
+      "type": "WilkinsonDividerBlock",
+      "id": "lo_split_b",
+      "name": "LO outputs 3/4",
+      "pos": [
+        489,
+        234
+      ],
+      "mirrored": false,
+      "params": {
+        "insertion_loss_db": 0.3
+      },
+      "part_number": "Planar Wilkinson",
+      "level_limits": {
+        "out1": {
+          "unit": "dBm",
+          "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
+          "conditions": "ADL5380 Table 1 LO drive requirement, differential/balun drive; receiver requirement applied at divider leaves.",
+          "status": "datasheet operating",
+          "min": -6.0,
+          "max": 6.0
+        },
+        "out2": {
+          "unit": "dBm",
+          "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
+          "conditions": "ADL5380 Table 1 LO drive requirement, differential/balun drive; receiver requirement applied at divider leaves.",
+          "status": "datasheet operating",
+          "min": -6.0,
+          "max": 6.0
+        }
+      },
+      "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified.",
+      "parameter_metadata": {}
+    },
+    {
+      "type": "AttenuatorBlock",
+      "id": "tx_rx_leakage",
+      "name": "TX-RX Leakage",
+      "pos": [
+        720,
+        190
+      ],
+      "mirrored": false,
+      "params": {
+        "attenuation_db": 25.0
+      }
+    },
+    {
+      "type": "SumBlock",
+      "id": "rx_sum",
+      "name": "RX Sum",
+      "pos": [
+        930,
+        210
+      ],
+      "mirrored": false,
+      "params": {
+        "add_enabled": true
       }
     }
   ],
@@ -439,6 +648,12 @@
     {
       "src_block": "pll_vco",
       "src_port": "rf_out",
+      "dst_block": "pll_divider",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "pll_divider",
+      "src_port": "out1",
       "dst_block": "source_divider",
       "dst_port": "rf_in"
     },
@@ -476,18 +691,6 @@
       "src_block": "source_divider",
       "src_port": "out2",
       "dst_block": "lo_level_trim",
-      "dst_port": "rf_in"
-    },
-    {
-      "src_block": "lo_level_trim",
-      "src_port": "rf_out",
-      "dst_block": "iq_demodulator",
-      "dst_port": "lo_in"
-    },
-    {
-      "src_block": "target",
-      "src_port": "rx_out",
-      "dst_block": "rx_antenna",
       "dst_port": "rf_in"
     },
     {
@@ -561,6 +764,54 @@
       "src_port": "Q_out",
       "dst_block": "range_fft",
       "dst_port": "Q_in"
+    },
+    {
+      "src_block": "lo_level_trim",
+      "src_port": "rf_out",
+      "dst_block": "lo_split",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "lo_split",
+      "src_port": "out1",
+      "dst_block": "lo_split_a",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "lo_split",
+      "src_port": "out2",
+      "dst_block": "lo_split_b",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "lo_split_a",
+      "src_port": "out1",
+      "dst_block": "iq_demodulator",
+      "dst_port": "lo_in"
+    },
+    {
+      "src_block": "target",
+      "src_port": "rx_out",
+      "dst_block": "rx_sum",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "tx_antenna",
+      "src_port": "rf_out",
+      "dst_block": "tx_rx_leakage",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "tx_rx_leakage",
+      "src_port": "rf_out",
+      "dst_block": "rx_sum",
+      "dst_port": "add_in"
+    },
+    {
+      "src_block": "rx_sum",
+      "src_port": "rf_out",
+      "dst_block": "rx_antenna",
+      "dst_port": "rf_in"
     }
   ]
 }

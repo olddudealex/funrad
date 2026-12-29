@@ -51,7 +51,8 @@ def run_gui() -> None:
     app.build()
 
     dpg.show_viewport()
-    dpg.start_dearpygui()
+    from gui.render_loop import run_render_loop
+    run_render_loop(dpg)
     dpg.destroy_context()
 
 
@@ -71,9 +72,9 @@ def validate_command(config_path: str) -> int:
 
 
 def calculate_command(config_path: str, json_output: str | None,
-                      markdown_output: str | None) -> int:
+                      markdown_output: str | None, html_output: str | None = None) -> int:
     from config import load_configuration
-    from reporting import calculate_document, write_markdown_report, write_results_json
+    from reporting import calculate_document, write_markdown_report, write_results_json, write_html_report
 
     document, warnings = load_configuration(config_path, require_connected=True)
     results = calculate_document(document, warnings)
@@ -87,8 +88,11 @@ def calculate_command(config_path: str, json_output: str | None,
         if markdown_output
         else default_report_path(config_path, ".results.md")
     )
+    html_destination = Path(html_output) if html_output else default_report_path(config_path, ".results.html")
+    write_html_report(document, results, html_destination)
     write_results_json(results, json_destination)
-    write_markdown_report(document, results, markdown_destination)
+    write_markdown_report(document, results, markdown_destination, html_destination)
+    print(f"Wrote {html_destination}")
     print(f"Wrote {json_destination}")
     print(f"Wrote {markdown_destination}")
     return 0
@@ -102,18 +106,19 @@ def main(argv: list[str] | None = None) -> int:
     validate_parser.add_argument("configuration")
 
     calculate_parser = subparsers.add_parser(
-        "calculate", help="run all scenarios and generate JSON and Markdown reports"
+        "calculate", help="run all scenarios and generate JSON, Markdown, and interactive HTML reports"
     )
     calculate_parser.add_argument("configuration")
     calculate_parser.add_argument("--json-output")
     calculate_parser.add_argument("--markdown-output")
+    calculate_parser.add_argument("--html-output")
 
     args = parser.parse_args(argv)
     if args.command == "validate":
         return validate_command(args.configuration)
     if args.command == "calculate":
         return calculate_command(
-            args.configuration, args.json_output, args.markdown_output
+            args.configuration, args.json_output, args.markdown_output, args.html_output
         )
     run_gui()
     return 0

@@ -12,7 +12,7 @@ from graph.registry import _BLOCK_REGISTRY
 
 
 CURRENT_SCHEMA_VERSION = 1
-ENGINE_VERSION = "1.0"
+ENGINE_VERSION = "1.4"
 
 
 class ConfigurationError(ValueError):
@@ -53,6 +53,16 @@ def migrate_configuration(raw: dict[str, Any], source_name: str = "legacy.toyrad
     warnings: list[str] = []
     version = document.get("schema_version", 0)
     if version == CURRENT_SCHEMA_VERSION:
+        for block in document.get("blocks", []):
+            if block.get("type") == "ADCBlock" and "minimum_signal_lsb" not in block.get("params", {}):
+                block.setdefault("params", {})["minimum_signal_lsb"] = 0.5
+                warnings.append("ADC minimum signal defaults to 0.5 LSB RMS; 0 disables the engineering cutoff.")
+            if block.get("type") == "RangeFFTBlock":
+                for key in ("acquisition_start_us", "acquisition_duration_us"):
+                    if key not in block.get("params", {}):
+                        block.setdefault("params", {})[key] = 0.0
+                        warnings.append(f"{block.get('id')}: defaulted {key} to 0 (first ramp, no explicit settling exclusion).")
+        _migrate_app_settings(document, warnings)
         return document, warnings
     if version != 0:
         raise ConfigurationError([
@@ -74,6 +84,7 @@ def migrate_configuration(raw: dict[str, Any], source_name: str = "legacy.toyrad
     })
     document.setdefault("analyses", {"snr_min_db": 10.0})
     document.setdefault("scenarios", [])
+    _migrate_app_settings(document, warnings)
 
     for block_data in document.get("blocks", []):
         block_type = block_data.get("type", "")
@@ -117,7 +128,33 @@ def migrate_configuration(raw: dict[str, Any], source_name: str = "legacy.toyrad
                     f"with default {default!r}."
                 )
 
+    _migrate_app_settings(document, warnings)
     return document, warnings
+
+
+def _migrate_app_settings(document, warnings):
+    analyses = document.setdefault('analyses', {})
+    old_snr = analyses.pop('snr_min_db', 10.0)
+    old_idle = analyses.pop('reset_idle_s', 0.0)
+    for block in document.get('blocks', []):
+        params = block.setdefault('params', {})
+        if block.get('type') == 'RangeFFTBlock' and 'snr_min_db' not in params:
+            params['snr_min_db'] = old_snr
+            warnings.append(f"{block.get('id')}: detection SNR threshold moved to FFT properties.")
+        if block.get('type') in ('PLLChirpBlock', 'DACIQBlock') and 'reset_idle_ms' not in params:
+            params['reset_idle_ms'] = old_idle * 1000
+        # Legacy annotations remain available as one optional block note.
+        notes = []
+        for key, metadata in block.get('parameter_metadata', {}).items():
+            for field in ('note', 'source'):
+                if metadata.get(field): notes.append(f"{key}: {metadata[field]}")
+        if notes:
+            block['note'] = '\n'.join(filter(None, [block.get('note', ''), *notes]))
+        block['parameter_metadata'] = {key: {'tolerance': meta['tolerance']} for key, meta in block.get('parameter_metadata', {}).items() if meta.get('tolerance')}
+        block.pop('role', None)
+    for key in list(analyses):
+        if key.endswith('_status') or key not in ('selected_fft_id',):
+            analyses.pop(key, None)
 
 
 def validate_configuration(document: dict[str, Any], *, require_connected: bool = True) -> None:
@@ -185,6 +222,10 @@ def validate_configuration(document: dict[str, Any], *, require_connected: bool 
         for key in set(params) & set(block.params):
             _validate_parameter(issues, f"{where}.params.{key}", params[key], block.param_specs[key])
 
+        from level_limits import validate_limits
+        issues.extend(f"{where}: {issue}" for issue in validate_limits(block_data.get("level_limits", {}), block))
+        if block_type == "ADCBlock" and _is_number(params.get("minimum_signal_lsb")) and params["minimum_signal_lsb"] < 0:
+            issues.append(f"{where}.minimum_signal_lsb must be nonnegative.")
         metadata = block_data.get("parameter_metadata", {})
         if not isinstance(metadata, dict):
             issues.append(f"{where}.parameter_metadata must be an object.")
@@ -195,6 +236,27 @@ def validate_configuration(document: dict[str, Any], *, require_connected: bool 
                 if not isinstance(item, dict):
                     issues.append(f"{where}.parameter_metadata.{key} must be an object.")
                     continue
+                tolerance = item.get("tolerance")
+                if tolerance is not None:
+                    from uncertainty import TOLERANCE_KEYS
+                    tw = f"{where}.parameter_metadata.{key}.tolerance"
+                    if key not in TOLERANCE_KEYS or key not in params:
+                        issues.append(f"{tw}: unsupported tolerance parameter.")
+                    elif not isinstance(tolerance, dict):
+                        issues.append(f"{tw} must be an object.")
+                    else:
+                        valid = True
+                        for side in ("minus", "plus"):
+                            if not _is_number(tolerance.get(side)) or tolerance[side] < 0:
+                                issues.append(f"{tw}.{side} must be finite and nonnegative.")
+                                valid = False
+                        if "status" in tolerance and tolerance["status"] not in {"provisional", "measured", "datasheet"}:
+                            issues.append(f"{tw}.status must be provisional, measured, or datasheet.")
+                        if "source" in tolerance and not isinstance(tolerance["source"], str):
+                            issues.append(f"{tw}.source must be a string.")
+                        if valid and _is_number(params[key]):
+                            for endpoint in (params[key] - tolerance["minus"], params[key] + tolerance["plus"]):
+                                _validate_parameter(issues, f"{tw}.{key}", endpoint, block.param_specs[key])
                 status = item.get("status")
                 if status not in {None, "chosen", "working", "provisional", "open", "measured"}:
                     issues.append(f"{where}.parameter_metadata.{key}.status is invalid.")
@@ -287,6 +349,11 @@ def validate_configuration(document: dict[str, Any], *, require_connected: bool 
                         issues.append(f"{where}.overrides.{block_id} has unknown parameter {key!r}.")
                     else:
                         _validate_parameter(issues, f"{where}.overrides.{block_id}.{key}", value, spec)
+                        tol = block_data_by_id[block_id].get("parameter_metadata", {}).get(key, {}).get("tolerance")
+                        if isinstance(tol, dict) and _is_number(value) and all(_is_number(tol.get(k)) and tol[k] >= 0 for k in ("minus", "plus")):
+                            for endpoint in (value - tol["minus"], value + tol["plus"]):
+                                _validate_parameter(issues, f"{where}.tolerance.{block_id}.{key}", endpoint, spec)
+
 
     analyses = document.get("analyses", {})
     if not isinstance(analyses, dict):
@@ -294,6 +361,16 @@ def validate_configuration(document: dict[str, Any], *, require_connected: bool 
     elif not _is_number(analyses.get("snr_min_db", 10.0)):
         issues.append("analyses.snr_min_db must be numeric.")
 
+    if isinstance(analyses, dict):
+        selected = analyses.get('selected_fft_id')
+        if selected and (selected not in block_data_by_id or block_data_by_id[selected]['type'] != 'RangeFFTBlock'):
+            issues.append('Summary FFT output must identify an existing Range FFT block.')
+    for block_id, block in block_data_by_id.items():
+        if block.get("type") == "RangeFFTBlock":
+            for key in ("acquisition_start_us", "acquisition_duration_us"):
+                value = block.get("params", {}).get(key, 0)
+                if not _is_number(value) or value < 0:
+                    issues.append(f"{block_id}.{key} must be finite and nonnegative.")
     if issues:
         raise ConfigurationError(issues)
 
@@ -312,6 +389,8 @@ def _validate_parameter(issues: list[str], where: str, value: Any, spec: Any) ->
     if spec.choices and value not in spec.choices:
         issues.append(f"{where} must be one of {', '.join(spec.choices)}.")
     if _is_number(value):
+        if spec.key == "minimum_signal_lsb" and value < 0:
+            issues.append(f"{where} must be nonnegative.")
         if spec.minimum is not None and value < spec.minimum:
             issues.append(f"{where} must be >= {spec.minimum}.")
         if spec.maximum is not None and value > spec.maximum:

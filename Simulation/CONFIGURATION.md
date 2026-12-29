@@ -1,107 +1,33 @@
-# ToyRadar executable configuration
+# Editing a design
 
-`configs/FunRad.RevA.toyradar` is the machine-readable working configuration for FunRad Rev.A. It is loaded by the GUI and by the headless calculator.
+The app is the editor for executable design values. Obsidian remains the source for engineering discussions and decisions.
 
-The file separates four concepts:
+- Design > Design settings edits name, revision, description and the FFT output used by the summary metrics. Name and revision appear in the window title.
+- Block properties edit the block name, component part number, optional block notes, all model parameters, operating limits and tolerances. These identity and hardware fields are shared across scenarios.
+- Each Range FFT block owns its Detection SNR threshold (dB). The report gives detection results for every FFT; the summary uses the selected FFT. No FFT means no evaluated detection output.
+- Chirp Duration is sweep time. Inter-chirp idle is optional and defaults to zero. It currently affects repetition-time/velocity metrics only, not waveform samples. The source owns it.
+- Operating-limit controls contain only unit, enabled bounds and min/max values. Block references, limit source/conditions/notes and tolerance source/evidence fields are omitted from the app and HTML/Markdown reports. Existing saved metadata remains loadable; numeric-only tolerances are valid. Typical compression/swing values are conditional screens.
+- Tolerances are absolute bounded deviations, editable on the supported gain/loss/noise parameters. Reports evaluate all endpoint combinations and nominal, up to 14 varying parameters; passing counts are not probabilities.
+- ADC minimum signal is in per-channel RMS LSBs; zero disables this engineering cutoff. Analytical SNR remains finite below the cutoff.
+- LO connections remain ordinary graph connections. There is no dedicated LO report or required role metadata. Connected LO input limits remain ordinary operating checks. The main budget excludes dedicated LO branches by following mixer connections.
+- Legacy analysis thresholds and idle timing migrate to the corresponding blocks. Legacy parameter notes/sources migrate into optional block notes. Per-parameter status lists and manually maintained analysis-status lists are no longer required.
+- Temperature 290 K and RF reference 50 ohm are fixed model constants, not editable runtime inputs.
 
-- `blocks`: hardware/model instances, part numbers, parameters, and decision status;
-- `connections`: typed signal-path connections between stable block IDs;
-- `scenarios`: target and operating-point overrides that do not change the hardware definition;
-- `analyses`: calculation conventions such as the minimum SNR.
+Descriptions and block notes wrap to their available width. Editable fields reflow on resize and after editing; display breaks are omitted when saving, while user-entered paragraphs remain. Select a scenario and use Edit scenario to rename it or delete it with confirmation. The base configuration cannot be renamed or deleted. Renaming preserves the scenario ID and overrides; saving the design stores the new name.
 
-## Base values and GUI scenarios
+The app power-budget plots show signal and noise only. Operating-limit markers and their legend/hover entries appear in the HTML report plots. Limit editing and detection checks remain available.
 
-The GUI and headless report generator use the same merge rule:
+The properties pane is full height, wider and resizable; parameter labels have more room and top-level sections are always open. The GUI renders at up to 60 FPS during interaction and 10 FPS after 0.5 seconds idle. Calculations and report sweeps run only on their existing actions.
 
-```text
-effective block parameters = base blocks[].params + selected scenario overrides
-```
+JSON results retain complete input snapshots and hashes. HTML shows simulation input values without the removed optional metadata. Never edit generated outputs as design inputs. Numeric output is a model prediction; supply/bias, matching, loading, leakage, common mode and measured component behavior still need hardware qualification.
 
-The GUI scenario selector changes only effective parameter values; the block
-topology and layout remain shared. With **Base configuration** selected,
-parameter edits update `blocks[].params`. With a named scenario selected,
-parameter edits update that scenario's `overrides` instead.
 
-**Add scenario** creates a named scenario. When another scenario is active,
-its overrides can be copied as the starting point; selecting Base creates an
-empty scenario. **Delete scenario** removes the active named scenario after
-confirmation and is disabled for Base. Pinned plots remain attached to the
-same stable block ID and are recalculated when the scenario changes.
+# TX-to-RX leakage experiment
 
-An overridden field is marked with `*` in the property panel. **Reset** removes
-that individual override and reveals the base value. **Promote block overrides
-to base** deliberately moves all overrides for the selected block into the base
-configuration. Saving always preserves the canonical base values and scenario
-overrides rather than flattening the selected scenario into the base.
+The FunRad preset includes two new block instances: TX-RX Leakage (an Attenuator with 25 dB positive loss) and RX Sum (the new RF Sum block). TX antenna output fans out to Target and the leakage attenuator. The echo enters RX Sum rf_in, leakage enters add_in, and rf_out feeds RX antenna. This models coupling before the RX antenna gain. It is an ideal signal summation, not a physical power splitter/combiner.
 
-Scenarios cannot change topology. Hardware variants with different blocks or
-connections belong in separate `.toyradar` configuration files.
+Toggle Include added signal in RX Sum to compare a scenario without leakage. Attenuation is entered as positive loss: 25 means -25 dB transfer. A direct TX copy has zero propagation delay and produces DC after ideal downconversion. No automatic DC removal is applied. All saved scenarios are retained.
 
-Derived values are never written back into the input configuration. They are generated as:
+Waveforms are added coherently; sample grids must match. Phase-averaged analytical powers and independent noise powers are used for report corners. The rf_in desired power is tracked separately through the chain for target SNR and ADC sensitivity, while operating-limit checks use total signal levels. ADC plots use actual clipped samples. Analog compression distortion, leakage phase-noise skirts, DC cancellation and FFT sidelobe effects on automatic target detection are not modeled analytically.
 
-- `generated/FunRad.RevA.results.json` for tools and regression tests;
-- `generated/FunRad.RevA.results.md` as the default Markdown report.
-
-An explicit output path can additionally place or update a report in the Obsidian vault.
-
-## Environment
-
-Use the simulator-local environment for every command:
-
-```powershell
-Simulation\.venv\Scripts\python.exe -m pip install -r Simulation\requirements.txt
-```
-
-## Validate
-
-```powershell
-Simulation\.venv\Scripts\python.exe Simulation\main.py validate Simulation\configs\FunRad.RevA.toyradar
-```
-
-Validation checks schema version, registered block types, known and required parameters, value types and ranges, port names and domains, duplicate destinations, missing required inputs, cycles, scenario overrides, and analysis settings.
-
-Unversioned files are passed through an explicit legacy migration. Known obsolete parameters are converted with warnings. Current versioned files reject unknown parameters instead of silently ignoring them.
-
-## Calculate and generate reports
-
-```powershell
-Simulation\.venv\Scripts\python.exe Simulation\main.py calculate Simulation\configs\FunRad.RevA.toyradar
-```
-
-When an output argument is omitted, its report is written to the simulator's
-`generated` subfolder. The configuration filename determines the report name.
-This location does not depend on the current working directory.
-
-Use `--json-output` or `--markdown-output` to override either destination, for
-example to update the Obsidian report:
-
-```powershell
-Simulation\.venv\Scripts\python.exe Simulation\main.py calculate Simulation\configs\FunRad.RevA.toyradar `
-  --markdown-output "Notes\FunRad\Generated\FunRad Rev.A Results.md"
-```
-
-The JSON result includes the engine version and SHA-256 hash of the complete input configuration. If the hash changes, the old report is stale.
-
-## Parameter definitions
-
-Every block exposes `ParameterSpec` metadata derived from its parameter declaration: label, Python type, engineering unit, valid choices, and numeric limits. The GUI and strict validator use the same metadata.
-
-Configuration keys retain explicit engineering-unit suffixes such as `gain_db`, `bandwidth_mhz`, and `distance_m`. This keeps version 1 compatible with existing simulator code while preventing unit ambiguity. A future schema migration may introduce generic quantity objects if unit conversion becomes necessary.
-
-Per-design decision information belongs in `parameter_metadata`:
-
-```json
-"parameter_metadata": {
-  "nf_db": {
-    "status": "chosen",
-    "note": "Value at 5.8 GHz",
-    "source": "QPL9504 datasheet"
-  }
-}
-```
-
-Allowed statuses are `chosen`, `working`, `provisional`, `open`, and `measured`.
-
-## Structural and semantic schemas
-
-`configs/toyradar.schema.json` defines the portable JSON structure. `config.py` performs the stricter semantic validation that depends on registered Python block definitions and port metadata.
+Physics regression tests use the frozen pre-leakage reference_reva.toyradar fixture so user edits to the working preset do not change the historical reference cases. Leakage tests separately validate the working preset and its active branch.

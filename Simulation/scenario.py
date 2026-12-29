@@ -80,6 +80,17 @@ class ConfigurationSession:
         self.active_scenario_id = scenario_id
         return scenario_id
 
+    def rename_active_scenario(self, label: str) -> bool:
+        scenario = self._active_scenario()
+        if scenario is None:
+            raise ValueError("The base configuration cannot be renamed.")
+        label = label.strip()
+        if not label:
+            raise ValueError("Scenario name cannot be empty.")
+        changed = scenario.get('label', scenario['id']) != label
+        scenario['label'] = label
+        return changed
+
     def delete_active_scenario(self) -> str:
         if self.active_scenario_id is None:
             raise ValueError("The base configuration cannot be deleted.")
@@ -139,7 +150,7 @@ class ConfigurationSession:
         merged_blocks: list[dict[str, Any]] = []
         structural_keys = (
             "type", "id", "name", "pos", "mirrored", "part_number", "role",
-            "parameter_metadata",
+            "parameter_metadata", "level_limits", "note", "source",
         )
         for graph_block in graph_document.get("blocks", []):
             source_block = existing.get(graph_block["id"])
@@ -150,7 +161,7 @@ class ConfigurationSession:
             for key in structural_keys:
                 if key in graph_block:
                     merged[key] = deepcopy(graph_block[key])
-                elif key in {"part_number", "role", "parameter_metadata"}:
+                elif key in {"part_number", "role", "parameter_metadata", "level_limits", "note", "source"}:
                     merged.pop(key, None)
             if self.active_scenario_id is None:
                 merged["params"] = deepcopy(graph_block["params"])
