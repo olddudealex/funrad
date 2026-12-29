@@ -44,8 +44,9 @@ For $B=150\ \mathrm{MHz}$ this is about $1.00\ \mathrm{m}$. This number applies 
 | --- | --- | ---: | --- |
 | VCO | HMC431 | 5.8 GHz, 2 dBm nominal | Provisional |
 | PLL feedback | First 1:2 Wilkinson, right after the VCO | -1 dBm at the PLL; LMX2491 allows -5 to +5 dBm | Provisional |
-| TX step attenuator | PE43711B-Z | Example setting: 13 dB | Part chosen; operating cases provisional |
+| TX step attenuator | PE43711B-Z | Example setting: 10 dB total loss | Part chosen; operating cases provisional |
 | TX amplifier | QPA9127 | 19 dB gain | Provisional |
+| TX fixed attenuator | 22 / 300 / 300 Ω resistors after the PA | 3.3 dB loss | Provisional |
 | LO amplifier | GALI-84+ | 12 dB gain | Provisional |
 | LO distribution | 1:4 Wilkinson | 6.02 dB ideal split | Provisional |
 | RX LNA | QPL9504 | 17.9 dB gain, 0.66 dB NF | Working values at 5.8 GHz |
@@ -75,10 +76,10 @@ The following four cases should become golden cross-checks shared by the workboo
 
 | Case | Range | RCS | TX attenuation | Expected checkpoints |
 | --- | ---: | ---: | ---: | --- |
-| Close / large | 1 m | 0 dBsm | 30 dB | RX antenna, LNA, mixer, FDA, ADC, FFT bin |
-| Close / small | 1 m | -10 dBsm | 30 dB | Same checkpoints |
-| Far / 0 dBsm | 45 m | 0 dBsm | 13 dB | Same checkpoints |
-| Far / +10 dBsm | 85 m | +10 dBsm | 13 dB | Same checkpoints |
+| Close / large | 1 m | 0 dBsm | 27 dB | RX antenna, LNA, mixer, FDA, ADC, FFT bin |
+| Close / small | 1 m | -10 dBsm | 27 dB | Same checkpoints |
+| Far / 0 dBsm | 45 m | 0 dBsm | 10 dB | Same checkpoints |
+| Far / +10 dBsm | 85 m | +10 dBsm | 10 dB | Same checkpoints |
 
 The current cases supersede the old 150 m examples. Software regression checkpoint values are frozen for the engine 1.1 conventions; independent workbook qualification must be repeated after the ADC/FFT corrections. See [[Simulation Tolerances and Reporting]] for provisional component bounds and [[Generated/FunRad Rev.A Results]] for the generated HTML/Markdown report bundle.
 

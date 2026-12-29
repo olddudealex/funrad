@@ -1,11 +1,12 @@
 {
   "source": "Simulation/configs/FunRad.RevA.toyradar",
-  "captured_date": "2026-10-25",
+  "captured_date": "2026-12-29",
   "engine_version": "1.4",
-  "configuration_sha256": "ea1c13ea484442c6fa8863758c42c2344a0de80087ed64e3809868a3b0103851",
+  "configuration_sha256": "1f6e286ba1dcbe3a7a8d74a1734bc9fcb0938fc9c8dcf8a18a4c83a4f32b0cff",
   "waveform_source_sha256": {
     "Simulation/blocks/rx_path.py": "914e5f107f945732220828551280bff5492280eabaedec1a38a7a3799fdbc4ac",
     "Simulation/blocks/tx_path.py": "bcadc7476b28a042d2567bccb49cdedb6fd30baca18d080a33eb266d2985e4aa",
+    "Simulation/blocks/passive.py": "d7cd75571f80cc7e910503e7020ebff87bd5101b12888521dd09035168fc9a67",
     "Simulation/blocks/summing.py": "090144864db1e5449a3b638b9e30b98494b46f3c5c5eb29d843f8b787be1ea6e"
   },
   "configured": {
@@ -19,11 +20,14 @@
       "power_dbm": 2.0,
       "phase_noise_dbc_hz": -90.0
     },
+    "pll_divider": {
+      "insertion_loss_db": 0.3
+    },
     "source_divider": {
       "insertion_loss_db": 0.3
     },
     "tx_attenuator": {
-      "attenuation_db": 16.0
+      "attenuation_db": 13.0
     },
     "tx_pa": {
       "gain_db": 19.0,
@@ -95,7 +99,7 @@
       "insertion_loss_db": 0.3
     },
     "tx_rx_leakage": {
-      "attenuation_db": 25.0
+      "isolation_db": 35.0
     },
     "rx_sum": {
       "add_enabled": true
@@ -103,44 +107,43 @@
   },
   "results": {
     "leakage": {
-      "settled_complex_magnitude_v": 35.03361129760742,
-      "settled_mean_i_v": 35.03361511230469,
-      "settled_mean_q_v": -7.705119209333589e-09,
-      "analytical_channel_dbv": 28.889700043360186,
-      "analytical_channel_v": 27.828192709125766,
-      "adc_i_min_v": 4.0954999923706055,
-      "adc_i_max_v": 4.0954999923706055,
+      "settled_complex_magnitude_v": 0.6752815842628479,
+      "settled_mean_i_v": 0.6752815246582031,
+      "settled_mean_q_v": 6.550873732358298e-10,
+      "analytical_channel_dbv": -5.410299956639818,
+      "analytical_channel_v": 0.5363953473591825,
+      "adc_i_min_v": 0.6754999756813049,
+      "adc_i_max_v": 0.6754999756813049,
       "path_dbm": {
-        "tx_antenna": 13.2,
-        "tx_rx_leakage": -11.8,
-        "rx_antenna": 0.1999999999999993,
-        "rx_lna": 18.099999999999998,
-        "iq_demodulator": 23.9
+        "tx_coupler": 0.8999999999999986,
+        "tx_rx_leakage": -34.1,
+        "rx_lna": -16.200000000000003,
+        "iq_demodulator": -10.400000000000002
       }
     },
     "target": {
-      "settled_complex_magnitude_v": 0.0003569749533198774,
-      "settled_mean_i_v": 9.903717455017613e-07,
-      "settled_mean_q_v": 3.4686420349316904e-06,
-      "analytical_channel_dbv": -70.94724224101664,
-      "analytical_channel_v": 0.0002835553775325416,
+      "settled_complex_magnitude_v": 0.00034485600190237164,
+      "settled_mean_i_v": 9.567503411744838e-07,
+      "settled_mean_q_v": 3.350885435793316e-06,
+      "analytical_channel_dbv": -71.24724224101665,
+      "analytical_channel_v": 0.0002739289217075998,
       "adc_i_min_v": -0.0005000000237487257,
       "adc_i_max_v": 0.0005000000237487257
     },
     "combined": {
-      "settled_complex_magnitude_v": 35.03361129760742,
-      "settled_mean_i_v": 35.03361511230469,
-      "settled_mean_q_v": 3.473991682767519e-06,
-      "analytical_channel_dbv": 28.889699075103948,
-      "analytical_channel_v": 27.828189606988754,
-      "adc_i_min_v": 4.0954999923706055,
-      "adc_i_max_v": 4.0954999923706055
+      "settled_complex_magnitude_v": 0.6752831339836121,
+      "settled_mean_i_v": 0.6752825379371643,
+      "settled_mean_q_v": 3.3513874768686946e-06,
+      "analytical_channel_dbv": -5.410298710473189,
+      "analytical_channel_v": 0.5363954243159547,
+      "adc_i_min_v": 0.675000011920929,
+      "adc_i_max_v": 0.6754999756813049
     }
   },
-  "leakage_v": 35.03361129760742,
-  "target_v": 0.0003569749533198774,
+  "leakage_v": 0.6752815842628479,
+  "target_v": 0.00034485600190237164,
   "target_range_m": 45.0,
-  "leakage_loss_db": 25.0,
+  "leakage_loss_db": 35.0,
   "adc_peak_v": 4.096,
   "adc_bits": 14,
   "sample_rate_hz": 3500000.0,

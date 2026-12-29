@@ -133,6 +133,7 @@ class Block(ABC):
         self.note = ""
         self.source = ""
         self.level_limits: dict = {}
+        self.budget_plot: str = ""     # budget plot name; "" = Auto (see budget_plots.py)
         self.parameter_metadata: dict[str, dict[str, Any]] = {}
         self.param_specs: dict[str, ParameterSpec] = {}
         self.ports: list[Port] = []
@@ -199,6 +200,8 @@ class Block(ABC):
         if self.source: result["source"] = self.source
         if self.level_limits:
             result["level_limits"] = self.level_limits.copy()
+        if self.budget_plot:
+            result["budget_plot"] = self.budget_plot
         if self.parameter_metadata:
             result["parameter_metadata"] = self.parameter_metadata.copy()
         return result
@@ -214,6 +217,7 @@ class Block(ABC):
         obj.note = str(d.get("note", ""))
         obj.source = str(d.get("source", ""))
         obj.level_limits = dict(d.get("level_limits", {}))
+        obj.budget_plot = str(d.get("budget_plot", ""))
         obj.parameter_metadata = dict(d.get("parameter_metadata", {}))
         for k, v in d.get("params", {}).items():
             if k in obj.params:

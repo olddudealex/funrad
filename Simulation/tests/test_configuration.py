@@ -22,8 +22,8 @@ class ConfigurationTests(unittest.TestCase):
         document, warnings = load_configuration(self.config_path)
         self.assertEqual([], warnings)
         self.assertEqual(1, document["schema_version"])
-        self.assertEqual(22, len(document["blocks"]))
-        self.assertEqual(28, len(document["connections"]))
+        self.assertEqual(23, len(document["blocks"]))
+        self.assertEqual(29, len(document["connections"]))
         self.assertIsInstance(document["scenarios"], list)
 
     def test_portable_json_schema_is_valid_json(self) -> None:

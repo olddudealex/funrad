@@ -206,6 +206,46 @@ class AttenuatorBlock(SingleIOBlock):
         return {}
 
 
+class IsolationBlock(SingleIOBlock):
+    """Unwanted coupling from the TX antenna connector to an RX antenna connector."""
+
+    display_name = "TX-RX Isolation"
+    category = "Passive"
+    model_help = (
+        "TX-to-RX leakage between two antenna connectors.\n"
+        "\n"
+        "Isolation is the measured quantity: minus S21 in dB from\n"
+        "the TX antenna connector to the RX antenna connector. It\n"
+        "already contains both antenna gains, so connect the block\n"
+        "from the TX coupler output to the signal AFTER the RX\n"
+        "antenna, never through the antenna blocks.\n"
+        "\n"
+        "Signal:  P_out = P_in - isolation_db    [dBm]\n"
+        "Noise:   N_out = N_in / L               [mW]\n"
+        "  Only TX noise leaks. The thermal noise kT0B of the RX\n"
+        "  connector is already added by the RX antenna block, so\n"
+        "  it is not added again here (an attenuator would).\n"
+        "\n"
+        "Zero delay: the leakage mixes to DC."
+    )
+
+    def _setup_params(self):
+        self.params = {"isolation_db": 35.0}
+        self.param_labels = {"isolation_db": "Isolation, connector to connector (dB)"}
+
+    def transform(self, sig: SignalState) -> SignalState:
+        iso = self.params["isolation_db"]
+        scale = 10.0 ** (-iso / 20.0)
+        return sig.copy(
+            power_dbm=sig.power_dbm - iso,
+            noise_floor_dbm=sig.noise_floor_dbm - iso,
+            samples=(sig.samples * scale).astype(np.complex64) if len(sig.samples) else sig.samples,
+        )
+
+    def get_plots(self, _: SignalState) -> dict[str, PlotData]:
+        return {}
+
+
 class WilkinsonDividerBlock(Block):
     """Wilkinson power divider: splits input equally to two outputs (−3 dB + excess loss each)."""
 

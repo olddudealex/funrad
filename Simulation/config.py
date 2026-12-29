@@ -371,6 +371,8 @@ def validate_configuration(document: dict[str, Any], *, require_connected: bool 
                 value = block.get("params", {}).get(key, 0)
                 if not _is_number(value) or value < 0:
                     issues.append(f"{block_id}.{key} must be finite and nonnegative.")
+    from budget_plots import validate as validate_budget_plots
+    issues.extend(validate_budget_plots(document))
     if issues:
         raise ConfigurationError(issues)
 

@@ -3,7 +3,10 @@
 'use strict';
 const SIM=window.simulatorSnapshot;
 const FS=SIM.sample_rate_hz, SLOPE=SIM.chirp_bandwidth_hz/SIM.chirp_duration_s, C0=299792458;
-const DAC_SPAN=100; // Assumption: ±5 V DAC, ×10 injection-to-ADC waveform gain.
+const DAC_SPAN=10; // Assumption: ±0.5 V correction before ×10 waveform gain = ±5 V at the ADC.
+// Isolation controls are TOTAL connector-to-connector values; SIM.leakage_v belongs to SIM.leakage_loss_db.
+const leakageAt=iso=>SIM.leakage_v*10**(-(iso-SIM.leakage_loss_db)/20);
+const dacCode=(x,q)=>Math.max(-DAC_SPAN/2,Math.min(DAC_SPAN/2-q,Math.round(x/q)*q));
 const $=id=>document.getElementById(id);
 const pow=d=>10**(d/10), db=p=>10*Math.log10(Math.max(p,1e-24));
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
@@ -19,13 +22,13 @@ function windowFT(f,n,w,fs=FS){
 let combinedKey='', sweepKey='';
 function combinedExperiment(sweepRange){
  const computing=typeof sweepRange==='number';
- const ids=['Range','Obs','Iso','Delay','Amp','Phase','TargetPhase','Noise','Dac'],v=ids.map(k=>+$('cx'+k).value),key=v.join(',')+':'+$('combinedPlot-yscale').value;
+ const ids=['Range','Obs','Iso','Delay','Amp','Phase','TargetPhase','Noise','Dac'],v=ids.map(k=>+$('cx'+k).value),key=v.join(',')+':'+$('rcs').value+':'+$('combinedPlot-yscale').value;
  ids.forEach((k,i)=>{const out=$('cx'+k+'Value');if(out)out.textContent=k==='Obs'?v[i]+' · '+(v[i]/FS*1e6).toFixed(1)+' µs':k==='Noise'?(v[i]*1000).toFixed(1)+' mV':String(v[i])+({Range:' m',Iso:' dB',Delay:' ns',Amp:' %',Phase:'°',TargetPhase:'°'}[k]||'');});
  if(!computing&&key===combinedKey)return Promise.resolve();if(!computing)combinedKey=key;
  if(computing)v[0]=sweepRange;
  const [range,n,iso,delay,amp,phase,tp,sigma,dac]=v,fl=SLOPE*delay*1e-9,ft=2*SLOPE*range/C0;
- const a=SIM.leakage_v*10**(-iso/20),at=SIM.target_v*(SIM.target_range_m/range)**2,q=DAC_SPAN/16384;
- const correction=scale(dirichlet(fl,n),a).map(x=>dac?Math.round(x/q)*q:0),drift=scale(cis(phase*Math.PI/180),1+amp/100);
+ const a=leakageAt(iso),at=SIM.target_v*(SIM.target_range_m/range)**2*10**(+($('rcs').value)/20),q=DAC_SPAN/16384;
+ const correction=scale(dirichlet(fl,n),a).map(x=>dac?dacCode(x,q):0),drift=scale(cis(phase*Math.PI/180),1+amp/100);
  let seed=12345;function uniform(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296;}function noiseSample(){return sigma*Math.sqrt(-2*Math.log(uniform()))*Math.cos(2*Math.PI*uniform());}
  const before=[],after=[],target=[];let clips=0,calClips=0;const high=SIM.adc_peak_v-2*SIM.adc_peak_v/2**SIM.adc_bits;
  for(let i=0;i<n;i++){
@@ -48,7 +51,7 @@ function combinedExperiment(sweepRange){
  $('combinedReadout').textContent=`True range ${range.toFixed(2)} m. Peak before digital subtraction: ${peaks[0].toFixed(2)} m (error ${(peaks[0]-range).toFixed(2)} m); after: ${peaks[1].toFixed(2)} m (error ${(peaks[1]-range).toFixed(2)} m). Live samples outside ADC rails: ${(100*clips/n).toFixed(2)}%; calibration: ${(100*calClips/n).toFixed(2)}%. ${clips||calClips?'CLIPPING: digital subtraction cannot restore the original signal.':'No ADC overload in these records.'}`;
  window.combinedState={peaks,range,clips,calClips};
  const jobs=[];
- const sk=v.slice(1).join(',');
+ const sk=v.slice(1).join(',')+':'+$('rcs').value;
  if(sk!==sweepKey){sweepKey=sk;const results=Array.from({length:50},(_,i)=>combinedExperiment((i+1)/10));window.rangeSweepState=results;
  const x=results.map(r=>r.range),traces=[0,1].map(j=>trace(x,results.map(r=>r.peaks[j]-r.range),j?'After digital subtraction':'Before digital subtraction',j?'#007b70':'#ac4d00'));
  traces.push(trace(x,results.map(()=>0),'Zero error','#8b95a5','dash'));
@@ -57,14 +60,14 @@ function combinedExperiment(sweepRange){
  jobs.push(plot('combinedPlot',spectra.map((a,j)=>trace(ranges,a.map(db),['Combined ADC · before digital subtraction','Combined ADC · after digital subtraction','Target alone · analog reference'][j],['#ac4d00','#007b70','#c42e62'][j])),'Apparent range (m)','Tone-equivalent amplitude (dBV)',{height:390}));return Promise.all(jobs);
 }
 function params(){return {n:+$('samples').value,w:$('window').value,tau:+$('delay').value*1e-9,
-  injection:$('injection').checked,iso:+$('isolation').value,bits:+$('bits').value,range:+$('range').value,
+  injection:$('injection').checked,iso:+$('isolation').value,bits:+$('bits').value,range:+$('range').value,rcs:+$('rcs').value,
   flicker:+$('flicker').value,extra:$('extra').checked,am:$('am').checked,dac:$('dacnoise').checked,
   servo:+$('servo').value};}
 function model(p){
-  const a=[SIM.leakage_v*10**(-p.iso/20),0];
-  const fl=SLOPE*p.tau, ft=2*SLOPE*p.range/C0, at=scale(cis(80*Math.PI/180),SIM.target_v*(SIM.target_range_m/p.range)**2);
+  const a=[leakageAt(p.iso),0];
+  const fl=SLOPE*p.tau, ft=2*SLOPE*p.range/C0, at=scale(cis(80*Math.PI/180),SIM.target_v*(SIM.target_range_m/p.range)**2*10**(p.rcs/20));
   const mean=mul(a,dirichlet(fl,p.n)), q=p.bits?DAC_SPAN/(2**p.bits):0;
-  const correction=p.injection?(q?mean.map(x=>Math.round(x/q)*q):mean.slice()):[0,0];
+  const correction=p.injection?(q?mean.map(x=>dacCode(x,q)):mean.slice()):[0,0];
   return {a,fl,ft,at,mean,q,correction,df:FS/p.n,enbw:(p.w==='hann'?1.5:1)*FS/p.n};
 }
 function leakSpectrum(f,p,m,after){const v=mul(m.a,windowFT(m.fl-f,p.n,p.w));return after?sub(v,mul(m.correction,windowFT(-f,p.n,p.w))):v;}
@@ -81,7 +84,7 @@ function adcExperiment(p,m){
   if(v.some(x=>x < -SIM.adc_peak_v||x>high))beforeClips++;
   if(after.some(x=>x < -SIM.adc_peak_v||x>high))afterClips++;
  }
- $('adcReadout').textContent=`Total leakage-path attenuation ${SIM.leakage_loss_db+p.iso} dB = saved ${SIM.leakage_loss_db} dB + ${p.iso} dB extra. Predicted leakage magnitude at ADC input ${Math.sqrt(mag2(m.a)).toFixed(3)} V. ADC limits −${SIM.adc_peak_v} to ${(SIM.adc_peak_v-2*SIM.adc_peak_v/(2**SIM.adc_bits)).toFixed(4)} V per channel. Samples outside the code rails (I or Q): ${(100*beforeClips/(p.n*ramps)).toFixed(1)}% before correction; ${(100*afterClips/(p.n*ramps)).toFixed(1)}% with selected DAC state. This reconstruction excludes filter startup, analog compression and random noise.`;
+ $('adcReadout').textContent=`TX–RX isolation ${p.iso} dB, connector to connector (saved simulator value: ${SIM.leakage_loss_db} dB). Predicted leakage magnitude at ADC input ${Math.sqrt(mag2(m.a)).toFixed(3)} V. ADC limits −${SIM.adc_peak_v} to ${(SIM.adc_peak_v-2*SIM.adc_peak_v/(2**SIM.adc_bits)).toFixed(4)} V per channel. Samples outside the code rails (I or Q): ${(100*beforeClips/(p.n*ramps)).toFixed(1)}% before correction; ${(100*afterClips/(p.n*ramps)).toFixed(1)}% with selected DAC state. This reconstruction excludes filter startup, analog compression and random noise.`;
  window.adcState={beforeClips,afterClips,raw,digitized,digitizedAfter};
  return plot('adcPlot',[trace(time,raw,'I input, no correction','#2863be'),trace(time,digitized,'I ADC output, no correction','#ac4d00','dash'),trace(time,corrected,'I input, selected DAC state','#007b70'),trace(time,digitizedAfter,'I ADC output, selected DAC state','#c42e62','dot'),trace(time,time.map(()=>SIM.adc_peak_v),'Positive input limit','#697400','dash'),trace(time,time.map(()=>-SIM.adc_peak_v),'Negative input limit','#697400','dash')],'Time across ramps (µs)','ADC-referred differential voltage (V)',{height:390,...rampLayout(ramps,p.n)});
 }
@@ -145,6 +148,7 @@ function render(){
  $('injectionStatus').textContent=p.injection?'ON — calibrated DC correction applied.':'OFF — injection path bypassed; no DC correction or DAC output noise.';
  $('bits').disabled=!p.injection;$('dacnoise').disabled=!p.injection;
  $('delayValue').textContent=fmt(p.tau*1e9,2)+' ns';$('isolationValue').textContent=p.iso+' dB';
+ $('rcsValue').textContent=$('rcs').value+' dBsm';
  $('rangeValue').textContent=fmt(p.range,2)+' m';$('flickerValue').textContent=(p.flicker/1000)+' kHz';$('servoValue').textContent=p.servo+' Hz';
  document.querySelectorAll('[data-control]').forEach(e=>{const source=$(e.dataset.control);e.value=source.value;e.checked=source.checked;e.disabled=source.disabled;});
  document.querySelectorAll('[data-mirror-output]').forEach(e=>{e.textContent=$(e.dataset.mirrorOutput).textContent;});
@@ -160,14 +164,14 @@ function render(){
  trace(fk,f.map(v=>db(mag2(leakSpectrum(v,p,m,true)))),p.injection?'Leakage after held DAC':'Leakage output (DAC off)','#007b70','dash'),
  trace(fk,f.map(v=>db(mag2(targetSpectrum(v,p,m)))),'Target alone (unchanged)','#c42e62'),
  trace(bins.map(v=>v/1000),bins.map(v=>db(mag2(leakSpectrum(v,p,m,false)))),'Native FFT bins: leakage before','#243449','solid',true)
- ],'Baseband frequency (kHz)','Unclipped analog tone-equivalent level (dBV)',{yrange:[-150,40]}));
+ ],'Baseband frequency (kHz)','Unclipped analog tone-equivalent level (dBV)',{yrange:[-150,20]}));
  const nf=Array.from({length:500},(_,i)=>100*10**(3*i/499)), components=nf.map(v=>noise(v,p,m));
  const names=['Additive white','Additive flicker','Common-LO phase noise','Independent phase noise','Leakage AM noise','DAC output noise'];
- jobs.push(plot('noisePlot',names.map((name,i)=>trace(nf,components.map(v=>v[i]>0?db(v[i]):null),name,colors[i])),'Positive baseband frequency (Hz; absolute frequency, not offset)','Two-sided PSD (dB re 1 V²/Hz)',{log:true,yrange:[-210,-20]}));
+ jobs.push(plot('noisePlot',names.map((name,i)=>trace(nf,components.map(v=>v[i]>0?db(v[i]):null),name,colors[i])),'Positive baseband frequency (Hz; absolute frequency, not offset)','Two-sided PSD (dB re 1 V²/Hz)',{log:true,yrange:[-210,-40]}));
  const sym=grid(-20000,20000,800), sy=sym.map(v=>v/1000);
  const pre=sym.map(v=>noise(v,p,m).slice(0,5).reduce((a,b)=>a+b,0));
  const post=sym.map((v,i)=>pre[i]+noise(v,p,m)[5]);
- jobs.push(plot('noiseAfterPlot',[trace(sy,pre.map(db),'Before DAC: stochastic noise','#2863be'),trace(sy,post.map(db),p.injection?'After held DAC: stochastic noise':'DAC off: stochastic noise','#007b70','dash')],'Baseband frequency (kHz)','Two-sided PSD (dB re 1 V²/Hz)',{yrange:[-150,-20],height:330}));
+ jobs.push(plot('noiseAfterPlot',[trace(sy,pre.map(db),'Before DAC: stochastic noise','#2863be'),trace(sy,post.map(db),p.injection?'After held DAC: stochastic noise':'DAC off: stochastic noise','#007b70','dash')],'Baseband frequency (kHz)','Two-sided PSD (dB re 1 V²/Hz)',{yrange:[-150,-50],height:330}));
  const xx=grid(0,4,600), demean=xx.map(x=>{
    const ft=x*FS/p.n;
    return db(mag2(sub([1,0],mul(dirichlet(ft,p.n),windowFT(-ft,p.n,p.w)))));
@@ -187,9 +191,10 @@ function render(){
  jobs.push(adcExperiment(p,m));
  window.reportReady=Promise.all(jobs).then(()=>{$('plotStatus').textContent='Interactive plots ready · 10 charts';}); window.reportState={p,m};
 }
-const presets={dc:{delay:0,isolation:0,bits:0,range:1,samples:1024,window:'hann',flicker:10000,servo:1000,extra:true,am:false,dacnoise:false},delay:{delay:0.1,isolation:0,bits:14,range:1,samples:1024,window:'hann',flicker:10000,servo:1000,extra:true,am:false,dacnoise:false},floor:{delay:0,isolation:0,bits:0,range:1,samples:1024,window:'hann',flicker:10000,servo:1000,extra:false,am:false,dacnoise:false}};
+const presets={dc:{delay:0,isolation:SIM.leakage_loss_db,bits:0,range:1,samples:1024,window:'hann',flicker:10000,servo:1000,extra:true,am:false,dacnoise:false},delay:{delay:0.1,isolation:SIM.leakage_loss_db,bits:14,range:1,samples:1024,window:'hann',flicker:10000,servo:1000,extra:true,am:false,dacnoise:false},floor:{delay:0,isolation:SIM.leakage_loss_db,bits:0,range:1,samples:1024,window:'hann',flicker:10000,servo:1000,extra:false,am:false,dacnoise:false}};
 presets.simulator={...presets.dc,range:SIM.target_range_m,bits:14,extra:false,flicker:0};
-function preset(name){$('injection').checked=name!=='simulator';for(const [id,v] of Object.entries(presets[name])){if(typeof v==='boolean')$(id).checked=v;else $(id).value=v;}render();}
+presets.overload={...presets.simulator,isolation:15};
+function preset(name){$('injection').checked=!['simulator','overload'].includes(name);for(const [id,v] of Object.entries(presets[name])){if(typeof v==='boolean')$(id).checked=v;else $(id).value=v;}render();}
 if(typeof Plotly==='undefined'){$('failure').hidden=false;}else{
  document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{
   if(e.dataset.control){const source=$(e.dataset.control);if(e.type==='checkbox')source.checked=e.checked;else source.value=e.value;}

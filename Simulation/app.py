@@ -4,6 +4,7 @@ import os
 import dearpygui.dearpygui as dpg
 
 from config import load_configuration, save_configuration
+from budget_plots import HIDDEN as HIDDEN_BUDGET_PLOT, plot_names
 from graph.node_graph import NodeGraph
 from physics.signal import SignalKind
 from scenario import BASE_SCENARIO_LABEL, ConfigurationSession
@@ -36,7 +37,7 @@ class App:
 
         self._metrics = MetricsPanel()
         self._plot = PlotPanel(
-            get_budget_fn=self._graph.get_power_budget,
+            get_budget_fn=lambda: self._graph.get_budget_plots(),
             get_adc_half_bw_fn=self._get_adc_half_bw,
         )
         self._props = PropertyPanel(
@@ -44,6 +45,7 @@ class App:
             on_tolerances=self._on_tolerances_changed,
             on_limits=self._on_limits_changed,
             on_identity=self._on_identity_changed,
+            on_budget_plot=self._on_budget_plot_changed,
             on_mirror=self._on_mirror_block,
             on_reset_override=self._on_reset_override,
             on_promote_overrides=self._on_promote_overrides,
@@ -80,6 +82,7 @@ class App:
                     dpg.add_menu_item(label="Export HTML + Markdown report", callback=self._export_report)
                 with dpg.menu(label="Design"):
                     dpg.add_menu_item(label="Design settings", callback=self._design_settings)
+                    dpg.add_menu_item(label="Budget plots…", callback=self._budget_plots_dialog)
                 with dpg.menu(label="Edit"):
                     dpg.add_menu_item(label="Delete selected block",
                                       callback=self._node_editor.remove_selected_block)
@@ -225,6 +228,11 @@ class App:
         new_h = max(200, (app_data[1] - _PANEL_OVERHEAD_PX) // 2)
         if dpg.does_item_exist("_top_panel"):
             dpg.configure_item("_top_panel", height=new_h)
+        # Budget plot heights are measured from on-screen rects, which settle
+        # a frame or two after the resize; re-layout once they have.
+        if self._plot.budget_mode:
+            dpg.set_frame_callback(dpg.get_frame_count() + 2,
+                                   lambda *_: self._plot.refresh_budget())
 
     def _on_block_selected(self, block):
         signal = self._get_block_signal(block) if block is not None else None
@@ -241,6 +249,9 @@ class App:
             override_keys=self._session.override_keys(block.block_id),
             base_params=self._session.base_params(block.block_id),
             level_checks=[c for c in __import__("level_limits").graph_checks(self._graph) if c["id"].startswith(block.block_id + ".")],
+            budget_plots=plot_names(self._session.document),
+            auto_plot=next((r["auto_plot"] for r in self._graph.get_power_budget()
+                            if r["block_id"] == block.block_id), None),
         )
 
     def _refresh_panels(self):
@@ -322,6 +333,107 @@ class App:
                 dpg.delete_item('_design_settings')
             dpg.add_button(label='Apply design settings', callback=apply)
             dpg.add_button(label='Cancel', callback=lambda: dpg.delete_item('_design_settings'))
+
+    def _commit_document(self, candidate, selected_block_id=None) -> bool:
+        from config import validate_configuration
+        try:
+            validate_configuration(candidate, require_connected=False)
+        except ValueError as exc:
+            self._error_dialog(str(exc))
+            return False
+        self._session.document = candidate
+        self._unsaved = True
+        self._rebuild_effective_graph(selected_block_id)
+        return True
+
+    def _on_budget_plot_changed(self, block_id: str, plot: str):
+        """Assign a block to a budget plot ("" = Auto); unknown names create a plot."""
+        from copy import deepcopy
+        candidate = deepcopy(self._session.document)
+        if plot and plot != HIDDEN_BUDGET_PLOT and plot not in plot_names(candidate):
+            candidate["budget_plots"] = plot_names(candidate) + [plot]
+        block = next(b for b in candidate["blocks"] if b["id"] == block_id)
+        if plot:
+            block["budget_plot"] = plot
+        else:
+            block.pop("budget_plot", None)
+        self._commit_document(candidate, block_id)
+
+    def _budget_plots_dialog(self):
+        """Design → Budget plots: add, rename, delete and reorder plots."""
+        import budget_plots as bp
+        tag = "_budget_plots_dlg"
+        if dpg.does_item_exist(tag):
+            dpg.delete_item(tag)
+        rows = [{"orig": n, "name": n} for n in bp.plot_names(self._session.document)]
+        counts: dict[str, int] = {}
+        for r in self._graph.get_power_budget():
+            counts[r["budget_plot"]] = counts.get(r["budget_plot"], 0) + 1
+
+        with dpg.window(tag=tag, label="Budget plots", modal=True, width=620, height=440):
+            dpg.add_text("Plots are drawn in this order. Assign blocks with the 'Budget plot' "
+                         "field in each block's properties. Built-in plots receive the "
+                         "blocks left on Auto; empty plots are not drawn.", wrap=590)
+            body = dpg.add_child_window(height=-70, border=True)
+            new_name = None
+
+            def render():
+                dpg.delete_item(body, children_only=True)
+                for i, row in enumerate(rows):
+                    with dpg.group(horizontal=True, parent=body):
+                        dpg.add_button(label="Up", width=36, enabled=i > 0,
+                                       callback=lambda s, a, u: move(u, -1), user_data=i)
+                        dpg.add_button(label="Dn", width=36, enabled=i < len(rows) - 1,
+                                       callback=lambda s, a, u: move(u, 1), user_data=i)
+                        n = counts.get(row["orig"], 0) if row["orig"] else 0
+                        blocks_text = f"{n} block" + ("" if n == 1 else "s")
+                        if row["orig"] in bp.BUILTIN_PLOTS:
+                            dpg.add_text(f"{row['name']}  (built-in, Auto target) — {blocks_text}")
+                        else:
+                            dpg.add_input_text(default_value=row["name"], width=300,
+                                               callback=lambda s, a, u: u.__setitem__("name", a),
+                                               user_data=row)
+                            dpg.add_text(blocks_text)
+                            dpg.add_button(label="Delete", callback=lambda s, a, u: delete(u),
+                                           user_data=i)
+
+            def move(i, step):
+                rows[i], rows[i + step] = rows[i + step], rows[i]
+                render()
+
+            def delete(i):
+                rows.pop(i)
+                render()
+
+            def add():
+                text = dpg.get_value(new_name).strip()
+                if text:
+                    rows.append({"orig": None, "name": text})
+                    dpg.set_value(new_name, "")
+                    render()
+
+            def apply():
+                from copy import deepcopy
+                candidate = deepcopy(self._session.document)
+                kept = {r["orig"] for r in rows if r["orig"]}
+                for name in bp.plot_names(candidate):
+                    if name not in kept:
+                        bp.remove(candidate, name)
+                for r in rows:
+                    if r["orig"] and r["name"].strip() != r["orig"]:
+                        bp.rename(candidate, r["orig"], r["name"].strip())
+                candidate["budget_plots"] = [r["name"].strip() for r in rows]
+                if self._commit_document(candidate):
+                    dpg.delete_item(tag)
+
+            with dpg.group(horizontal=True):
+                new_name = dpg.add_input_text(hint="New plot name", width=300,
+                                              on_enter=True, callback=lambda: add())
+                dpg.add_button(label="Add plot", callback=lambda: add())
+            with dpg.group(horizontal=True):
+                dpg.add_button(label="Apply", width=120, callback=lambda: apply())
+                dpg.add_button(label="Cancel", width=120, callback=lambda: dpg.delete_item(tag))
+            render()
 
     def _on_identity_changed(self, block_id, fields):
         from copy import deepcopy
@@ -569,6 +681,12 @@ class App:
             try:
                 self._graph.run()
                 _result["metrics"] = self._graph.compute_metrics()
+                from level_limits import graph_checks
+                failures: dict[str, set[str]] = {}
+                for c in graph_checks(self._graph):
+                    if c["status"] in ("above maximum", "below minimum"):
+                        failures.setdefault(c["id"].split(".")[0], set()).add(c["port"])
+                _result["limit_failures"] = failures
             except Exception as e:
                 _result["error"] = e
 
@@ -578,6 +696,7 @@ class App:
 
         if "metrics" in _result:
             self._metrics.update(_result["metrics"])
+            self._node_editor.mark_limit_failures(_result.get("limit_failures", {}))
         elif "error" in _result:
             print(f"[App] Simulation error: {_result['error']}")
 

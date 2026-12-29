@@ -1,214 +1,631 @@
 {
+  "schema_version": 1,
+  "design": {
+    "name": "FunRad",
+    "revision": "Rev.A",
+    "description": "Executable working configuration for the 5.8 GHz FunRad FMCW radar"
+  },
+  "environment": {
+    "reference_temperature_k": 290.0,
+    "rf_impedance_ohm": 50.0
+  },
+  "analyses": {},
+  "scenarios": [
+    {
+      "id": "close_0dbsm",
+      "label": "Close target, 0 dBsm",
+      "overrides": {
+        "target": {
+          "distance_m": 1.0,
+          "rcs_dbsm": 0.0
+        },
+        "tx_attenuator": {
+          "attenuation_db": 33.0
+        }
+      }
+    },
+    {
+      "id": "close_minus10dbsm",
+      "label": "Close target, -10 dBsm",
+      "overrides": {
+        "target": {
+          "distance_m": 1.0,
+          "rcs_dbsm": -10.0
+        },
+        "tx_attenuator": {
+          "attenuation_db": 33.0
+        }
+      }
+    },
+    {
+      "id": "far_0dbsm",
+      "label": "Far target, 0 dBsm",
+      "overrides": {
+        "target": {
+          "distance_m": 45.0,
+          "rcs_dbsm": 0.0
+        },
+        "tx_attenuator": {
+          "attenuation_db": 16.0
+        }
+      }
+    },
+    {
+      "id": "far_plus10dbsm",
+      "label": "Far target, +10 dBsm",
+      "overrides": {
+        "target": {
+          "distance_m": 85.0,
+          "rcs_dbsm": 10.0
+        },
+        "tx_attenuator": {
+          "attenuation_db": 16.0
+        }
+      }
+    }
+  ],
   "blocks": [
     {
       "type": "PLLChirpBlock",
-      "id": "8c3a6c70-e063-469d-9d6a-3b4da6fff982",
+      "id": "pll_vco",
+      "name": "PLL/VCO",
       "pos": [
-        -1,
-        50
+        53,
+        33
       ],
       "mirrored": false,
       "params": {
-        "center_freq_ghz": 77.0,
-        "bandwidth_mhz": 200.0,
+        "waveform": "Sawtooth",
+        "center_freq_ghz": 5.8,
+        "bandwidth_mhz": 150.0,
         "chirp_duration_ms": 1.0,
-        "power_dbm": 10.0,
-        "phase_noise_dbc_hz": -90.0
+        "simulation_time_ms": 5.0,
+        "power_dbm": 2.0,
+        "phase_noise_dbc_hz": -90.0,
+        "reset_idle_ms": 0.0
+      },
+      "part_number": "LMX2491 + HMC431",
+      "parameter_metadata": {}
+    },
+    {
+      "type": "WilkinsonDividerBlock",
+      "id": "source_divider",
+      "name": "TX/LO Split",
+      "pos": [
+        198,
+        33
+      ],
+      "mirrored": false,
+      "params": {
+        "insertion_loss_db": 0.3
+      },
+      "part_number": "Planar Wilkinson",
+      "parameter_metadata": {
+        "insertion_loss_db": {
+          "tolerance": {
+            "minus": 0.1,
+            "plus": 0.1,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
+      }
+    },
+    {
+      "type": "AttenuatorBlock",
+      "id": "tx_attenuator",
+      "name": "TX Atten.",
+      "pos": [
+        353,
+        33
+      ],
+      "mirrored": false,
+      "params": {
+        "attenuation_db": 16.0
+      },
+      "part_number": "PE43711B-Z",
+      "parameter_metadata": {
+        "attenuation_db": {
+          "tolerance": {
+            "minus": 0.5,
+            "plus": 0.5,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
       }
     },
     {
       "type": "AmplifierBlock",
-      "id": "c808e2ab-0c4d-4760-b80e-ea0d4b1378d5",
+      "id": "tx_pa",
+      "name": "TX PA",
       "pos": [
-        195,
-        42
+        498,
+        33
       ],
       "mirrored": false,
       "params": {
-        "gain_db": 20.0,
-        "nf_db": 0.0
+        "gain_db": 19.0,
+        "nf_db": 1.4
+      },
+      "part_number": "QPA9127",
+      "parameter_metadata": {
+        "gain_db": {
+          "tolerance": {
+            "minus": 1.0,
+            "plus": 1.0,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
       }
     },
     {
       "type": "CouplerBlock",
-      "id": "892c5298-aae3-4e5b-b4f4-76e45c412b39",
+      "id": "tx_coupler",
+      "name": "TX Coupler",
       "pos": [
-        407,
-        36
+        643,
+        33
       ],
       "mirrored": false,
       "params": {
         "coupling_db": 20.0,
         "through_loss_db": 0.5
+      },
+      "parameter_metadata": {
+        "through_loss_db": {
+          "tolerance": {
+            "minus": 0.2,
+            "plus": 0.2,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
       }
     },
     {
       "type": "AntennaBlock",
-      "id": "db129af3-6629-4f0a-99f4-3888228b97a0",
+      "id": "tx_antenna",
+      "name": "TX Ant.",
       "pos": [
-        580,
-        60
+        788,
+        33
       ],
       "mirrored": false,
       "params": {
         "gain_dbi": 12.0,
         "direction": "TX"
+      },
+      "part_number": "Custom Rev.A",
+      "parameter_metadata": {
+        "gain_dbi": {
+          "tolerance": {
+            "minus": 1.0,
+            "plus": 1.0,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
       }
     },
     {
       "type": "TargetBlock",
-      "id": "cc789300-08fd-40a9-b647-70c56809449d",
+      "id": "target",
+      "name": "Target",
       "pos": [
-        760,
-        60
+        933,
+        34
       ],
       "mirrored": false,
       "params": {
-        "distance_m": 50.0,
-        "rcs_dbsm": 0.0,
-        "tx_antenna_gain_dbi": 12.0,
-        "rx_antenna_gain_dbi": 12.0
-      }
+        "distance_m": 45.0,
+        "rcs_dbsm": 0.0
+      },
+      "parameter_metadata": {}
+    },
+    {
+      "type": "AmplifierBlock",
+      "id": "lo_level_trim",
+      "name": "LO Amplifier",
+      "pos": [
+        198,
+        163
+      ],
+      "mirrored": false,
+      "params": {
+        "gain_db": 12.0,
+        "nf_db": 3.0
+      },
+      "parameter_metadata": {},
+      "part_number": "GALI-84+",
+      "note": "gain_db: FunRad Rev.A Specification: LO amplifier 12 dB working value\nnf_db: Placeholder 3 dB; LO noise is not used by current demodulator performance model."
     },
     {
       "type": "AntennaBlock",
-      "id": "9445f1d9-adfc-4a9b-9a6f-aeb4f1d8a0f7",
+      "id": "rx_antenna",
+      "name": "RX Ant.",
       "pos": [
-        726,
-        232
+        934,
+        294
       ],
       "mirrored": true,
       "params": {
         "gain_dbi": 12.0,
         "direction": "RX"
+      },
+      "part_number": "Custom Rev.A",
+      "parameter_metadata": {
+        "gain_dbi": {
+          "tolerance": {
+            "minus": 1.0,
+            "plus": 1.0,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
       }
     },
     {
       "type": "LNABlock",
-      "id": "6656e1eb-9624-4795-90d7-e678a7d61840",
+      "id": "rx_lna",
+      "name": "RX LNA",
       "pos": [
-        580,
-        240
+        819,
+        295
+      ],
+      "mirrored": true,
+      "params": {
+        "gain_db": 17.9,
+        "nf_db": 0.66
+      },
+      "part_number": "QPL9504",
+      "parameter_metadata": {
+        "gain_db": {
+          "tolerance": {
+            "minus": 0.8,
+            "plus": 0.8,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
+      },
+      "note": "nf_db: Value at 5.8 GHz"
+    },
+    {
+      "type": "MixerBlock",
+      "id": "iq_demodulator",
+      "name": "I/Q Demod.",
+      "pos": [
+        683,
+        293
+      ],
+      "mirrored": true,
+      "params": {
+        "voltage_gain_db": 5.8,
+        "nf_db": 15.5,
+        "mode": "downconvert"
+      },
+      "part_number": "ADL5380",
+      "parameter_metadata": {
+        "voltage_gain_db": {
+          "tolerance": {
+            "minus": 0.5,
+            "plus": 0.5,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
+      }
+    },
+    {
+      "type": "IFFilterBlock",
+      "id": "if_filter_1",
+      "name": "IF Filter",
+      "pos": [
+        553,
+        293
+      ],
+      "mirrored": true,
+      "params": {
+        "cutoff_hz": 1000000.0,
+        "order": 4,
+        "insertion_loss_db": 1.0
+      },
+      "part_number": "TBD",
+      "parameter_metadata": {
+        "insertion_loss_db": {
+          "tolerance": {
+            "minus": 0.2,
+            "plus": 0.2,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
+      }
+    },
+    {
+      "type": "IQAmplifierBlock",
+      "id": "if_fda",
+      "name": "IF FDA",
+      "pos": [
+        423,
+        293
       ],
       "mirrored": true,
       "params": {
         "gain_db": 20.0,
-        "nf_db": 3.0
+        "added_noise_dbv": -87.74
+      },
+      "part_number": "THS4551",
+      "parameter_metadata": {
+        "gain_db": {
+          "tolerance": {
+            "minus": 0.5,
+            "plus": 0.5,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
       }
     },
     {
-      "type": "MixerBlock",
-      "id": "5ee6816c-f4f0-4b5d-af50-aa4f8a85a4d8",
+      "type": "IFFilterBlock",
+      "id": "if_filter_2",
+      "name": "AA Filter",
       "pos": [
-        348,
-        234
+        293,
+        293
       ],
       "mirrored": true,
       "params": {
-        "conversion_loss_db": 6.0,
-        "nf_db": 8.0
+        "cutoff_hz": 1000000.0,
+        "order": 4,
+        "insertion_loss_db": 1.0
+      },
+      "part_number": "TBD",
+      "parameter_metadata": {
+        "insertion_loss_db": {
+          "tolerance": {
+            "minus": 0.2,
+            "plus": 0.2,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
       }
     },
     {
       "type": "ADCBlock",
-      "id": "f7a7930a-eedc-4277-b81e-459572ced745",
+      "id": "adc",
+      "name": "ADC",
       "pos": [
-        220,
-        240
+        173,
+        293
       ],
-      "mirrored": false,
+      "mirrored": true,
       "params": {
-        "bits": 12,
-        "sample_rate_mhz": 10.0,
-        "full_scale_dbm": 10.0
-      }
+        "bits": 14,
+        "sample_rate_mhz": 3.5,
+        "full_scale_pm_v": 4.096,
+        "minimum_signal_lsb": 0.5
+      },
+      "part_number": "TBD",
+      "parameter_metadata": {},
+      "note": "full_scale_pm_v: Peak magnitude of the provisional ±4.096 V differential input convention"
     },
     {
       "type": "RangeFFTBlock",
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "id": "range_fft",
+      "name": "Range FFT",
       "pos": [
-        40,
-        240
+        53,
+        292
       ],
       "mirrored": true,
       "params": {
         "window": "Hanning",
-        "nfft": 1024
-      }
+        "nfft": 1024,
+        "acquisition_start_us": 0.0,
+        "acquisition_duration_us": 0.0,
+        "snr_min_db": 10.0
+      },
+      "parameter_metadata": {},
+      "note": "acquisition_start_us: 0 start; duration 0 means remainder of first ramp, truncated by FFT length. Hardware settling remains open.\nacquisition_duration_us: 0 start; duration 0 means remainder of first ramp, truncated by FFT length. Hardware settling remains open."
+    },
+    {
+      "type": "WilkinsonDividerBlock",
+      "id": "lo_split",
+      "name": "LO split 1:2",
+      "pos": [
+        350,
+        155
+      ],
+      "mirrored": false,
+      "params": {
+        "insertion_loss_db": 0.3
+      },
+      "part_number": "Planar Wilkinson",
+      "parameter_metadata": {},
+      "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified."
+    },
+    {
+      "type": "WilkinsonDividerBlock",
+      "id": "lo_split_a",
+      "name": "LO outputs 1/2",
+      "pos": [
+        490,
+        125
+      ],
+      "mirrored": false,
+      "params": {
+        "insertion_loss_db": 0.3
+      },
+      "part_number": "Planar Wilkinson",
+      "parameter_metadata": {},
+      "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified."
+    },
+    {
+      "type": "WilkinsonDividerBlock",
+      "id": "lo_split_b",
+      "name": "LO outputs 3/4",
+      "pos": [
+        490,
+        205
+      ],
+      "mirrored": false,
+      "params": {
+        "insertion_loss_db": 0.3
+      },
+      "part_number": "Planar Wilkinson",
+      "parameter_metadata": {},
+      "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified."
     }
   ],
   "connections": [
     {
-      "src_block": "8c3a6c70-e063-469d-9d6a-3b4da6fff982",
+      "src_block": "pll_vco",
       "src_port": "rf_out",
-      "dst_block": "c808e2ab-0c4d-4760-b80e-ea0d4b1378d5",
+      "dst_block": "source_divider",
       "dst_port": "rf_in"
     },
     {
-      "src_block": "c808e2ab-0c4d-4760-b80e-ea0d4b1378d5",
-      "src_port": "rf_out",
-      "dst_block": "892c5298-aae3-4e5b-b4f4-76e45c412b39",
+      "src_block": "source_divider",
+      "src_port": "out1",
+      "dst_block": "tx_attenuator",
       "dst_port": "rf_in"
     },
     {
-      "src_block": "892c5298-aae3-4e5b-b4f4-76e45c412b39",
+      "src_block": "tx_attenuator",
+      "src_port": "rf_out",
+      "dst_block": "tx_pa",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "tx_pa",
+      "src_port": "rf_out",
+      "dst_block": "tx_coupler",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "tx_coupler",
       "src_port": "through",
-      "dst_block": "db129af3-6629-4f0a-99f4-3888228b97a0",
+      "dst_block": "tx_antenna",
       "dst_port": "rf_in"
     },
     {
-      "src_block": "db129af3-6629-4f0a-99f4-3888228b97a0",
+      "src_block": "tx_antenna",
       "src_port": "rf_out",
-      "dst_block": "cc789300-08fd-40a9-b647-70c56809449d",
+      "dst_block": "target",
       "dst_port": "tx_in"
     },
     {
-      "src_block": "cc789300-08fd-40a9-b647-70c56809449d",
+      "src_block": "source_divider",
+      "src_port": "out2",
+      "dst_block": "lo_level_trim",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "target",
       "src_port": "rx_out",
-      "dst_block": "9445f1d9-adfc-4a9b-9a6f-aeb4f1d8a0f7",
+      "dst_block": "rx_antenna",
       "dst_port": "rf_in"
     },
     {
-      "src_block": "9445f1d9-adfc-4a9b-9a6f-aeb4f1d8a0f7",
+      "src_block": "rx_antenna",
       "src_port": "rf_out",
-      "dst_block": "6656e1eb-9624-4795-90d7-e678a7d61840",
+      "dst_block": "rx_lna",
       "dst_port": "rf_in"
     },
     {
-      "src_block": "6656e1eb-9624-4795-90d7-e678a7d61840",
+      "src_block": "rx_lna",
       "src_port": "rf_out",
-      "dst_block": "5ee6816c-f4f0-4b5d-af50-aa4f8a85a4d8",
+      "dst_block": "iq_demodulator",
       "dst_port": "rf_in"
     },
     {
-      "src_block": "892c5298-aae3-4e5b-b4f4-76e45c412b39",
-      "src_port": "coupled",
-      "dst_block": "5ee6816c-f4f0-4b5d-af50-aa4f8a85a4d8",
+      "src_block": "iq_demodulator",
+      "src_port": "I_out",
+      "dst_block": "if_filter_1",
+      "dst_port": "I_in"
+    },
+    {
+      "src_block": "iq_demodulator",
+      "src_port": "Q_out",
+      "dst_block": "if_filter_1",
+      "dst_port": "Q_in"
+    },
+    {
+      "src_block": "if_filter_1",
+      "src_port": "I_out",
+      "dst_block": "if_fda",
+      "dst_port": "I_in"
+    },
+    {
+      "src_block": "if_filter_1",
+      "src_port": "Q_out",
+      "dst_block": "if_fda",
+      "dst_port": "Q_in"
+    },
+    {
+      "src_block": "if_fda",
+      "src_port": "I_out",
+      "dst_block": "if_filter_2",
+      "dst_port": "I_in"
+    },
+    {
+      "src_block": "if_fda",
+      "src_port": "Q_out",
+      "dst_block": "if_filter_2",
+      "dst_port": "Q_in"
+    },
+    {
+      "src_block": "if_filter_2",
+      "src_port": "I_out",
+      "dst_block": "adc",
+      "dst_port": "I_in"
+    },
+    {
+      "src_block": "if_filter_2",
+      "src_port": "Q_out",
+      "dst_block": "adc",
+      "dst_port": "Q_in"
+    },
+    {
+      "src_block": "adc",
+      "src_port": "I_out",
+      "dst_block": "range_fft",
+      "dst_port": "I_in"
+    },
+    {
+      "src_block": "adc",
+      "src_port": "Q_out",
+      "dst_block": "range_fft",
+      "dst_port": "Q_in"
+    },
+    {
+      "src_block": "lo_level_trim",
+      "src_port": "rf_out",
+      "dst_block": "lo_split",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "lo_split",
+      "src_port": "out1",
+      "dst_block": "lo_split_a",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "lo_split",
+      "src_port": "out2",
+      "dst_block": "lo_split_b",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "lo_split_a",
+      "src_port": "out1",
+      "dst_block": "iq_demodulator",
       "dst_port": "lo_in"
-    },
-    {
-      "src_block": "5ee6816c-f4f0-4b5d-af50-aa4f8a85a4d8",
-      "src_port": "I_out",
-      "dst_block": "f7a7930a-eedc-4277-b81e-459572ced745",
-      "dst_port": "I_in"
-    },
-    {
-      "src_block": "5ee6816c-f4f0-4b5d-af50-aa4f8a85a4d8",
-      "src_port": "Q_out",
-      "dst_block": "f7a7930a-eedc-4277-b81e-459572ced745",
-      "dst_port": "Q_in"
-    },
-    {
-      "src_block": "f7a7930a-eedc-4277-b81e-459572ced745",
-      "src_port": "I_out",
-      "dst_block": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-      "dst_port": "I_in"
-    },
-    {
-      "src_block": "f7a7930a-eedc-4277-b81e-459572ced745",
-      "src_port": "Q_out",
-      "dst_block": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-      "dst_port": "Q_in"
     }
   ]
 }

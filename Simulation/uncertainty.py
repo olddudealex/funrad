@@ -11,7 +11,7 @@ import math
 from graph.node_graph import NodeGraph
 from physics.chirp import ANALYTICAL_ONLY
 
-TOLERANCE_KEYS = frozenset({"gain_db", "gain_dbi", "voltage_gain_db", "attenuation_db",
+TOLERANCE_KEYS = frozenset({"gain_db", "gain_dbi", "voltage_gain_db", "attenuation_db", "isolation_db",
                           "insertion_loss_db", "through_loss_db", "coupling_db", "power_dbm", "nf_db"})
 MAX_DIMENSIONS = 14
 

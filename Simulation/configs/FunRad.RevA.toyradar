@@ -20,7 +20,7 @@
           "rcs_dbsm": 0.0
         },
         "tx_attenuator": {
-          "attenuation_db": 30.0
+          "attenuation_db": 27.0
         }
       }
     },
@@ -33,7 +33,7 @@
           "rcs_dbsm": 10.0
         },
         "tx_attenuator": {
-          "attenuation_db": 13.0
+          "attenuation_db": 10.0
         }
       }
     }
@@ -130,7 +130,7 @@
       ],
       "mirrored": false,
       "params": {
-        "attenuation_db": 13.0
+        "attenuation_db": 10.0
       },
       "part_number": "PE43711B-Z",
       "parameter_metadata": {
@@ -152,7 +152,7 @@
           "max": 23.0
         }
       },
-      "note": "attenuation_db: Effective TOTAL path loss, including insertion loss, not the digital command. 13/30 dB cases, 3 dB less than before because of the PLL split. Programmable span 0–31.75 dB; insertion loss at 4–6 GHz is 2.4 dB typical (datasheet at 3.3 V). Proposed 1.25 dB remains unverified at 5.8 GHz."
+      "note": "attenuation_db: Effective TOTAL path loss, including insertion loss, not the digital command. 10/27 dB cases: 3 dB less because of the PLL split and 3 dB less because of the fixed attenuator after the PA. Programmable span 0–31.75 dB; insertion loss at 4–6 GHz is 2.4 dB typical (datasheet at 3.3 V). Proposed 1.25 dB remains unverified at 5.8 GHz."
     },
     {
       "type": "AmplifierBlock",
@@ -190,11 +190,36 @@
       }
     },
     {
+      "type": "AttenuatorBlock",
+      "id": "tx_output_attenuator",
+      "name": "TX Output Atten.",
+      "pos": [
+        643,
+        33
+      ],
+      "mirrored": false,
+      "params": {
+        "attenuation_db": 3.3
+      },
+      "part_number": "22 / 300 / 300 ohm, 0402",
+      "parameter_metadata": {
+        "attenuation_db": {
+          "tolerance": {
+            "minus": 0.3,
+            "plus": 0.3,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          }
+        }
+      },
+      "note": "Fixed resistor attenuator after the PA (R11, R12, R13 on the VGA page). It improves the PA output return loss at 5.8 GHz from about 3 dB to more than 9 dB. Bypass: R11 = 0 ohm, R12 and R13 not fitted."
+    },
+    {
       "type": "CouplerBlock",
       "id": "tx_coupler",
       "name": "TX Coupler",
       "pos": [
-        643,
+        788,
         33
       ],
       "mirrored": false,
@@ -218,7 +243,7 @@
       "id": "tx_antenna",
       "name": "TX Ant.",
       "pos": [
-        788,
+        933,
         33
       ],
       "mirrored": false,
@@ -243,7 +268,7 @@
       "id": "target",
       "name": "Target",
       "pos": [
-        924,
+        1069,
         34
       ],
       "mirrored": false,
@@ -285,7 +310,7 @@
       "id": "rx_antenna",
       "name": "RX Ant.",
       "pos": [
-        931,
+        1076,
         347
       ],
       "mirrored": true,
@@ -618,27 +643,28 @@
       "parameter_metadata": {}
     },
     {
-      "type": "AttenuatorBlock",
+      "type": "IsolationBlock",
       "id": "tx_rx_leakage",
-      "name": "TX-RX Leakage",
+      "name": "TX-RX Isolation",
       "pos": [
-        720,
+        790,
         190
       ],
       "mirrored": false,
       "params": {
-        "attenuation_db": 25.0
-      }
+        "isolation_db": 35.0
+      },
+      "note": "isolation_db: Estimate, not measured or simulated. TX antenna connector to nearest RX antenna connector, both antenna gains included (minus S21). Expected 30-45 dB; check the design down to 25 dB, layout goal 40 dB."
     },
     {
       "type": "SumBlock",
       "id": "rx_sum",
       "name": "RX Sum",
       "pos": [
-        930,
-        210
+        946,
+        330
       ],
-      "mirrored": false,
+      "mirrored": true,
       "params": {
         "add_enabled": true
       }
@@ -672,6 +698,12 @@
     {
       "src_block": "tx_pa",
       "src_port": "rf_out",
+      "dst_block": "tx_output_attenuator",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "tx_output_attenuator",
+      "src_port": "rf_out",
       "dst_block": "tx_coupler",
       "dst_port": "rf_in"
     },
@@ -694,7 +726,7 @@
       "dst_port": "rf_in"
     },
     {
-      "src_block": "rx_antenna",
+      "src_block": "rx_sum",
       "src_port": "rf_out",
       "dst_block": "rx_lna",
       "dst_port": "rf_in"
@@ -792,12 +824,12 @@
     {
       "src_block": "target",
       "src_port": "rx_out",
-      "dst_block": "rx_sum",
+      "dst_block": "rx_antenna",
       "dst_port": "rf_in"
     },
     {
-      "src_block": "tx_antenna",
-      "src_port": "rf_out",
+      "src_block": "tx_coupler",
+      "src_port": "through",
       "dst_block": "tx_rx_leakage",
       "dst_port": "rf_in"
     },
@@ -808,9 +840,9 @@
       "dst_port": "add_in"
     },
     {
-      "src_block": "rx_sum",
+      "src_block": "rx_antenna",
       "src_port": "rf_out",
-      "dst_block": "rx_antenna",
+      "dst_block": "rx_sum",
       "dst_port": "rf_in"
     }
   ]

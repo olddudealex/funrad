@@ -15,6 +15,11 @@ _PORT_COLORS = {
     "coupled": (255, 130, 100),
 }
 
+# Stage operating-limit violation highlight
+_LIMIT_FAIL_TITLE = (200, 70, 30)
+_LIMIT_FAIL_TITLE_HOVER = (230, 95, 45)
+_LIMIT_FAIL_PORT = (255, 90, 60)
+
 
 class NodeEditor:
     """
@@ -38,6 +43,11 @@ class NodeEditor:
         # Reverse: DPG attribute id → (block_id, port_name)
         self._attr_to_port: dict[int, tuple[str, str]] = {}
         self._selected_block_id: str | None = None
+        # (block_id, port_name) → DPG text id of the port label
+        self._port_to_text: dict[tuple[str, str], int] = {}
+        # block_id → set of port names currently violating a stage limit
+        self._limit_failures: dict[str, set[str]] = {}
+        self._fail_theme: int | str = 0
 
     # ------------------------------------------------------------------
     # Build
@@ -58,6 +68,36 @@ class NodeEditor:
             dpg.add_mouse_click_handler(button=0, callback=self._on_mouse_click)
             dpg.add_key_release_handler(key=dpg.mvKey_Delete,
                                         callback=self._on_delete_key)
+
+        # Title bar for blocks with a stage-limit violation.  TitleBarSelected
+        # is left at the default so the selected block still reads as selected.
+        with dpg.theme() as self._fail_theme:
+            with dpg.theme_component(dpg.mvAll):
+                dpg.add_theme_color(dpg.mvNodeCol_TitleBar, _LIMIT_FAIL_TITLE,
+                                    category=dpg.mvThemeCat_Nodes)
+                dpg.add_theme_color(dpg.mvNodeCol_TitleBarHovered, _LIMIT_FAIL_TITLE_HOVER,
+                                    category=dpg.mvThemeCat_Nodes)
+
+    # ------------------------------------------------------------------
+    # Stage-limit highlighting
+    # ------------------------------------------------------------------
+
+    def mark_limit_failures(self, failures: dict[str, set[str]]):
+        """Highlight blocks (title bar) and ports (label) that violate a stage limit."""
+        self._limit_failures = {bid: set(ports) for bid, ports in failures.items()}
+        for block in self._graph.blocks.values():
+            self._apply_limit_marking(block)
+
+    def _apply_limit_marking(self, block: Block):
+        failed_ports = self._limit_failures.get(block.block_id, set())
+        if block.node_id and dpg.does_item_exist(block.node_id):
+            dpg.bind_item_theme(block.node_id, self._fail_theme if failed_ports else 0)
+        for port in block.ports:
+            text_id = self._port_to_text.get((block.block_id, port.name))
+            if text_id and dpg.does_item_exist(text_id):
+                color = (_LIMIT_FAIL_PORT if port.name in failed_ports
+                         else _PORT_COLORS.get(port.port_type, (200, 200, 200)))
+                dpg.configure_item(text_id, color=color)
 
     # ------------------------------------------------------------------
     # Drawing blocks
@@ -83,11 +123,13 @@ class NodeEditor:
                     attribute_type=attr_type,
                     shape=dpg.mvNode_PinShape_CircleFilled,
                 ) as attr_id:
-                    dpg.add_text(port.name, color=color)
+                    text_id = dpg.add_text(port.name, color=color)
                     port.dpg_attr_id = attr_id
                     key = (block.block_id, port.name)
                     self._port_to_attr[key] = attr_id
                     self._attr_to_port[attr_id] = key
+                    self._port_to_text[key] = text_id
+        self._apply_limit_marking(block)
 
     def draw_all_blocks(self):
         for block in self._graph.blocks.values():
@@ -113,6 +155,7 @@ class NodeEditor:
         self._node_to_block.clear()
         self._port_to_attr.clear()
         self._attr_to_port.clear()
+        self._port_to_text.clear()
         self._selected_block_id = None
         self.draw_all_blocks()
         self.draw_all_connections()
@@ -152,6 +195,8 @@ class NodeEditor:
         for k in dead_attrs:
             pk = self._attr_to_port.pop(k)
             self._port_to_attr.pop(pk, None)
+            self._port_to_text.pop(pk, None)
+        self._limit_failures.pop(bid, None)
         self._selected_block_id = None
         self._on_selected(None)
         self._on_changed()
@@ -173,6 +218,7 @@ class NodeEditor:
         for k in dead:
             pk = self._attr_to_port.pop(k)
             self._port_to_attr.pop(pk, None)
+            self._port_to_text.pop(pk, None)
         self.draw_block(block)
         for conn in related:
             self.draw_connection(conn)

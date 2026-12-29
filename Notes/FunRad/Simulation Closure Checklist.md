@@ -102,6 +102,6 @@ KiCad floorplanning can start before this checklist is complete. Detailed schema
 - [x] Use the RF Architecture diagram's supply colors. THS4551: 5 V rail; user-approved provisional 2.5 V output common mode and 1 kohm differential load.
 - [ ] Resolve GALI-84+ 5 V diagram rail against its specified 100 mA device bias voltage and feed circuit.
 - [ ] Qualify QPA9127 compression at 5.8 GHz; 17 dBm remains the architecture's provisional screen.
-- [ ] Calibrate PE43711 total loss versus command at 5.8 GHz. Saved 13/30 dB cases include insertion loss; proposed 1.25 dB differs from current datasheet high-band data.
+- [ ] Calibrate PE43711 total loss versus command at 5.8 GHz. Saved 10/27 dB cases include insertion loss; proposed 1.25 dB differs from current datasheet high-band data.
 
 Signal screening is implemented; hardware closure remains open where datasheet conditions, actual bias, matching, common mode or loading are not confirmed.

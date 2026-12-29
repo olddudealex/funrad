@@ -150,7 +150,7 @@ class ConfigurationSession:
         merged_blocks: list[dict[str, Any]] = []
         structural_keys = (
             "type", "id", "name", "pos", "mirrored", "part_number", "role",
-            "parameter_metadata", "level_limits", "note", "source",
+            "parameter_metadata", "level_limits", "note", "source", "budget_plot",
         )
         for graph_block in graph_document.get("blocks", []):
             source_block = existing.get(graph_block["id"])
@@ -161,7 +161,7 @@ class ConfigurationSession:
             for key in structural_keys:
                 if key in graph_block:
                     merged[key] = deepcopy(graph_block[key])
-                elif key in {"part_number", "role", "parameter_metadata", "level_limits", "note", "source"}:
+                elif key in {"part_number", "role", "parameter_metadata", "level_limits", "note", "source", "budget_plot"}:
                     merged.pop(key, None)
             if self.active_scenario_id is None:
                 merged["params"] = deepcopy(graph_block["params"])

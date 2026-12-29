@@ -23,9 +23,17 @@ async function finish(){
  assert.equal(d.querySelectorAll('.equation mjx-container[jax="SVG"]').length,16);
  assert.equal(d.querySelectorAll('[data-mjx-error],mjx-merror').length,0);
  assert.equal(d.getElementById('failure').hidden,true);
- assert.equal(w.adcState.beforeClips,w.reportState.p.n);assert.equal(w.adcState.afterClips,0);
+ // Saved isolation: no overload, with or without the correction.
+ assert.equal(w.adcState.beforeClips,0);assert.equal(w.adcState.afterClips,0);
  assert(Math.abs(w.reportState.m.a[0]-w.simulatorSnapshot.leakage_v)<1e-9);
- assert(Math.abs(w.adcState.digitized[0]-4.0955)<1e-9);
+ assert(Math.abs(w.adcState.digitized[0]-w.simulatorSnapshot.leakage_v)<.002);
+ // Poor isolation must reproduce the ADC overload; +20 dB isolation is 10 times less voltage.
+ d.querySelector('[data-preset="overload"]').click();await w.reportReady;
+ assert.equal(w.adcState.beforeClips,w.reportState.p.n);assert(Math.abs(w.adcState.digitized[0]-4.0955)<1e-9);
+ assert(Math.abs(w.reportState.m.a[0]/w.simulatorSnapshot.leakage_v-10)<1e-9);
+ // A quantized DAC cannot correct beyond its span.
+ d.getElementById('injection').click();await w.reportReady;assert(w.reportState.m.correction[0]<5);assert.equal(w.adcState.afterClips,0);
+ d.querySelector('[data-preset="dc"]').click();await w.reportReady;assert.equal(w.reportState.p.iso,w.simulatorSnapshot.leakage_loss_db);
  // The OFF state must restore the uncancelled waveform and exclude DAC noise.
  d.getElementById('dacnoise').click();await w.reportReady;
  d.getElementById('injection').click();await w.reportReady;
@@ -103,6 +111,11 @@ async function finish(){
  assert.equal(w.rangeSweepState.length,50);
  assert(w.rangeSweepState.every(r=>r.peaks.every(Number.isFinite)));
  const selected=w.rangeSweepState.find(r=>r.range===w.combinedState.range);assert.deepEqual(selected.peaks,w.combinedState.peaks);
+ const targetPower=w.reportState.m.at.reduce((a,v)=>a+v*v,0);
+ d.getElementById('tonePlot-rcs').value='-20';d.getElementById('tonePlot-rcs').dispatchEvent(new w.Event('input'));await w.reportReady;
+ assert.equal(d.getElementById('combinedPlot-rcs').value,'-20');assert.equal(d.getElementById('rangeErrorPlot-rcs').value,'-20');
+ assert(Math.abs(w.reportState.m.at.reduce((a,v)=>a+v*v,0)/targetPower-.01)<1e-10);
+ d.getElementById('rcs').value='0';d.getElementById('rcs').dispatchEvent(new w.Event('input'));await w.reportReady;
  const levels=d.getElementById('combinedPlot-live').data[0].y.slice();
  d.getElementById('combinedPlot-yscale').value='linear';d.getElementById('combinedPlot-yscale').dispatchEvent(new w.Event('input'));await w.reportReady;
  d.getElementById('combinedPlot-live').data[0].y.forEach((v,i)=>{if(levels[i]>-240)assert(Math.abs(v/10**(levels[i]/20)-1)<1e-10);});
@@ -113,9 +126,9 @@ async function finish(){
  d.getElementById(id).value=value;d.getElementById(id).dispatchEvent(new w.Event('input'));await w.reportReady;
  assert(w.combinedState.peaks.every(Number.isFinite));
  }
- d.getElementById('cxDac').value='0';d.getElementById('cxIso').value='0';d.getElementById('cxIso').dispatchEvent(new w.Event('input'));await w.reportReady;
+ d.getElementById('cxDac').value='0';d.getElementById('cxIso').value='15';d.getElementById('cxIso').dispatchEvent(new w.Event('input'));await w.reportReady;
  assert(w.combinedState.clips>0);assert(w.combinedState.calClips>0);
- for(const [id,value] of [['cxAmp','0'],['cxPhase','0'],['cxNoise','0'],['cxDac','1'],['cxIso','0'],['combinedPlot-yscale','db']])d.getElementById(id).value=value;
+ for(const [id,value] of [['cxAmp','0'],['cxPhase','0'],['cxNoise','0'],['cxDac','1'],['cxIso','35'],['combinedPlot-yscale','db']])d.getElementById(id).value=value;
  d.getElementById('cxIso').dispatchEvent(new w.Event('input'));await w.reportReady;
  if(process.argv.includes('--previews')){
   d.querySelector('[data-preset="dc"]').click();await w.reportReady;

@@ -16,8 +16,11 @@ class PropertyPanel:
                  on_promote_overrides: Callable[[str], None],
                  on_tolerances: Callable[[str, dict], None] | None = None,
                  on_limits: Callable[[str, dict], None] | None = None,
-                 on_identity: Callable[[str, dict], None] | None = None):
+                 on_identity: Callable[[str, dict], None] | None = None,
+                 on_budget_plot: Callable[[str, str], None] | None = None):
         self._on_identity = on_identity
+        self._on_budget_plot = on_budget_plot
+        self._budget_choices: dict[str, str] = {}
         self._identity_tags = {}
         self._on_limits = on_limits
         self._limit_tags = {}
@@ -42,7 +45,10 @@ class PropertyPanel:
 
     def show_block(self, block: Block | None, signal=None,
                    override_keys: set[str] | None = None,
-                   base_params: dict | None = None, level_checks: list | None = None):
+                   base_params: dict | None = None, level_checks: list | None = None,
+                   budget_plots: list[str] | None = None, auto_plot: str | None = None):
+        """budget_plots: configured plot names; auto_plot: where Auto puts this
+        block (None if it has no output to plot)."""
         self._block = block
         override_keys = override_keys or set()
         base_params = base_params or {}
@@ -67,6 +73,8 @@ class PropertyPanel:
                 editor = add_wrapped_input if key == 'note' else dpg.add_input_text
                 self._identity_tags[key] = editor(label='##identity_'+key, default_value=value or '', width=-1)
             dpg.add_button(label='Apply block identity', callback=self._apply_identity)
+            if budget_plots is not None:
+                self._add_budget_plot_combo(block, budget_plots, auto_plot)
             if override_keys:
                 dpg.add_text("* Active scenario override", color=(255, 195, 80), wrap=0)
             for check in level_checks or []:
@@ -208,6 +216,53 @@ class PropertyPanel:
                 pass
         if changes:
             self._on_apply(self._block.block_id, changes)
+
+    _NEW_PLOT = "New plot…"
+
+    def _add_budget_plot_combo(self, block: Block, plots: list[str], auto_plot: str | None):
+        from budget_plots import HIDDEN
+        auto_label = f"Auto (→ {auto_plot})" if auto_plot else "Auto (no output to plot)"
+        self._budget_choices = {auto_label: ""}
+        self._budget_choices.update({name: name for name in plots})
+        self._budget_choices[HIDDEN] = HIDDEN
+        self._budget_choices[self._NEW_PLOT] = self._NEW_PLOT
+        current = next((label for label, value in self._budget_choices.items()
+                        if value == block.budget_plot), auto_label)
+        with dpg.group(horizontal=True):
+            dpg.add_text("Budget plot")
+            dpg.add_combo(items=list(self._budget_choices), default_value=current,
+                          width=-1, callback=self._budget_plot_selected)
+
+    def _budget_plot_selected(self, sender, label):
+        if self._block is None or self._on_budget_plot is None:
+            return
+        value = self._budget_choices.get(label, "")
+        if value == self._NEW_PLOT:
+            self._ask_new_plot_name(sender)
+            return
+        self._on_budget_plot(self._block.block_id, value)
+
+    def _ask_new_plot_name(self, combo):
+        block_id = self._block.block_id
+        previous = next((label for label, value in self._budget_choices.items()
+                         if value == self._block.budget_plot), next(iter(self._budget_choices)))
+        dpg.set_value(combo, previous)   # until the new plot actually exists
+        if dpg.does_item_exist("_new_budget_plot"):
+            dpg.delete_item("_new_budget_plot")
+        with dpg.window(tag="_new_budget_plot", label="New budget plot", modal=True,
+                        width=420, height=120, no_resize=True):
+            name = dpg.add_input_text(label="Name", width=-60, on_enter=True,
+                                      callback=lambda: create())
+            def create():
+                text = dpg.get_value(name).strip()
+                dpg.delete_item("_new_budget_plot")
+                if text:
+                    self._on_budget_plot(block_id, text)
+            with dpg.group(horizontal=True):
+                dpg.add_button(label="Create and assign", callback=lambda: create())
+                dpg.add_button(label="Cancel",
+                               callback=lambda: dpg.delete_item("_new_budget_plot"))
+            dpg.focus_item(name)
 
     def _apply_identity(self):
         if self._block is not None and self._on_identity:

@@ -4,7 +4,7 @@ The Obsidian specification and this note are authoritative for engineering decis
 
 ## Current reference cases
 
-The current saved cases are retained: 1 m / 0 dBsm / 30 dB TX attenuation; 1 m / −10 dBsm / 30 dB; 45 m / 0 dBsm / 13 dB; 85 m / +10 dBsm / 13 dB. The attenuation is 3 dB lower than before, because the divider for the PLL now takes 3 dB. They replace the old 150 m examples. These are analysis cases, not probability-of-detection guarantees.
+The current saved cases are retained: 1 m / 0 dBsm / 27 dB TX attenuation; 1 m / −10 dBsm / 27 dB; 45 m / 0 dBsm / 10 dB; 85 m / +10 dBsm / 10 dB. The attenuation is 6 dB lower than at first: 3 dB because of the divider for the PLL, and 3 dB because of the fixed 3.3 dB attenuator after the PA. They replace the old 150 m examples. These are analysis cases, not probability-of-detection guarantees.
 
 ## Provisional tolerance inputs
 
@@ -15,6 +15,7 @@ All deviations below are engineering assumptions authorized for analysis. None i
 | Source splitter insertion loss | 0.1 | 0.1 | dB |
 | TX attenuation | 0.5 | 0.5 | dB |
 | TX PA gain | 1.0 | 1.0 | dB |
+| TX fixed attenuator after the PA | 0.3 | 0.3 | dB |
 | TX coupler through loss | 0.2 | 0.2 | dB |
 | TX antenna gain | 1.0 | 1.0 | dB |
 | RX antenna gain | 1.0 | 1.0 | dB |
@@ -105,7 +106,7 @@ Only operating signal bounds are configured. Absolute maximum/damage ratings are
 | ADL5380 I/Q output | max 1 V differential peak | Same datasheet, 2 Vpp differential swing into 200 ohm; conditional on actual loading/common mode |
 | THS4551 I/Q output | max 4.54 V differential peak | [5 V output swing table](https://www.ti.com/lit/ds/symlink/ths4551.pdf): 0.23 V headroom per output at 25 C. With VOCM 2.5 V, differential peak = 2*min(2.5-0.23,5-0.23-2.5). Load and common mode provisional; this is a static swing screen, not a distortion guarantee |
 
-The saved TX attenuation values 13/30 dB continue to mean **effective total path loss**, including insertion loss. The PE43711 programmable range is 0-31.75 dB in 0.25 dB mode. Adding 1.25 dB insertion loss explains 33 dB total; however the current datasheet specifies 2.4 dB typical (2.8 dB maximum) in the 4-6 GHz band at its 3.3 V test condition. Neither the digital command nor a verified 5.8 GHz insertion loss is inferred from the saved total. They need separate calibration before mapping simulator values into register settings. Insertion loss is not added a second time.
+The saved TX attenuation values 10/27 dB continue to mean **effective total path loss**, including insertion loss. The PE43711 programmable range is 0-31.75 dB in 0.25 dB mode. Adding 1.25 dB insertion loss explains the maximum of 33 dB total; however the current datasheet specifies 2.4 dB typical (2.8 dB maximum) in the 4-6 GHz band at its 3.3 V test condition. Neither the digital command nor a verified 5.8 GHz insertion loss is inferred from the saved total. They need separate calibration before mapping simulator values into register settings. Insertion loss is not added a second time.
 
 A passing signal-level check means the selected screen passes. Typical compression data and assumed load conditions remain conditional; a green check does not qualify supply bias, distortion, common mode, filters, leakage or hardware. GALI supply/bias is explicitly open. Passive stages and the TBD ADC have no invented manufacturer ratings; the ADC full-scale and signal threshold remain editable model requirements. Stage violations invalidate detection at the evaluated operating point but do not clamp the analytical signal or destroy the tolerance corridor.
 
@@ -121,6 +122,21 @@ Chirp duration is sweep duration; optional inter-chirp idle defaults to zero. Th
 
 ## TX-to-RX leakage experiment (2026-10-11)
 
-The current working design now includes TX antenna → TX-RX Leakage (25 dB loss) → RX Sum add_in, alongside Target → RX Sum rf_in → RX antenna. The RX Sum Include added signal switch disables the added path for comparison without deleting its connections. Coupling is applied before the RX antenna gain; it is a hypothetical zero-delay path, not a measured antenna isolation value.
+> [!warning] Corrected on 2026-12-29
+> The first version applied 25 dB between the two antennas and then added both antenna gains (+12 dB each). That was only 1 dB between the antenna connectors, so RX looked heavily saturated. It also raised the receiver noise by about 10 dB.
+
+The leakage path is now TX coupler output → TX-RX Isolation (35 dB) → RX Sum add_in, alongside Target → RX antenna → RX Sum rf_in → RX LNA. The isolation is what a VNA would measure between the two antenna connectors (minus S21), with both antenna gains already included. The RX Sum "Include added signal" switch disables the leakage for comparison. It is a zero-delay path.
+
+The 35 dB is an estimate, not a measurement or an EM simulation. Expected: 30–45 dB; layout goal: 40 dB.
+
+| Isolation, connector to connector | LNA input | ADC peak (limit 4.096 V) | Result at full TX power |
+| ---: | ---: | ---: | --- |
+| 20 dB | −19.4 dBm | 4.12 V | FDA and ADC overload |
+| 25 dB | −24.4 dBm | 2.32 V | OK, 57% of the ADC range |
+| 30 dB | −29.4 dBm | 1.30 V | OK, 32% |
+| **35 dB** | −34.4 dBm | 0.73 V | OK, 18% |
+| 40 dB | −39.4 dBm | 0.41 V | OK, 10% |
+
+This is the far-target scenario (+0.6 dBm at the TX connector). The limit is about 20.5 dB. The close-target scenario transmits 17 dB less. The correction raised the SNR by about 10 dB. It is now 33.6 dB for the far target and 81.5 dB for the close target.
 
 The complex waveforms add coherently and zero-delay leakage mixes to DC. The ADC waveform and Range FFT show the resulting signal, including ADC clipping. Stage limits use combined levels; target SNR and ADC sensitivity continue to use the desired rf_in component. Analytical corner reports use phase-averaged signal powers and independently summed noise; they do not predict analog distortion, leakage phase-noise skirts, DC cancellation or sidelobe-limited target detection.

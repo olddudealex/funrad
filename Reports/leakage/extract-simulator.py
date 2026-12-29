@@ -1,6 +1,7 @@
 """Read the saved configuration and run its waveform engine; never edit it."""
 from pathlib import Path
 import sys, copy, json, hashlib
+from datetime import date
 import numpy as np
 
 root=Path(__file__).resolve().parents[2]
@@ -18,7 +19,7 @@ for mode in ['leakage','target','combined']:
     if mode=='leakage':
         # Diagnostic reroute: same leakage path, with the target contribution excluded.
         for c in doc['connections']:
-            if c['dst_block']=='rx_antenna':c.update(src_block='tx_rx_leakage',src_port='rf_out')
+            if c['dst_block']=='rx_lna':c.update(src_block='tx_rx_leakage',src_port='rf_out')
     if mode=='target':
         next(b for b in doc['blocks'] if b['id']=='rx_sum')['params']['add_enabled']=False
     graph=NodeGraph();graph.from_dict(doc);graph.run(strict=True)
@@ -38,17 +39,17 @@ for mode in ['leakage','target','combined']:
         'adc_i_max_v':float(np.max(adc.samples[aa:bb].real)),
     }
     if mode=='leakage':
-        results[mode]['path_dbm']={bid:float(next(iter(graph.get_last_signal(bid).values())).power_dbm) for bid in ['tx_antenna','tx_rx_leakage','rx_antenna','rx_lna','iq_demodulator']}
+        results[mode]['path_dbm']={bid:float(next(iter(graph.get_last_signal(bid).values())).power_dbm) for bid in ['tx_coupler','tx_rx_leakage','rx_lna','iq_demodulator']}
 snapshot={
     'source':'Simulation/configs/FunRad.RevA.toyradar',
-    'captured_date':'2026-10-25','engine_version':ENGINE_VERSION,
+    'captured_date':date.today().isoformat(),'engine_version':ENGINE_VERSION,
     'configuration_sha256':configuration_hash(document),
-    'waveform_source_sha256':{name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in ['Simulation/blocks/rx_path.py','Simulation/blocks/tx_path.py','Simulation/blocks/summing.py']},
+    'waveform_source_sha256':{name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in ['Simulation/blocks/rx_path.py','Simulation/blocks/tx_path.py','Simulation/blocks/passive.py','Simulation/blocks/summing.py']},
     'configured':params,'results':results,
     'leakage_v':results['leakage']['settled_complex_magnitude_v'],
     'target_v':results['target']['settled_complex_magnitude_v'],
     'target_range_m':params['target']['distance_m'],
-    'leakage_loss_db':params['tx_rx_leakage']['attenuation_db'],
+    'leakage_loss_db':params['tx_rx_leakage']['isolation_db'],
     'adc_peak_v':params['adc']['full_scale_pm_v'],'adc_bits':params['adc']['bits'],
     'sample_rate_hz':params['adc']['sample_rate_mhz']*1e6,
     'chirp_bandwidth_hz':params['pll_vco']['bandwidth_mhz']*1e6,

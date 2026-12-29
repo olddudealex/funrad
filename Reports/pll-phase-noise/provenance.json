@@ -8,5 +8,7 @@
     "offset Hz",
     "SSB dBc/Hz"
   ],
-  "project": "Frontend/ti/fun_rad_pll.sim"
+  "project": "Frontend/ti/fun_rad_pll.sim",
+  "source_sha256": "a32b1ebf06c898d39ff8391ff5e4c4521dcaa55554bd9c8096d44520261f32a5",
+  "input_revision_note": "User replaced the total-noise export after preparing oscillator/VCO datasheet trace inputs; report refreshed 2026-11-08."
 }

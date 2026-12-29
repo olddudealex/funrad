@@ -3283,7 +3283,18 @@
 			(xy 101.6 38.1)
 			(xy 107.95 38.1)
 		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "9ba00c9e-fb5d-409b-a688-3504c6293e64")
+	)
+	(wire
+		(pts
+			(xy 120.65 36.83)
+			(xy 130.81 36.83)
+		)
+		(uuid "7b4a9f96-7de2-4a0e-8781-9d8bdc0eef32")
 	)
 	(sheet
 		(at 88.9 137.16)
@@ -3555,38 +3566,92 @@
 		)
 		(pin "PLL_TRIG1" bidirectional
 			(at 66.04 25.4 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "3bbfba43-7671-4540-bc87-465dba4f3d56")
 		)
 		(pin "PLL_TRIG2" bidirectional
 			(at 66.04 27.94 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "82d52b45-d273-4bea-8bba-8dadf551afb7")
 		)
 		(pin "PLL_MOD" bidirectional
 			(at 66.04 30.48 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "ed57ae85-f458-49fe-b6fd-d3b12f2aed36")
 		)
 		(pin "PLL_CE" input
 			(at 66.04 35.56 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "f95cc867-893d-453f-956c-d3cdaa6df342")
 		)
 		(pin "PLL_CLK" input
 			(at 66.04 38.1 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "e9954e5a-d22b-43e9-8fe0-2ef14cd910a0")
 		)
 		(pin "PLL_DATA" input
 			(at 66.04 40.64 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "1692411c-ea6a-4120-b441-e92dae3a1fd3")
 		)
 		(pin "PLL_LE" input
 			(at 66.04 43.18 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "48b98135-bd7a-4c5e-848f-a5ab5008d464")
 		)
 		(pin "VCO_RF" output
 			(at 101.6 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
 			(uuid "4deab14e-cd4d-407d-b62f-3d88051967a2")
 		)
 		(pin "PLL_MUXOUT" bidirectional
 			(at 66.04 33.02 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "d4c09c0b-7f4a-4556-9026-1a5c8121ef38")
 		)
 		(instances
@@ -3634,6 +3699,30 @@
 				)
 				(justify left top)
 			)
+		)
+		(pin "ATT_CLK" input
+			(at 130.81 25.4 180)
+			(uuid "66e67cc1-2351-441c-865a-baa5afe1625c")
+		)
+		(pin "ATT_DATA" input
+			(at 130.81 27.94 180)
+			(uuid "fca4760b-ae99-4c33-afb3-c779d41c2abe")
+		)
+		(pin "ATT_LE" input
+			(at 130.81 30.48 180)
+			(uuid "dd81b563-4a0b-479b-8445-edba604af828")
+		)
+		(pin "PA_SHDN" input
+			(at 130.81 33.02 180)
+			(uuid "32a29a99-feaf-4fe1-a169-1ae766d71ad7")
+		)
+		(pin "TX_IN" input
+			(at 130.81 36.83 180)
+			(uuid "01a4bde7-a7e3-4af1-a09d-289377bceeb1")
+		)
+		(pin "PA_OUT" output
+			(at 171.45 36.83 0)
+			(uuid "b74b45f6-53f0-4af7-b7f9-963db2d90f42")
 		)
 		(instances
 			(project "Frontend"

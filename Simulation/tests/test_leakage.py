@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from blocks import SumBlock, MixerBlock, ADCBlock, RangeFFTBlock
+from blocks import SumBlock, IsolationBlock, MixerBlock, ADCBlock, RangeFFTBlock
 from config import load_configuration, validate_configuration
 from graph.node_graph import NodeGraph
 from physics.signal import SignalState, SignalKind, power_to_amplitude
@@ -57,20 +57,46 @@ class LeakageTests(unittest.TestCase):
         self.assertAlmostEqual(float(plot.y.max()), 20*math.log10(2.), places=6)
         self.assertAlmostEqual(float(signal_freq_plot(signal).y.max()), 20*math.log10(2.), places=6)
 
-    def test_saved_topology_and_target_metrics(self):
+    def test_isolation_couples_signal_and_tx_noise_only(self):
+        block = IsolationBlock()
+        block.params['isolation_db'] = 35.
+        samples = np.full(64, power_to_amplitude(1.), dtype=np.complex64)
+        out = block.process(dict(rf_in=SignalState(power_dbm=1., noise_floor_dbm=-72., samples=samples)))['rf_out']
+        self.assertAlmostEqual(out.power_dbm, -34.)
+        np.testing.assert_allclose(np.abs(out.samples), power_to_amplitude(-34.), rtol=1e-5)
+        # No second kT0B: the RX antenna block already provides the connector's thermal noise.
+        self.assertAlmostEqual(out.noise_floor_dbm, -107.)
+
+    def _document(self, isolation_db=None):
         document, _ = load_configuration(Path(__file__).resolve().parents[1]/'configs/FunRad.RevA.toyradar')
+        if isolation_db is not None:
+            next(b for b in document['blocks'] if b['id']=='tx_rx_leakage')['params']['isolation_db'] = isolation_db
+        return document
+
+    def test_saved_topology_is_connector_to_connector(self):
+        document = self._document()
         validate_configuration(document)
         leakage = next(b for b in document['blocks'] if b['id']=='tx_rx_leakage')
-        self.assertEqual(leakage['params']['attenuation_db'], 25.)
+        self.assertEqual(leakage['type'], 'IsolationBlock')
+        self.assertEqual(leakage['params']['isolation_db'], 35.)
         active = evaluate(document)
+        by_id = {row['block_id']:row for row in active['budget']}
+        # Antenna gains must not add to the leakage: LNA input = TX connector - isolation.
+        self.assertAlmostEqual(by_id['rx_sum']['signal_level'], by_id['tx_coupler']['signal_level']-35., places=1)
+        self.assertGreater(by_id['rx_sum']['signal_level'], by_id['target']['signal_level']+40.)
         bypass_document = copy.deepcopy(document)
         next(b for b in bypass_document['blocks'] if b['id']=='rx_sum')['params']['add_enabled'] = False
         bypass = evaluate(bypass_document)
+        # Leaked TX noise costs a little SNR, far below 1 dB at 35 dB isolation.
         self.assertLess(active['metrics']['snr_db'], bypass['metrics']['snr_db'])
+        self.assertLess(bypass['metrics']['snr_db']-active['metrics']['snr_db'], .1)
+        self.assertFalse(any(c['status']=='above maximum' for c in active['level_checks']))
+
+    def test_poor_isolation_overloads_the_adc(self):
+        document = self._document(15.)
+        active = evaluate(document)
         self.assertFalse(active['metrics']['detectable'])
         self.assertTrue(any(c['status']=='above maximum' for c in active['level_checks']))
-        by_id = {row['block_id']:row for row in active['budget']}
-        self.assertGreater(by_id['rx_sum']['signal_level'], by_id['target']['signal_level']+40.)
         graph = NodeGraph(); graph.from_dict(document); graph.run(strict=True)
         adc = graph.blocks['adc']; output = graph.get_last_signal('adc')['I_out']
         plot = adc.get_plot_data(output)

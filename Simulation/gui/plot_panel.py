@@ -19,6 +19,21 @@ def _extract_unit(axis_label: str) -> str:
 class PlotPanel:
     """Bottom strip: native DPG tabbed plots for the selected block."""
 
+    # Budget plot width allowance: y axis + legend margin, and gap per x label.
+    _AXIS_PX = 90
+    _LABEL_GAP_PX = 28
+
+    def _budget_plot_width_needed(self, entries: list[dict]) -> int:
+        """Pixels a budget plot needs so its x-axis labels don't overlap."""
+        def text_w(text: str) -> float:
+            try:
+                return dpg.get_text_size(text)[0]
+            except Exception:
+                return 8.0 * len(text)
+        widest = max((text_w(e["label"]) for e in entries), default=0.0)
+        # Ticks are evenly spaced, so the widest label sets the pitch.
+        return int(self._AXIS_PX + len(entries) * (widest + self._LABEL_GAP_PX))
+
     def __init__(self, get_budget_fn: Callable[[], list] | None = None,
                  get_adc_half_bw_fn: Callable[[], float] | None = None):
         self._parent_tag: int | str = 0
@@ -48,14 +63,8 @@ class PlotPanel:
         # Tab memory: block_id → last tab label
         self._last_tab: dict[str, str] = {}
 
-        # Budget hover state — RF plot (dBm)
-        self._budget_rf_entries: list[dict] = []
-        self._budget_rf_plot_tag: int | str = 0
-        self._budget_rf_annot_tag: int | str = 0
-        # Budget hover state — IF plot (dBV)
-        self._budget_if_entries: list[dict] = []
-        self._budget_if_plot_tag: int | str = 0
-        self._budget_if_annot_tag: int | str = 0
+        # Budget hover state: one (entries, plot_tag, annot_tag, title) per plot
+        self._budget_plots: list[tuple[list[dict], int | str, int | str, str]] = []
 
         # Signal plot hover state — one entry per rendered tab plot
         # Each entry: {tag, annot_tag, x_arr, x_unit, y_unit, series: [(lbl, y_arr)]}
@@ -76,7 +85,7 @@ class PlotPanel:
     def build(self, parent: int | str):
         self._parent_tag = parent          # stable layout container; used for height queries
         self._container_tag = dpg.add_group(parent=parent)
-        with dpg.group(horizontal=True, parent=self._container_tag):
+        with dpg.group(horizontal=True, parent=self._container_tag) as self._controls_tag:
             dpg.add_checkbox(
                 label="Hanning window",
                 default_value=True,
@@ -180,8 +189,7 @@ class PlotPanel:
         if self._budget_mode:
             self._render_budget()
         else:
-            self._budget_rf_entries = []
-            self._budget_if_entries = []
+            self._budget_plots = []
             b = self._queued_block or self._last_block
             s = self._queued_signal or self._last_signal
             self._queued_block = None
@@ -199,16 +207,13 @@ class PlotPanel:
             self._signal_hover_update()
 
     def _budget_hover_update(self):
-        self._budget_hover_one(self._budget_rf_entries,
-                               self._budget_rf_plot_tag,
-                               self._budget_rf_annot_tag)
-        self._budget_hover_one(self._budget_if_entries,
-                               self._budget_if_plot_tag,
-                               self._budget_if_annot_tag)
+        for entries, plot_tag, annot_tag, title in self._budget_plots:
+            self._budget_hover_one(entries, plot_tag, annot_tag, title)
 
     def _budget_hover_one(self, entries: list[dict],
                           plot_tag: int | str,
-                          annot_tag: int | str) -> None:
+                          annot_tag: int | str,
+                          title: str = "") -> None:
         if not entries:
             return
         if not dpg.does_item_exist(annot_tag):
@@ -225,7 +230,7 @@ class PlotPanel:
         noi = e["noise_level"]
         snr = e["snr_db"]
         unit = e["unit"]
-        dom  = e["domain"]
+        dom  = "LO" if e.get("path") == "LO" else e["domain"]
         text = (f"[{dom}] {e['label']}\n"
                 f"Signal: {sig:.1f} {unit}\n"
                 f"Noise:  {noi:.1f} {unit}\n"
@@ -434,12 +439,7 @@ class PlotPanel:
             return
         dpg.delete_item(self._content_tag, children_only=True)
         self._signal_plot_infos = []
-        self._budget_rf_entries = []
-        self._budget_if_entries = []
-        self._budget_rf_plot_tag = 0
-        self._budget_rf_annot_tag = 0
-        self._budget_if_plot_tag = 0
-        self._budget_if_annot_tag = 0
+        self._budget_plots = []
 
         if not self._get_budget_fn:
             dpg.add_text("No budget function configured.",
@@ -452,41 +452,85 @@ class PlotPanel:
                          color=(160, 160, 160), parent=self._content_tag, wrap=0)
             return
 
-        rf_entries = [e for e in budget if e["domain"] == "RF"]
-        if_entries = [e for e in budget if e["domain"] == "IF"]
-        self._budget_rf_entries = rf_entries
-        self._budget_if_entries = if_entries
+        sections = [s for s in budget if s["entries"]]
+        if not sections:
+            dpg.add_text("All blocks are hidden from the budget.",
+                         color=(160, 160, 160), parent=self._content_tag, wrap=0)
+            return
+        gap = 6
+        avail_h = self._content_available_height()
 
-        has_both = bool(rf_entries) and bool(if_entries)
-        # _parent_tag is the layout container whose height is set by the app
-        # (not by its children), so it's reliable even after clearing content.
-        # Subtract the controls row (~35 px) + spacer; split the rest equally.
-        panel_h = dpg.get_item_height(self._parent_tag)
-        ctrl_h  = 40
-        half    = max(200, (panel_h - ctrl_h - 8) // 2) if has_both else -1
+        def add(section, height, parent):
+            unit = section["unit"]
+            y_label = "Power (dBm)" if unit == "dBm" else "Voltage (dBV)" if unit == "dBV" else unit
+            plot_tag, annot_tag = self._render_budget_plot(
+                section["entries"], y_label=y_label, height=height,
+                title=section["title"], parent=parent)
+            self._budget_plots.append((section["entries"], plot_tag, annot_tag, section["title"]))
 
-        if rf_entries:
-            self._budget_rf_plot_tag, self._budget_rf_annot_tag = \
-                self._render_budget_plot(
-                    rf_entries,
-                    y_label="Power (dBm)",
-                    height=half if has_both else -1,
-                )
+        # Pack plots into rows in the configured order: plots share a row while
+        # their x-axis labels fit side by side, a long chain gets a row of its
+        # own.  Column widths follow the label width each plot needs; rows
+        # share the height equally.
+        try:
+            panel_w = dpg.get_item_state(self._parent_tag)["rect_size"][0]
+        except Exception:
+            panel_w = 0
+        panel_w = panel_w or 1200
+        for section in sections:
+            section["_need_px"] = self._budget_plot_width_needed(section["entries"])
+        rows: list[list[dict]] = []
+        for section in sections:
+            row = rows[-1] if rows else None
+            if (row is not None
+                    and sum(s["_need_px"] for s in row) + section["_need_px"] <= panel_w):
+                row.append(section)
+            else:
+                rows.append([section])
 
-        if has_both:
-            dpg.add_spacer(height=4, parent=self._content_tag)
+        # Between rows: spacer + 2 × item spacing + table cell padding ≈ gap + 12.
+        row_h = max(150, (avail_h - (len(rows) - 1) * (gap + 12)) // len(rows))
+        if len(rows) == 1 and len(rows[0]) == 1:
+            row_h = -1
+        for i, row in enumerate(rows):
+            if i:
+                dpg.add_spacer(height=gap, parent=self._content_tag)
+            if len(row) == 1:
+                add(row[0], row_h, self._content_tag)
+                continue
+            with dpg.table(header_row=False, parent=self._content_tag,
+                           policy=dpg.mvTable_SizingStretchProp, pad_outerX=False):
+                for section in row:
+                    dpg.add_table_column(init_width_or_weight=float(section["_need_px"]))
+                with dpg.table_row():
+                    for section in row:
+                        with dpg.table_cell() as cell:
+                            add(section, row_h, cell)
 
-        if if_entries:
-            self._budget_if_plot_tag, self._budget_if_annot_tag = \
-                self._render_budget_plot(
-                    if_entries,
-                    y_label="Voltage (dBV)",
-                    height=half if has_both else -1,
-                )
+    def _content_available_height(self) -> int:
+        """Pixels from the top of the plot area to the bottom of the panel.
+
+        Uses on-screen rects: the panel is a height=-1 child window, so its
+        configured height says nothing about the space it actually occupies.
+        Child windows report no rect_min, but the controls row sits at the
+        panel's top edge (borderless child → no window padding).
+        """
+        try:
+            panel_h = dpg.get_item_state(self._parent_tag)["rect_size"][1]
+            controls_y = dpg.get_item_state(self._controls_tag)["rect_min"][1]
+            content_y = dpg.get_item_state(self._content_tag)["rect_min"][1]
+            avail = int(panel_h - (content_y - controls_y)) - 6
+            if avail > 100:
+                return avail
+        except Exception:
+            pass
+        return max(400, dpg.get_viewport_height() // 2 - 80)
 
     def _render_budget_plot(self, entries: list[dict],
                             y_label: str,
-                            height: int) -> tuple[int | str, int | str]:
+                            height: int,
+                            title: str = "",
+                            parent: int | str | None = None) -> tuple[int | str, int | str]:
         """Render one budget sub-plot; returns (plot_tag, annot_tag)."""
         n      = len(entries)
         xs     = [float(i) for i in range(n)]
@@ -496,7 +540,8 @@ class PlotPanel:
         unit   = entries[0]["unit"]
 
         with dpg.plot(width=-1, height=height,
-                      parent=self._content_tag, label="") as plot_tag:
+                      parent=parent if parent is not None else self._content_tag,
+                      label=title) as plot_tag:
             dpg.add_plot_legend()
             x_ax = dpg.add_plot_axis(dpg.mvXAxis, label="")
             dpg.set_axis_limits(x_ax, -0.5, float(n) - 0.5)

@@ -202,8 +202,84 @@ class NodeGraph:
 
     _BUDGET_PORT_PREF = ("rf_out", "range_out", "I_out", "through")
 
+    def lo_path_block_ids(self) -> set[str]:
+        """Blocks that only serve mixer LO inputs (the LO distribution branch).
+
+        Main path = every block that reaches a sink (Range FFT, or any block
+        without outgoing connections) without passing through an LO-type input.
+        LO path = blocks off the main path that feed an LO input, plus anything
+        hanging off them (e.g. unused LO splitter outputs).  Shared blocks such
+        as the VCO or the TX/LO splitter stay on the main path.
+        """
+        def is_lo_edge(c) -> bool:
+            dst = self.blocks.get(c.dst_block_id)
+            port = dst.get_port(c.dst_port_name) if dst else None
+            return port is not None and port.port_type == "lo"
+
+        has_out = {c.src_block_id for c in self.connections}
+        sinks = {bid for bid, b in self.blocks.items()
+                 if any(p.name == "range_out" for p in b.output_ports())}
+        if not sinks:
+            sinks = {bid for bid in self.blocks if bid not in has_out}
+
+        main = set(sinks)
+        todo = list(sinks)
+        while todo:
+            bid = todo.pop()
+            for c in self.connections:
+                if c.dst_block_id == bid and not is_lo_edge(c) and c.src_block_id not in main:
+                    main.add(c.src_block_id); todo.append(c.src_block_id)
+
+        lo = set()
+        todo = [c.src_block_id for c in self.connections
+                if is_lo_edge(c) and c.src_block_id not in main]
+        while todo:
+            bid = todo.pop()
+            if bid in lo or bid in main:
+                continue
+            lo.add(bid)
+            for c in self.connections:
+                if c.dst_block_id == bid:
+                    todo.append(c.src_block_id)
+                if c.src_block_id == bid and not is_lo_edge(c):
+                    todo.append(c.dst_block_id)
+        return lo
+
+    @staticmethod
+    def _budget_row(block, port: str, sig: SignalState, label: str) -> dict:
+        snr = sig.power_dbm - sig.noise_floor_dbm
+        is_if = math.isfinite(sig.voltage_dbv)
+        headroom = None
+        validity = "not hardware-qualified"
+        if type(block).__name__ == "ADCBlock" and is_if:
+            peak_v = math.sqrt(2.0) * 10.0 ** (sig.voltage_dbv / 20.0)
+            headroom = 20.0 * math.log10(block.params["full_scale_pm_v"] / peak_v)
+            if math.isfinite(sig.desired_power_dbm):
+                validity = "combined-signal overload" if headroom < 0 else "combined-signal headroom; ADC waveform clips at full scale"
+            else:
+                validity = "target-only overload" if headroom < 0 else "target-only headroom; leakage/DC/noise excluded"
+        return {
+            "port": port,
+            "headroom_db": headroom,
+            "validity": validity,
+            "block_id":     block.block_id,
+            "block_type":   type(block).__name__,
+            "label":        label,
+            "part_number":  block.part_number,
+            "signal_level": sig.voltage_dbv if is_if else sig.power_dbm,
+            "noise_level":  (sig.voltage_dbv - snr) if is_if else sig.noise_floor_dbm,
+            "snr_db":       snr,
+            "unit":         "dBV" if is_if else "dBm",
+            "domain":       "IF" if is_if else "RF",
+        }
+
     def get_power_budget(self) -> list[dict]:
-        """Signal power and noise floor at each stage in topological order."""
+        """Signal power and noise floor at each stage in topological order.
+
+        One row per block with outputs.  ``budget_plot`` is the plot the block
+        is shown in (HIDDEN if hidden); ``auto_plot`` is where Auto would put it.
+        """
+        from budget_plots import RF_PLOT, LO_PLOT, IF_PLOT, HIDDEN, plot_names
         if not self._last_signals:
             return []
         try:
@@ -212,48 +288,72 @@ class NodeGraph:
             return []
         budget = []
         seen: dict[str, int] = {}
+        lo_ids = self.lo_path_block_ids()
+        configured = set(plot_names(self.document_metadata))
         for block in sorted_blocks:
             outputs = self._last_signals.get(block.block_id, {})
             if not outputs:
                 continue
             selected_port = next((p for p in self._BUDGET_PORT_PREF if p in outputs), next(iter(outputs)))
-            sig = None
-            for p in self._BUDGET_PORT_PREF:
-                if p in outputs:
-                    sig = outputs[p]
-                    break
-            if sig is None:
-                sig = next(iter(outputs.values()))
             name = block.instance_name
             n = seen.get(name, 0) + 1
             seen[name] = n
             label = f"{name} {n}" if n > 1 else name
-            snr = sig.power_dbm - sig.noise_floor_dbm
-            is_if = math.isfinite(sig.voltage_dbv)
-            headroom = None
-            validity = "not hardware-qualified"
-            if type(block).__name__ == "ADCBlock" and is_if:
-                peak_v = math.sqrt(2.0) * 10.0 ** (sig.voltage_dbv / 20.0)
-                headroom = 20.0 * math.log10(block.params["full_scale_pm_v"] / peak_v)
-                if math.isfinite(sig.desired_power_dbm):
-                    validity = "combined-signal overload" if headroom < 0 else "combined-signal headroom; ADC waveform clips at full scale"
-                else:
-                    validity = "target-only overload" if headroom < 0 else "target-only headroom; leakage/DC/noise excluded"
-            budget.append({
-                "port": selected_port,
-                "headroom_db": headroom,
-                "validity": validity,
-                "block_id":     block.block_id,
-                "block_type":   type(block).__name__,
-                "label":        label,
-                "part_number":  block.part_number,
-                "signal_level": sig.voltage_dbv if is_if else sig.power_dbm,
-                "noise_level":  (sig.voltage_dbv - snr) if is_if else sig.noise_floor_dbm,
-                "snr_db":       snr,
-                "unit":         "dBV" if is_if else "dBm",
-                "domain":       "IF" if is_if else "RF",
-            })
+            row = self._budget_row(block, selected_port, outputs[selected_port], label)
+            auto = IF_PLOT if row["domain"] == "IF" else LO_PLOT if block.block_id in lo_ids else RF_PLOT
+            chosen = block.budget_plot
+            row["auto_plot"] = auto
+            row["budget_plot"] = chosen if chosen and (chosen in configured or chosen == HIDDEN) else auto
+            budget.append(row)
         return budget
+
+    def get_budget_plots(self) -> list[dict]:
+        """Budget view sections in configured plot order (display only).
+
+        Each section is {"title", "unit", "entries"}; empty plots are skipped.
+        A plot holding both RF and IF blocks is split into "(RF)" and "(IF)"
+        sections, since dBm and dBV cannot share an axis.  Every section also
+        gets an entry row wherever a block in it is fed by a block shown
+        elsewhere (e.g. "TX/LO Split (out2)" starting the LO path), so each
+        plot starts from the level it actually receives.
+        """
+        from budget_plots import HIDDEN, plot_names
+        rows = self.get_power_budget()
+        if not rows:
+            return []
+        sections = []
+        for plot in plot_names(self.document_metadata):
+            members = [r for r in rows if r["budget_plot"] == plot]
+            domains = [d for d in ("RF", "IF") if any(r["domain"] == d for r in members)]
+            for domain in domains:
+                ids = {r["block_id"] for r in members if r["domain"] == domain}
+                entries = []
+                tapped = set()
+                for r in rows:
+                    bid = r["block_id"]
+                    if bid in ids:
+                        entries.append(r)
+                        continue
+                    if r["budget_plot"] == HIDDEN:
+                        continue
+                    outputs = self._last_signals.get(bid, {})
+                    for c in self.connections:
+                        if c.src_block_id != bid or c.dst_block_id not in ids:
+                            continue
+                        sig = outputs.get(c.src_port_name)
+                        if sig is None or (c.src_block_id, c.src_port_name) in tapped:
+                            continue
+                        if ("IF" if math.isfinite(sig.voltage_dbv) else "RF") != domain:
+                            continue
+                        tapped.add((c.src_block_id, c.src_port_name))
+                        tap = self._budget_row(self.blocks[bid], c.src_port_name, sig,
+                                               f"{r['label']} ({c.src_port_name})")
+                        tap["tap"] = True
+                        entries.append(tap)
+                title = plot if len(domains) == 1 else f"{plot} ({domain})"
+                sections.append({"title": title, "plot": plot,
+                                 "unit": entries[0]["unit"] if entries else "", "entries": entries})
+        return sections
 
     # ------------------------------------------------------------------
     # Metrics

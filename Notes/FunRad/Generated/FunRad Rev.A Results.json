@@ -22,7 +22,7 @@
             "rcs_dbsm": 0.0
           },
           "tx_attenuator": {
-            "attenuation_db": 30.0
+            "attenuation_db": 27.0
           }
         }
       },
@@ -35,7 +35,7 @@
             "rcs_dbsm": 10.0
           },
           "tx_attenuator": {
-            "attenuation_db": 13.0
+            "attenuation_db": 10.0
           }
         }
       }
@@ -132,7 +132,7 @@
         ],
         "mirrored": false,
         "params": {
-          "attenuation_db": 13.0
+          "attenuation_db": 10.0
         },
         "part_number": "PE43711B-Z",
         "parameter_metadata": {
@@ -154,7 +154,7 @@
             "max": 23.0
           }
         },
-        "note": "attenuation_db: Effective TOTAL path loss, including insertion loss, not the digital command. 13/30 dB cases, 3 dB less than before because of the PLL split. Programmable span 0–31.75 dB; insertion loss at 4–6 GHz is 2.4 dB typical (datasheet at 3.3 V). Proposed 1.25 dB remains unverified at 5.8 GHz."
+        "note": "attenuation_db: Effective TOTAL path loss, including insertion loss, not the digital command. 10/27 dB cases: 3 dB less because of the PLL split and 3 dB less because of the fixed attenuator after the PA. Programmable span 0–31.75 dB; insertion loss at 4–6 GHz is 2.4 dB typical (datasheet at 3.3 V). Proposed 1.25 dB remains unverified at 5.8 GHz."
       },
       {
         "type": "AmplifierBlock",
@@ -192,11 +192,36 @@
         }
       },
       {
+        "type": "AttenuatorBlock",
+        "id": "tx_output_attenuator",
+        "name": "TX Output Atten.",
+        "pos": [
+          643,
+          33
+        ],
+        "mirrored": false,
+        "params": {
+          "attenuation_db": 3.3
+        },
+        "part_number": "22 / 300 / 300 ohm, 0402",
+        "parameter_metadata": {
+          "attenuation_db": {
+            "tolerance": {
+              "minus": 0.3,
+              "plus": 0.3,
+              "status": "provisional",
+              "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+            }
+          }
+        },
+        "note": "Fixed resistor attenuator after the PA (R11, R12, R13 on the VGA page). It improves the PA output return loss at 5.8 GHz from about 3 dB to more than 9 dB. Bypass: R11 = 0 ohm, R12 and R13 not fitted."
+      },
+      {
         "type": "CouplerBlock",
         "id": "tx_coupler",
         "name": "TX Coupler",
         "pos": [
-          643,
+          788,
           33
         ],
         "mirrored": false,
@@ -220,7 +245,7 @@
         "id": "tx_antenna",
         "name": "TX Ant.",
         "pos": [
-          788,
+          933,
           33
         ],
         "mirrored": false,
@@ -245,7 +270,7 @@
         "id": "target",
         "name": "Target",
         "pos": [
-          924,
+          1069,
           34
         ],
         "mirrored": false,
@@ -287,7 +312,7 @@
         "id": "rx_antenna",
         "name": "RX Ant.",
         "pos": [
-          931,
+          1076,
           347
         ],
         "mirrored": true,
@@ -620,17 +645,18 @@
         "parameter_metadata": {}
       },
       {
-        "type": "AttenuatorBlock",
+        "type": "IsolationBlock",
         "id": "tx_rx_leakage",
-        "name": "TX-RX Leakage",
+        "name": "TX-RX Isolation",
         "pos": [
-          720,
+          790,
           190
         ],
         "mirrored": false,
         "params": {
-          "attenuation_db": 25.0
+          "isolation_db": 35.0
         },
+        "note": "isolation_db: Estimate, not measured or simulated. TX antenna connector to nearest RX antenna connector, both antenna gains included (minus S21). Expected 30-45 dB; check the design down to 25 dB, layout goal 40 dB.",
         "parameter_metadata": {}
       },
       {
@@ -638,10 +664,10 @@
         "id": "rx_sum",
         "name": "RX Sum",
         "pos": [
-          930,
-          210
+          946,
+          330
         ],
-        "mirrored": false,
+        "mirrored": true,
         "params": {
           "add_enabled": true
         },
@@ -676,6 +702,12 @@
       {
         "src_block": "tx_pa",
         "src_port": "rf_out",
+        "dst_block": "tx_output_attenuator",
+        "dst_port": "rf_in"
+      },
+      {
+        "src_block": "tx_output_attenuator",
+        "src_port": "rf_out",
         "dst_block": "tx_coupler",
         "dst_port": "rf_in"
       },
@@ -698,7 +730,7 @@
         "dst_port": "rf_in"
       },
       {
-        "src_block": "rx_antenna",
+        "src_block": "rx_sum",
         "src_port": "rf_out",
         "dst_block": "rx_lna",
         "dst_port": "rf_in"
@@ -796,12 +828,12 @@
       {
         "src_block": "target",
         "src_port": "rx_out",
-        "dst_block": "rx_sum",
+        "dst_block": "rx_antenna",
         "dst_port": "rf_in"
       },
       {
-        "src_block": "tx_antenna",
-        "src_port": "rf_out",
+        "src_block": "tx_coupler",
+        "src_port": "through",
         "dst_block": "tx_rx_leakage",
         "dst_port": "rf_in"
       },
@@ -812,15 +844,15 @@
         "dst_port": "add_in"
       },
       {
-        "src_block": "rx_sum",
+        "src_block": "rx_antenna",
         "src_port": "rf_out",
-        "dst_block": "rx_antenna",
+        "dst_block": "rx_sum",
         "dst_port": "rf_in"
       }
     ]
   },
   "engine_version": "1.4",
-  "source_configuration_sha256": "533ab9f71387ec1c16c332af5183bcc6a2c328a8ea738968fd02339e8ba52af1",
+  "source_configuration_sha256": "ae977647b0080f464ec7b5d25e75b7394f1ec144e6491e820ee79df19d25efcc",
   "design": {
     "name": "FunRad",
     "revision": "Rev.A",
@@ -864,25 +896,25 @@
           "rcs_dbsm": 0.0
         },
         "tx_attenuator": {
-          "attenuation_db": 30.0
+          "attenuation_db": 27.0
         }
       },
       "metrics": {
         "snr_threshold_db": 10.0,
-        "detectable": false,
-        "snr_limit_range_m": 34.25040002034522,
-        "adc_limit_range_m": 17.703594494924175,
-        "adc_margin_db": 49.92245813655635,
+        "detectable": true,
+        "snr_limit_range_m": 61.47352893338234,
+        "adc_limit_range_m": 17.400489005220653,
+        "adc_margin_db": 49.622458136556354,
         "acquired_samples": 1024,
         "range_bin_spacing_m": 3.4156041764322915,
         "observed_bandwidth_hz": 43885714.28571428,
         "window_coherent_gain": 0.49951171875,
         "window_enbw_bins": 1.501466275659824,
         "range_resolution_m": 3.415604176432292,
-        "max_range_m": 17.703594494924175,
+        "max_range_m": 17.400489005220653,
         "max_doppler_velocity_ms": 12.922088706896552,
         "beat_freq_hz": 1000.6922855944562,
-        "snr_db": 71.38662592436589,
+        "snr_db": 81.54752579329319,
         "bandwidth_hz": 150000000.0,
         "center_freq_hz": 5800000000.0,
         "chirp_duration_s": 0.001
@@ -890,20 +922,20 @@
       "fft_metrics": {
         "range_fft": {
           "snr_threshold_db": 10.0,
-          "detectable": false,
-          "snr_limit_range_m": 34.25040002034522,
-          "adc_limit_range_m": 17.703594494924175,
-          "adc_margin_db": 49.92245813655635,
+          "detectable": true,
+          "snr_limit_range_m": 61.47352893338234,
+          "adc_limit_range_m": 17.400489005220653,
+          "adc_margin_db": 49.622458136556354,
           "acquired_samples": 1024,
           "range_bin_spacing_m": 3.4156041764322915,
           "observed_bandwidth_hz": 43885714.28571428,
           "window_coherent_gain": 0.49951171875,
           "window_enbw_bins": 1.501466275659824,
           "range_resolution_m": 3.415604176432292,
-          "max_range_m": 17.703594494924175,
+          "max_range_m": 17.400489005220653,
           "max_doppler_velocity_ms": 12.922088706896552,
           "beat_freq_hz": 1000.6922855944562,
-          "snr_db": 71.38662592436589,
+          "snr_db": 81.54752579329319,
           "bandwidth_hz": 150000000.0,
           "center_freq_hz": 5800000000.0,
           "chirp_duration_s": 0.001
@@ -922,7 +954,9 @@
           "noise_level": -92.2142746036713,
           "snr_db": 94.2142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "out1",
@@ -936,7 +970,9 @@
           "noise_level": -92.2142746036713,
           "snr_db": 90.9142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "out1",
@@ -950,7 +986,9 @@
           "noise_level": -92.2142746036713,
           "snr_db": 87.6142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rf_out",
@@ -960,11 +998,13 @@
           "block_type": "AttenuatorBlock",
           "label": "TX Atten.",
           "part_number": "PE43711B-Z",
-          "signal_level": -34.6,
+          "signal_level": -31.6,
           "noise_level": -92.2142746036713,
-          "snr_db": 57.6142746036713,
+          "snr_db": 60.6142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rf_out",
@@ -978,7 +1018,9 @@
           "noise_level": -77.2142746036713,
           "snr_db": 84.6142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
         },
         {
           "port": "rf_out",
@@ -988,11 +1030,13 @@
           "block_type": "AmplifierBlock",
           "label": "TX PA",
           "part_number": "QPA9127",
-          "signal_level": -15.600000000000001,
+          "signal_level": -12.600000000000001,
           "noise_level": -71.8142746036713,
-          "snr_db": 56.21427460367129,
+          "snr_db": 59.21427460367129,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "out1",
@@ -1006,21 +1050,25 @@
           "noise_level": -80.36073774669192,
           "snr_db": 84.46073774669192,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
         },
         {
-          "port": "through",
+          "port": "rf_out",
           "headroom_db": null,
           "validity": "not hardware-qualified",
-          "block_id": "tx_coupler",
-          "block_type": "CouplerBlock",
-          "label": "TX Coupler",
-          "part_number": "",
-          "signal_level": -16.1,
-          "noise_level": -72.30944436827312,
-          "snr_db": 56.20944436827312,
+          "block_id": "tx_output_attenuator",
+          "block_type": "AttenuatorBlock",
+          "label": "TX Output Atten.",
+          "part_number": "22 / 300 / 300 ohm, 0402",
+          "signal_level": -15.900000000000002,
+          "noise_level": -75.06943433944053,
+          "snr_db": 59.16943433944053,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "out1",
@@ -1034,7 +1082,9 @@
           "noise_level": -83.34963044829638,
           "snr_db": 84.14963044829638,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
         },
         {
           "port": "out1",
@@ -1048,7 +1098,25 @@
           "noise_level": -83.34963044829638,
           "snr_db": 84.14963044829638,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
+        },
+        {
+          "port": "through",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "tx_coupler",
+          "block_type": "CouplerBlock",
+          "label": "TX Coupler",
+          "part_number": "",
+          "signal_level": -16.400000000000002,
+          "noise_level": -75.55921988956851,
+          "snr_db": 59.159219889568504,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rf_out",
@@ -1058,11 +1126,29 @@
           "block_type": "AntennaBlock",
           "label": "TX Ant.",
           "part_number": "Custom Rev.A",
-          "signal_level": -4.100000000000001,
-          "noise_level": -60.30944436827312,
-          "snr_db": 56.20944436827312,
+          "signal_level": -4.400000000000002,
+          "noise_level": -63.55921988956851,
+          "snr_db": 59.159219889568504,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
+        },
+        {
+          "port": "rf_out",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "tx_rx_leakage",
+          "block_type": "IsolationBlock",
+          "label": "TX-RX Isolation",
+          "part_number": "",
+          "signal_level": -51.400000000000006,
+          "noise_level": -110.55921988956851,
+          "snr_db": 59.159219889568504,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rx_out",
@@ -1072,39 +1158,13 @@
           "block_type": "TargetBlock",
           "label": "Target",
           "part_number": "",
-          "signal_level": -62.80844173336308,
-          "noise_level": -119.01788610163621,
-          "snr_db": 56.209444368273125,
+          "signal_level": -63.10844173336308,
+          "noise_level": -122.26766162293158,
+          "snr_db": 59.159219889568504,
           "unit": "dBm",
-          "domain": "RF"
-        },
-        {
-          "port": "rf_out",
-          "headroom_db": null,
-          "validity": "not hardware-qualified",
-          "block_id": "tx_rx_leakage",
-          "block_type": "AttenuatorBlock",
-          "label": "TX-RX Leakage",
-          "part_number": "",
-          "signal_level": -29.1,
-          "noise_level": -84.50569833836241,
-          "snr_db": 55.405698338362406,
-          "unit": "dBm",
-          "domain": "RF"
-        },
-        {
-          "port": "rf_out",
-          "headroom_db": null,
-          "validity": "not hardware-qualified",
-          "block_id": "rx_sum",
-          "block_type": "SumBlock",
-          "label": "RX Sum",
-          "part_number": "",
-          "signal_level": -29.09815137976007,
-          "noise_level": -84.50416199348936,
-          "snr_db": 55.40601061372929,
-          "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rf_out",
@@ -1114,11 +1174,29 @@
           "block_type": "AntennaBlock",
           "label": "RX Ant.",
           "part_number": "Custom Rev.A",
-          "signal_level": -17.09815137976007,
-          "noise_level": -72.4579811393174,
-          "snr_db": 55.35982975955733,
+          "signal_level": -51.10844173336308,
+          "noise_level": -92.14681122710641,
+          "snr_db": 41.03836949374333,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
+        },
+        {
+          "port": "rf_out",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "rx_sum",
+          "block_type": "SumBlock",
+          "label": "RX Sum",
+          "part_number": "",
+          "signal_level": -48.24147469359411,
+          "noise_level": -92.08466249077713,
+          "snr_db": 43.84318779718303,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rf_out",
@@ -1128,11 +1206,13 @@
           "block_type": "LNABlock",
           "label": "RX LNA",
           "part_number": "QPL9504",
-          "signal_level": 0.8018486202399302,
-          "noise_level": -54.55044835150669,
-          "snr_db": 55.35229697174662,
+          "signal_level": -30.341474693594108,
+          "noise_level": -73.54270347813558,
+          "snr_db": 43.20122878454147,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "I_out",
@@ -1142,11 +1222,13 @@
           "block_type": "MixerBlock",
           "label": "I/Q Demod.",
           "part_number": "ADL5380",
-          "signal_level": -6.408451336399883,
-          "noise_level": -61.73517971982011,
-          "snr_db": 55.326728383420225,
+          "signal_level": -37.551774650233924,
+          "noise_level": -79.08516527066799,
+          "snr_db": 41.53339062043406,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         },
         {
           "port": "I_out",
@@ -1156,11 +1238,13 @@
           "block_type": "IFFilterBlock",
           "label": "IF Filter",
           "part_number": "TBD",
-          "signal_level": -7.408451336399883,
-          "noise_level": -84.49609231037692,
-          "snr_db": 77.08764097397705,
+          "signal_level": -38.551774650233924,
+          "noise_level": -101.8460778612248,
+          "snr_db": 63.294303210990876,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         },
         {
           "port": "I_out",
@@ -1170,11 +1254,13 @@
           "block_type": "IQAmplifierBlock",
           "label": "IF FDA",
           "part_number": "THS4551",
-          "signal_level": 12.591548663600117,
-          "noise_level": -64.4755633625674,
-          "snr_db": 77.06711202616752,
+          "signal_level": -18.551774650233924,
+          "noise_level": -80.85134484958826,
+          "snr_db": 62.299570199354335,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         },
         {
           "port": "I_out",
@@ -1184,25 +1270,29 @@
           "block_type": "IFFilterBlock",
           "label": "AA Filter",
           "part_number": "TBD",
-          "signal_level": 11.591548663600117,
-          "noise_level": -65.4755633625674,
-          "snr_db": 77.06711202616752,
+          "signal_level": -19.551774650233924,
+          "noise_level": -81.85134484958826,
+          "snr_db": 62.299570199354335,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         },
         {
           "port": "I_out",
-          "headroom_db": -2.3546496608844434,
-          "validity": "combined-signal overload",
+          "headroom_db": 28.788673652949598,
+          "validity": "combined-signal headroom; ADC waveform clips at full scale",
           "block_id": "adc",
           "block_type": "ADCBlock",
           "label": "ADC",
           "part_number": "TBD",
-          "signal_level": 11.591548663600117,
-          "noise_level": -65.167523867804,
-          "snr_db": 76.75907253140412,
+          "signal_level": -19.551774650233924,
+          "noise_level": -75.62842373673129,
+          "snr_db": 56.07664908649737,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         },
         {
           "port": "range_out",
@@ -1212,11 +1302,13 @@
           "block_type": "RangeFFTBlock",
           "label": "Range FFT",
           "part_number": "",
-          "signal_level": 14.60184862023993,
-          "noise_level": -90.49506765772897,
-          "snr_db": 105.0969162779689,
+          "signal_level": -16.54147469359411,
+          "noise_level": -100.95596752665627,
+          "snr_db": 84.41449283306216,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         }
       ],
       "lo_outputs": [],
@@ -1258,11 +1350,11 @@
           "block": "TX PA",
           "port": "rf_out",
           "unit": "dBm",
-          "value": -15.600000000000001,
+          "value": -12.600000000000001,
           "minimum": null,
           "maximum": 17.0,
           "lower_margin": null,
-          "upper_margin": 32.6,
+          "upper_margin": 29.6,
           "status": "pass",
           "origin": "configured",
           "source": "Notes/FunRad/Excalidraw/FunRadBlockDiagram.excalidraw.svg; https://www.mouser.com/pdfDocs/QPA9127DataSheet.pdf",
@@ -1292,11 +1384,11 @@
           "block": "RX LNA",
           "port": "rf_out",
           "unit": "dBm",
-          "value": 0.8018486202399302,
+          "value": -30.341474693594108,
           "minimum": null,
           "maximum": 17.5,
           "lower_margin": null,
-          "upper_margin": 16.69815137976007,
+          "upper_margin": 47.84147469359411,
           "status": "pass",
           "origin": "configured",
           "source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6309/QPL9504EVB-01.pdf",
@@ -1325,11 +1417,11 @@
           "block": "I/Q Demod.",
           "port": "rf_in",
           "unit": "dBm",
-          "value": 0.8018486202399302,
+          "value": -30.341474693594108,
           "minimum": null,
           "maximum": 8.2,
           "lower_margin": null,
-          "upper_margin": 7.398151379760069,
+          "upper_margin": 38.54147469359411,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -1341,11 +1433,11 @@
           "block": "I/Q Demod.",
           "port": "I_out",
           "unit": "V_peak",
-          "value": 0.6762268816276741,
+          "value": 0.018746761978201593,
           "minimum": null,
           "maximum": 1.0,
           "lower_margin": null,
-          "upper_margin": 0.3237731183723259,
+          "upper_margin": 0.9812532380217984,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -1358,11 +1450,11 @@
           "block": "I/Q Demod.",
           "port": "Q_out",
           "unit": "V_peak",
-          "value": 0.6762268816276741,
+          "value": 0.018746761978201593,
           "minimum": null,
           "maximum": 1.0,
           "lower_margin": null,
-          "upper_margin": 0.3237731183723259,
+          "upper_margin": 0.9812532380217984,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -1375,12 +1467,12 @@
           "block": "IF FDA",
           "port": "I_out",
           "unit": "V_peak",
-          "value": 6.026878426419218,
+          "value": 0.16708069200042203,
           "minimum": null,
           "maximum": 4.54,
           "lower_margin": null,
-          "upper_margin": -1.486878426419218,
-          "status": "above maximum",
+          "upper_margin": 4.372919307999578,
+          "status": "pass",
           "origin": "configured",
           "source": "https://www.ti.com/lit/ds/symlink/ths4551.pdf",
           "conditions": "5 V architecture rail, provisional VOCM=2.5 V and differential RL=1 kohm, 25 C. Rail headroom 0.23 V per output (Table 7.5).",
@@ -1392,12 +1484,12 @@
           "block": "IF FDA",
           "port": "Q_out",
           "unit": "V_peak",
-          "value": 6.026878426419218,
+          "value": 0.16708069200042203,
           "minimum": null,
           "maximum": 4.54,
           "lower_margin": null,
-          "upper_margin": -1.486878426419218,
-          "status": "above maximum",
+          "upper_margin": 4.372919307999578,
+          "status": "pass",
           "origin": "configured",
           "source": "https://www.ti.com/lit/ds/symlink/ths4551.pdf",
           "conditions": "5 V architecture rail, provisional VOCM=2.5 V and differential RL=1 kohm, 25 C. Rail headroom 0.23 V per output (Table 7.5).",
@@ -1409,10 +1501,10 @@
           "block": "ADC",
           "port": "I_in",
           "unit": "V_rms",
-          "value": 3.798196534440441,
+          "value": 0.10529585308143591,
           "minimum": 0.00025,
           "maximum": null,
-          "lower_margin": 3.7979465344404413,
+          "lower_margin": 0.10504585308143591,
           "upper_margin": null,
           "status": "pass",
           "origin": "ADC threshold"
@@ -1422,12 +1514,12 @@
           "block": "ADC",
           "port": "I_in",
           "unit": "V_peak",
-          "value": 5.371461051564161,
+          "value": 0.14891082348941154,
           "minimum": null,
           "maximum": 4.096,
           "lower_margin": null,
-          "upper_margin": -1.275461051564161,
-          "status": "above maximum",
+          "upper_margin": 3.9470891765105884,
+          "status": "pass",
           "origin": "ADC full scale"
         },
         {
@@ -1435,10 +1527,10 @@
           "block": "ADC",
           "port": "Q_in",
           "unit": "V_rms",
-          "value": 3.798196534440441,
+          "value": 0.10529585308143591,
           "minimum": 0.00025,
           "maximum": null,
-          "lower_margin": 3.7979465344404413,
+          "lower_margin": 0.10504585308143591,
           "upper_margin": null,
           "status": "pass",
           "origin": "ADC threshold"
@@ -1448,12 +1540,12 @@
           "block": "ADC",
           "port": "Q_in",
           "unit": "V_peak",
-          "value": 5.371461051564161,
+          "value": 0.14891082348941154,
           "minimum": null,
           "maximum": 4.096,
           "lower_margin": null,
-          "upper_margin": -1.275461051564161,
-          "status": "above maximum",
+          "upper_margin": 3.9470891765105884,
+          "status": "pass",
           "origin": "ADC full scale"
         },
         {
@@ -1546,7 +1638,7 @@
           {
             "block_id": "tx_attenuator",
             "parameter": "attenuation_db",
-            "nominal": 30.0,
+            "nominal": 27.0,
             "minus": 0.5,
             "plus": 0.5,
             "status": "provisional",
@@ -1558,6 +1650,15 @@
             "nominal": 19.0,
             "minus": 1.0,
             "plus": 1.0,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          },
+          {
+            "block_id": "tx_output_attenuator",
+            "parameter": "attenuation_db",
+            "nominal": 3.3,
+            "minus": 0.3,
+            "plus": 0.3,
             "status": "provisional",
             "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
           },
@@ -1634,26 +1735,26 @@
             "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
           }
         ],
-        "corner_count": 4096,
+        "corner_count": 8192,
         "fft_metrics": {
           "range_fft": {
-            "passed": 511,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "snr_threshold_db": {
               "min": 10.0,
               "max": 10.0
             },
             "snr_limit_range_m": {
-              "min": 30.798745546922582,
-              "max": 36.843227994356376
+              "min": 43.320540486829785,
+              "max": 86.46884763668587
             },
             "adc_limit_range_m": {
-              "min": 12.461245535570832,
-              "max": 25.15135883857317
+              "min": 12.038197202946074,
+              "max": 25.151358838573195
             },
             "adc_margin_db": {
-              "min": 43.822458136556364,
-              "max": 56.02245813655635
+              "min": 43.22245813655634,
+              "max": 56.02245813655637
             },
             "acquired_samples": {
               "min": 1024,
@@ -1680,8 +1781,8 @@
               "max": 3.415604176432292
             },
             "max_range_m": {
-              "min": 12.461245535570832,
-              "max": 25.15135883857317
+              "min": 12.038197202946074,
+              "max": 25.151358838573195
             },
             "max_doppler_velocity_ms": {
               "min": 12.922088706896552,
@@ -1692,8 +1793,8 @@
               "max": 1000.6922855944562
             },
             "snr_db": {
-              "min": 69.54132111047979,
-              "max": 72.65430694429487
+              "min": 75.46775465772818,
+              "max": 87.47438684827515
             },
             "bandwidth_hz": {
               "min": 150000000.0,
@@ -1715,16 +1816,16 @@
             "max": 10.0
           },
           "snr_limit_range_m": {
-            "min": 30.798745546922582,
-            "max": 36.843227994356376
+            "min": 43.320540486829785,
+            "max": 86.46884763668587
           },
           "adc_limit_range_m": {
-            "min": 12.461245535570832,
-            "max": 25.15135883857317
+            "min": 12.038197202946074,
+            "max": 25.151358838573195
           },
           "adc_margin_db": {
-            "min": 43.822458136556364,
-            "max": 56.02245813655635
+            "min": 43.22245813655634,
+            "max": 56.02245813655637
           },
           "acquired_samples": {
             "min": 1024,
@@ -1751,8 +1852,8 @@
             "max": 3.415604176432292
           },
           "max_range_m": {
-            "min": 12.461245535570832,
-            "max": 25.15135883857317
+            "min": 12.038197202946074,
+            "max": 25.151358838573195
           },
           "max_doppler_velocity_ms": {
             "min": 12.922088706896552,
@@ -1763,8 +1864,8 @@
             "max": 1000.6922855944562
           },
           "snr_db": {
-            "min": 69.54132111047979,
-            "max": 72.65430694429487
+            "min": 75.46775465772818,
+            "max": 87.47438684827515
           },
           "bandwidth_hz": {
             "min": 150000000.0,
@@ -1824,16 +1925,16 @@
           },
           "tx_attenuator": {
             "signal_level": {
-              "min": -35.3,
-              "max": -33.9
+              "min": -32.3,
+              "max": -30.9
             },
             "noise_level": {
               "min": -92.2142746036713,
               "max": -92.2142746036713
             },
             "snr_db": {
-              "min": 56.9142746036713,
-              "max": 58.3142746036713
+              "min": 59.9142746036713,
+              "max": 61.3142746036713
             }
           },
           "lo_level_trim": {
@@ -1852,16 +1953,16 @@
           },
           "tx_pa": {
             "signal_level": {
-              "min": -17.299999999999997,
-              "max": -13.899999999999999
+              "min": -14.299999999999997,
+              "max": -10.899999999999999
             },
             "noise_level": {
               "min": -72.8142746036713,
               "max": -70.8142746036713
             },
             "snr_db": {
-              "min": 55.514274603671296,
-              "max": 56.914274603671295
+              "min": 58.514274603671296,
+              "max": 59.914274603671295
             }
           },
           "lo_split": {
@@ -1878,18 +1979,18 @@
               "max": 84.66073774669192
             }
           },
-          "tx_coupler": {
+          "tx_output_attenuator": {
             "signal_level": {
-              "min": -17.999999999999996,
-              "max": -14.2
+              "min": -17.9,
+              "max": -13.899999999999999
             },
             "noise_level": {
-              "min": -73.5055623128891,
-              "max": -71.11202505643998
+              "min": -76.35037953238103,
+              "max": -73.78307414958518
             },
             "snr_db": {
-              "min": 55.5055623128891,
-              "max": 56.91202505643997
+              "min": 58.45037953238103,
+              "max": 59.88307414958518
             }
           },
           "lo_split_a": {
@@ -1920,183 +2021,197 @@
               "max": 84.34963044829638
             }
           },
+          "tx_coupler": {
+            "signal_level": {
+              "min": -18.599999999999998,
+              "max": -14.2
+            },
+            "noise_level": {
+              "min": -77.03073706463329,
+              "max": -74.07861897451177
+            },
+            "snr_db": {
+              "min": 58.43073706463329,
+              "max": 59.87861897451177
+            }
+          },
           "tx_antenna": {
             "signal_level": {
-              "min": -6.9999999999999964,
+              "min": -7.599999999999998,
               "max": -1.1999999999999993
             },
             "noise_level": {
-              "min": -62.5055623128891,
-              "max": -58.112025056439975
+              "min": -66.03073706463329,
+              "max": -61.07861897451177
             },
             "snr_db": {
-              "min": 55.5055623128891,
-              "max": 56.91202505643997
-            }
-          },
-          "target": {
-            "signal_level": {
-              "min": -65.70844173336307,
-              "max": -59.90844173336308
-            },
-            "noise_level": {
-              "min": -121.21400404625219,
-              "max": -116.82046678980305
-            },
-            "snr_db": {
-              "min": 55.5055623128891,
-              "max": 56.91202505643997
+              "min": 58.43073706463329,
+              "max": 59.87861897451177
             }
           },
           "tx_rx_leakage": {
             "signal_level": {
-              "min": -31.999999999999996,
-              "max": -26.2
+              "min": -53.599999999999994,
+              "max": -49.2
             },
             "noise_level": {
-              "min": -86.2439373348312,
-              "max": -82.60987400721469
+              "min": -112.03073706463329,
+              "max": -109.07861897451177
             },
             "snr_db": {
-              "min": 54.2439373348312,
-              "max": 56.40987400721468
+              "min": 58.43073706463329,
+              "max": 59.87861897451177
             }
           },
-          "rx_sum": {
+          "target": {
             "signal_level": {
-              "min": -31.998151379760063,
-              "max": -26.198151379760066
+              "min": -66.30844173336308,
+              "max": -59.90844173336308
             },
             "noise_level": {
-              "min": -86.24255469677487,
-              "max": -82.6082272002688
+              "min": -124.73917879799637,
+              "max": -119.78706070787484
             },
             "snr_db": {
-              "min": 54.244403317014815,
-              "max": 56.41007582050874
+              "min": 58.43073706463329,
+              "max": 59.87861897451177
             }
           },
           "rx_antenna": {
             "signal_level": {
-              "min": -20.998151379760063,
-              "max": -13.198151379760066
+              "min": -55.30844173336308,
+              "max": -46.90844173336308
             },
             "noise_level": {
-              "min": -75.15619971102447,
-              "max": -69.5844593099614
+              "min": -92.18381180070949,
+              "max": -92.06532581474207
             },
             "snr_db": {
-              "min": 54.15804833126441,
-              "max": 56.38630793020134
+              "min": 36.87537006734641,
+              "max": 45.15688408137899
+            }
+          },
+          "rx_sum": {
+            "signal_level": {
+              "min": -51.36044802661836,
+              "max": -44.89449957553086
+            },
+            "noise_level": {
+              "min": -92.1390557189005,
+              "max": -91.97978547745942
+            },
+            "snr_db": {
+              "min": 40.77860769228214,
+              "max": 47.08528590192856
             }
           },
           "rx_lna": {
             "signal_level": {
-              "min": -3.8981513797600655,
-              "max": 5.501848620239933
+              "min": -34.26044802661836,
+              "max": -26.19449957553086
             },
             "noise_level": {
-              "min": -58.04218921304437,
-              "max": -50.88057077682839
+              "min": -74.38958200197479,
+              "max": -72.65208845943253
             },
             "snr_db": {
-              "min": 54.1440378332843,
-              "max": 56.382419397068325
+              "min": 40.129133975356424,
+              "max": 46.45758888390168
             }
           },
           "iq_demodulator": {
             "signal_level": {
-              "min": -11.608451336399877,
-              "max": -1.2084513363998788
+              "min": -41.97074798325818,
+              "max": -32.90479953217067
             },
             "noise_level": {
-              "min": -65.69556319363922,
-              "max": -57.579869335787876
+              "min": -80.14364311289097,
+              "max": -77.95923581539014
             },
             "snr_db": {
-              "min": 54.08711185723933,
-              "max": 56.371417999388
+              "min": 38.17289512963279,
+              "max": 45.054436283219474
             }
           },
           "if_filter_1": {
             "signal_level": {
-              "min": -12.808451336399877,
-              "max": -2.0084513363998786
+              "min": -43.17074798325818,
+              "max": -33.70479953217067
             },
             "noise_level": {
-              "min": -88.65647578419603,
-              "max": -80.14078192634469
+              "min": -103.1045557034478,
+              "max": -100.52014840594694
             },
             "snr_db": {
-              "min": 75.84802444779613,
-              "max": 78.13233058994481
+              "min": 59.933807720189606,
+              "max": 66.81534887377629
             }
           },
           "if_fda": {
             "signal_level": {
-              "min": 6.691548663600123,
-              "max": 18.49154866360012
+              "min": -23.67074798325818,
+              "max": -13.204799532170668
             },
             "noise_level": {
-              "min": -69.09671170138978,
-              "max": -59.63405949556477
+              "min": -82.18729023969567,
+              "max": -79.34181802731626
             },
             "snr_db": {
-              "min": 75.7882603649899,
-              "max": 78.1256081591649
+              "min": 58.516542256437496,
+              "max": 66.13701849514561
             }
           },
           "if_filter_2": {
             "signal_level": {
-              "min": 5.491548663600123,
-              "max": 17.69154866360012
+              "min": -24.87074798325818,
+              "max": -14.004799532170669
             },
             "noise_level": {
-              "min": -70.29671170138977,
-              "max": -60.43405949556475
+              "min": -83.38729023969569,
+              "max": -80.14181802731626
             },
             "snr_db": {
-              "min": 75.7882603649899,
-              "max": 78.1256081591649
+              "min": 58.51654225643749,
+              "max": 66.13701849514561
             }
           },
           "adc": {
             "signal_level": {
-              "min": 5.491548663600123,
-              "max": 17.69154866360012
+              "min": -24.87074798325818,
+              "max": -14.004799532170669
             },
             "noise_level": {
-              "min": -69.42221905391789,
-              "max": -60.33520488773296
+              "min": -75.94865260116632,
+              "max": -75.15528479171323
             },
             "snr_db": {
-              "min": 74.91376771751801,
-              "max": 78.0267535513331
+              "min": 51.07790461790813,
+              "max": 61.15048525954258
             },
             "headroom_db": {
-              "min": -8.454649660884447,
-              "max": 3.7453503391155523
+              "min": 23.241698534886343,
+              "max": 34.10764698597386
             }
           },
           "range_fft": {
             "signal_level": {
-              "min": 8.501848620239935,
-              "max": 20.701848620239932
+              "min": -21.860448026618368,
+              "max": -10.994499575530856
             },
             "noise_level": {
-              "min": -94.74976284384286,
-              "max": -85.66274867765793
+              "min": -101.27619639109129,
+              "max": -100.4828285816382
             },
             "snr_db": {
-              "min": 103.2516114640828,
-              "max": 106.36459729789789
+              "min": 79.41574836447292,
+              "max": 89.48832900610736
             }
           }
         },
         "level_checks": {
           "pll_divider.out2.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": -1.4,
               "max": -1.2000000000000002
@@ -2111,8 +2226,8 @@
             }
           },
           "tx_attenuator.rf_in.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": -4.8,
               "max": -4.4
@@ -2123,20 +2238,20 @@
             }
           },
           "tx_pa.rf_out.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": -17.299999999999997,
-              "max": -13.899999999999999
+              "min": -14.299999999999997,
+              "max": -10.899999999999999
             },
             "upper_margin": {
-              "min": 30.9,
-              "max": 34.3
+              "min": 27.9,
+              "max": 31.299999999999997
             }
           },
           "lo_level_trim.rf_out.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 7.2,
               "max": 7.6
@@ -2147,20 +2262,20 @@
             }
           },
           "rx_lna.rf_out.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": -3.8981513797600655,
-              "max": 5.501848620239933
+              "min": -34.26044802661836,
+              "max": -26.19449957553086
             },
             "upper_margin": {
-              "min": 11.998151379760067,
-              "max": 21.398151379760066
+              "min": 43.694499575530855,
+              "max": 51.76044802661836
             }
           },
           "iq_demodulator.lo_in.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 0.6000000000000005,
               "max": 1.0
@@ -2175,116 +2290,116 @@
             }
           },
           "iq_demodulator.rf_in.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": -3.8981513797600655,
-              "max": 5.501848620239933
+              "min": -34.26044802661836,
+              "max": -26.19449957553086
             },
             "upper_margin": {
-              "min": 2.6981513797600662,
-              "max": 12.098151379760065
+              "min": 34.39449957553086,
+              "max": 42.460448026618366
             }
           },
           "iq_demodulator.I_out.configured": {
-            "passed": 3880,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 0.37161431145568874,
-              "max": 1.230530637113031
+              "min": 0.01127139315736106,
+              "max": 0.032009214828134326
             },
             "upper_margin": {
-              "min": -0.2305306371130309,
-              "max": 0.6283856885443113
+              "min": 0.9679907851718657,
+              "max": 0.988728606842639
             }
           },
           "iq_demodulator.Q_out.configured": {
-            "passed": 3880,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 0.37161431145568874,
-              "max": 1.230530637113031
+              "min": 0.01127139315736106,
+              "max": 0.032009214828134326
             },
             "upper_margin": {
-              "min": -0.2305306371130309,
-              "max": 0.6283856885443113
+              "min": 0.9679907851718657,
+              "max": 0.988728606842639
             }
           },
           "if_fda.I_out.configured": {
-            "passed": 550,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 3.0555713620958174,
-              "max": 11.887552036069385
+              "min": 0.0926782017830384,
+              "max": 0.30922530120492936
             },
             "upper_margin": {
-              "min": -7.347552036069385,
-              "max": 1.4844286379041827
+              "min": 4.230774698795071,
+              "max": 4.4473217982169615
             }
           },
           "if_fda.Q_out.configured": {
-            "passed": 550,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 3.0555713620958174,
-              "max": 11.887552036069385
+              "min": 0.0926782017830384,
+              "max": 0.30922530120492936
             },
             "upper_margin": {
-              "min": -7.347552036069385,
-              "max": 1.4844286379041827
+              "min": 4.230774698795071,
+              "max": 4.4473217982169615
             }
           },
           "adc.I_in.ADC threshold": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 1.8818171977026108,
-              "max": 7.6661521277664635
+              "min": 0.05707719221712139,
+              "max": 0.19941601042826831
             },
             "lower_margin": {
-              "min": 1.8815671977026107,
-              "max": 7.665902127766463
+              "min": 0.05682719221712139,
+              "max": 0.19916601042826831
             }
           },
           "adc.I_in.ADC full scale": {
-            "passed": 563,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 2.661291402897964,
-              "max": 10.841576310302694
+              "min": 0.08071933933562914,
+              "max": 0.2820168265019916
             },
             "upper_margin": {
-              "min": -6.745576310302694,
-              "max": 1.434708597102036
+              "min": 3.8139831734980083,
+              "max": 4.015280660664371
             }
           },
           "adc.Q_in.ADC threshold": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 1.8818171977026108,
-              "max": 7.6661521277664635
+              "min": 0.05707719221712139,
+              "max": 0.19941601042826831
             },
             "lower_margin": {
-              "min": 1.8815671977026107,
-              "max": 7.665902127766463
+              "min": 0.05682719221712139,
+              "max": 0.19916601042826831
             }
           },
           "adc.Q_in.ADC full scale": {
-            "passed": 563,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 2.661291402897964,
-              "max": 10.841576310302694
+              "min": 0.08071933933562914,
+              "max": 0.2820168265019916
             },
             "upper_margin": {
-              "min": -6.745576310302694,
-              "max": 1.434708597102036
+              "min": 3.8139831734980083,
+              "max": 4.015280660664371
             }
           },
           "lo_split_a.out1.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 0.6000000000000005,
               "max": 1.0
@@ -2299,8 +2414,8 @@
             }
           },
           "lo_split_a.out2.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 0.6000000000000005,
               "max": 1.0
@@ -2315,8 +2430,8 @@
             }
           },
           "lo_split_b.out1.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 0.6000000000000005,
               "max": 1.0
@@ -2331,8 +2446,8 @@
             }
           },
           "lo_split_b.out2.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 0.6000000000000005,
               "max": 1.0
@@ -2348,17 +2463,11 @@
           }
         },
         "detection": {
-          "passed": 511,
-          "evaluated": 4096
+          "passed": 8192,
+          "evaluated": 8192
         }
       },
-      "warnings": [
-        "IF FDA I_out: above maximum (configured).",
-        "IF FDA Q_out: above maximum (configured).",
-        "ADC I_in: above maximum (ADC full scale).",
-        "ADC Q_in: above maximum (ADC full scale).",
-        "ADC: target-only ADC overload at a tolerance corner (-8.45 dB headroom); linear results are invalid there."
-      ]
+      "warnings": []
     },
     {
       "id": "far_plus10dbsm",
@@ -2369,25 +2478,25 @@
           "rcs_dbsm": 10.0
         },
         "tx_attenuator": {
-          "attenuation_db": 13.0
+          "attenuation_db": 10.0
         }
       },
       "metrics": {
         "snr_threshold_db": 10.0,
-        "detectable": false,
-        "snr_limit_range_m": 162.06924664037706,
-        "adc_limit_range_m": 83.76478023416912,
-        "adc_margin_db": 1.9200076008883542,
+        "detectable": true,
+        "snr_limit_range_m": 290.98609881687815,
+        "adc_limit_range_m": 82.33063279365554,
+        "adc_margin_db": 1.620007600888357,
         "acquired_samples": 1024,
         "range_bin_spacing_m": 3.4156041764322915,
         "observed_bandwidth_hz": 43885714.28571428,
         "window_coherent_gain": 0.49951171875,
         "window_enbw_bins": 1.501466275659824,
         "range_resolution_m": 3.415604176432292,
-        "max_range_m": 83.76478023416912,
+        "max_range_m": 82.33063279365554,
         "max_doppler_velocity_ms": 12.922088706896552,
         "beat_freq_hz": 75051.9214195842,
-        "snr_db": 23.3855739986833,
+        "snr_db": 33.552439147297335,
         "bandwidth_hz": 150000000.0,
         "center_freq_hz": 5800000000.0,
         "chirp_duration_s": 0.001
@@ -2395,20 +2504,20 @@
       "fft_metrics": {
         "range_fft": {
           "snr_threshold_db": 10.0,
-          "detectable": false,
-          "snr_limit_range_m": 162.06924664037706,
-          "adc_limit_range_m": 83.76478023416912,
-          "adc_margin_db": 1.9200076008883542,
+          "detectable": true,
+          "snr_limit_range_m": 290.98609881687815,
+          "adc_limit_range_m": 82.33063279365554,
+          "adc_margin_db": 1.620007600888357,
           "acquired_samples": 1024,
           "range_bin_spacing_m": 3.4156041764322915,
           "observed_bandwidth_hz": 43885714.28571428,
           "window_coherent_gain": 0.49951171875,
           "window_enbw_bins": 1.501466275659824,
           "range_resolution_m": 3.415604176432292,
-          "max_range_m": 83.76478023416912,
+          "max_range_m": 82.33063279365554,
           "max_doppler_velocity_ms": 12.922088706896552,
           "beat_freq_hz": 75051.9214195842,
-          "snr_db": 23.3855739986833,
+          "snr_db": 33.552439147297335,
           "bandwidth_hz": 150000000.0,
           "center_freq_hz": 5800000000.0,
           "chirp_duration_s": 0.001
@@ -2427,7 +2536,9 @@
           "noise_level": -92.2142746036713,
           "snr_db": 94.2142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "out1",
@@ -2441,7 +2552,9 @@
           "noise_level": -92.2142746036713,
           "snr_db": 90.9142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "out1",
@@ -2455,7 +2568,9 @@
           "noise_level": -92.2142746036713,
           "snr_db": 87.6142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rf_out",
@@ -2465,11 +2580,13 @@
           "block_type": "AttenuatorBlock",
           "label": "TX Atten.",
           "part_number": "PE43711B-Z",
-          "signal_level": -17.6,
+          "signal_level": -14.6,
           "noise_level": -92.2142746036713,
-          "snr_db": 74.6142746036713,
+          "snr_db": 77.6142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rf_out",
@@ -2483,7 +2600,9 @@
           "noise_level": -77.2142746036713,
           "snr_db": 84.6142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
         },
         {
           "port": "rf_out",
@@ -2493,11 +2612,13 @@
           "block_type": "AmplifierBlock",
           "label": "TX PA",
           "part_number": "QPA9127",
-          "signal_level": 1.3999999999999986,
+          "signal_level": 4.4,
           "noise_level": -71.8142746036713,
-          "snr_db": 73.2142746036713,
+          "snr_db": 76.2142746036713,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "out1",
@@ -2511,21 +2632,25 @@
           "noise_level": -80.36073774669192,
           "snr_db": 84.46073774669192,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
         },
         {
-          "port": "through",
+          "port": "rf_out",
           "headroom_db": null,
           "validity": "not hardware-qualified",
-          "block_id": "tx_coupler",
-          "block_type": "CouplerBlock",
-          "label": "TX Coupler",
-          "part_number": "",
-          "signal_level": 0.8999999999999986,
-          "noise_level": -72.30944436827312,
-          "snr_db": 73.20944436827313,
+          "block_id": "tx_output_attenuator",
+          "block_type": "AttenuatorBlock",
+          "label": "TX Output Atten.",
+          "part_number": "22 / 300 / 300 ohm, 0402",
+          "signal_level": 1.1000000000000005,
+          "noise_level": -75.06943433944053,
+          "snr_db": 76.16943433944053,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "out1",
@@ -2539,7 +2664,9 @@
           "noise_level": -83.34963044829638,
           "snr_db": 84.14963044829638,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
         },
         {
           "port": "out1",
@@ -2553,7 +2680,25 @@
           "noise_level": -83.34963044829638,
           "snr_db": 84.14963044829638,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
+        },
+        {
+          "port": "through",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "tx_coupler",
+          "block_type": "CouplerBlock",
+          "label": "TX Coupler",
+          "part_number": "",
+          "signal_level": 0.6000000000000005,
+          "noise_level": -75.55921988956851,
+          "snr_db": 76.1592198895685,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rf_out",
@@ -2563,11 +2708,29 @@
           "block_type": "AntennaBlock",
           "label": "TX Ant.",
           "part_number": "Custom Rev.A",
-          "signal_level": 12.899999999999999,
-          "noise_level": -60.30944436827312,
-          "snr_db": 73.20944436827313,
+          "signal_level": 12.600000000000001,
+          "noise_level": -63.55921988956851,
+          "snr_db": 76.1592198895685,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
+        },
+        {
+          "port": "rf_out",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "tx_rx_leakage",
+          "block_type": "IsolationBlock",
+          "label": "TX-RX Isolation",
+          "part_number": "",
+          "signal_level": -34.4,
+          "noise_level": -110.55921988956851,
+          "snr_db": 76.1592198895685,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rx_out",
@@ -2577,39 +2740,13 @@
           "block_type": "TargetBlock",
           "label": "Target",
           "part_number": "",
-          "signal_level": -110.81089226903109,
-          "noise_level": -184.0203366373042,
-          "snr_db": 73.20944436827313,
+          "signal_level": -111.11089226903108,
+          "noise_level": -187.2701121585996,
+          "snr_db": 76.15921988956852,
           "unit": "dBm",
-          "domain": "RF"
-        },
-        {
-          "port": "rf_out",
-          "headroom_db": null,
-          "validity": "not hardware-qualified",
-          "block_id": "tx_rx_leakage",
-          "block_type": "AttenuatorBlock",
-          "label": "TX-RX Leakage",
-          "part_number": "",
-          "signal_level": -12.100000000000001,
-          "noise_level": -84.50569833836241,
-          "snr_db": 72.40569833836241,
-          "unit": "dBm",
-          "domain": "RF"
-        },
-        {
-          "port": "rf_out",
-          "headroom_db": null,
-          "validity": "not hardware-qualified",
-          "block_id": "rx_sum",
-          "block_type": "SumBlock",
-          "label": "RX Sum",
-          "part_number": "",
-          "signal_level": -12.099999999415623,
-          "noise_level": -84.50569833787677,
-          "snr_db": 72.40569833846115,
-          "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rf_out",
@@ -2619,11 +2756,29 @@
           "block_type": "AntennaBlock",
           "label": "RX Ant.",
           "part_number": "Custom Rev.A",
-          "signal_level": -0.09999999941562265,
-          "noise_level": -72.45950123064107,
-          "snr_db": 72.35950123122544,
+          "signal_level": -99.11089226903108,
+          "noise_level": -92.21427458218307,
+          "snr_db": -6.896617686848018,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
+        },
+        {
+          "port": "rf_out",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "rx_sum",
+          "block_type": "SumBlock",
+          "label": "RX Sum",
+          "part_number": "",
+          "signal_level": -34.39999853210493,
+          "noise_level": -92.15115992524292,
+          "snr_db": 57.75116139313799,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "rf_out",
@@ -2633,11 +2788,13 @@
           "block_type": "LNABlock",
           "label": "RX LNA",
           "part_number": "QPL9504",
-          "signal_level": 17.800000000584376,
-          "noise_level": -54.55196580807442,
-          "snr_db": 72.3519658086588,
+          "signal_level": -16.499998532104932,
+          "noise_level": -73.6000028921143,
+          "snr_db": 57.10000436000937,
           "unit": "dBm",
-          "domain": "RF"
+          "domain": "RF",
+          "auto_plot": "RF path",
+          "budget_plot": "RF path"
         },
         {
           "port": "I_out",
@@ -2647,11 +2804,13 @@
           "block_type": "MixerBlock",
           "label": "I/Q Demod.",
           "part_number": "ADL5380",
-          "signal_level": 10.589700043944564,
-          "noise_level": -61.7366882672365,
-          "snr_db": 72.32638831118106,
+          "signal_level": -23.710298488744744,
+          "noise_level": -79.12411014724645,
+          "snr_db": 55.413811658501714,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         },
         {
           "port": "I_out",
@@ -2661,11 +2820,13 @@
           "block_type": "IFFilterBlock",
           "label": "IF Filter",
           "part_number": "TBD",
-          "signal_level": 9.589700043944564,
-          "noise_level": -84.49760085779332,
-          "snr_db": 94.08730090173788,
+          "signal_level": -24.710298488744744,
+          "noise_level": -101.88502273780327,
+          "snr_db": 77.17472424905853,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         },
         {
           "port": "I_out",
@@ -2675,11 +2836,13 @@
           "block_type": "IQAmplifierBlock",
           "label": "IF FDA",
           "part_number": "THS4551",
-          "signal_level": 29.589700043944564,
-          "noise_level": -64.47706479473032,
-          "snr_db": 94.06676483867489,
+          "signal_level": -4.710298488744744,
+          "noise_level": -80.88228892616515,
+          "snr_db": 76.1719904374204,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         },
         {
           "port": "I_out",
@@ -2689,25 +2852,29 @@
           "block_type": "IFFilterBlock",
           "label": "AA Filter",
           "part_number": "TBD",
-          "signal_level": 28.589700043944564,
-          "noise_level": -65.47706479473032,
-          "snr_db": 94.06676483867489,
+          "signal_level": -5.710298488744744,
+          "noise_level": -81.88228892616515,
+          "snr_db": 76.1719904374204,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         },
         {
           "port": "I_out",
-          "headroom_db": -19.35280104122889,
-          "validity": "combined-signal overload",
+          "headroom_db": 14.947197491460418,
+          "validity": "combined-signal headroom; ADC waveform clips at full scale",
           "block_id": "adc",
           "block_type": "ADCBlock",
           "label": "ADC",
           "part_number": "TBD",
-          "signal_level": 28.589700043944564,
-          "noise_level": -65.16892247778941,
-          "snr_db": 93.75862252173397,
+          "signal_level": -5.710298488744744,
+          "noise_level": -75.63578762640344,
+          "snr_db": 69.9254891376587,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         },
         {
           "port": "range_out",
@@ -2717,11 +2884,13 @@
           "block_type": "RangeFFTBlock",
           "label": "Range FFT",
           "part_number": "",
-          "signal_level": 31.600000000584377,
-          "noise_level": -90.49646626771438,
-          "snr_db": 122.09646626829876,
+          "signal_level": -2.699998532104932,
+          "noise_level": -100.96333141632842,
+          "snr_db": 98.26333288422349,
           "unit": "dBV",
-          "domain": "IF"
+          "domain": "IF",
+          "auto_plot": "IF path",
+          "budget_plot": "IF path"
         }
       ],
       "lo_outputs": [],
@@ -2763,11 +2932,11 @@
           "block": "TX PA",
           "port": "rf_out",
           "unit": "dBm",
-          "value": 1.3999999999999986,
+          "value": 4.4,
           "minimum": null,
           "maximum": 17.0,
           "lower_margin": null,
-          "upper_margin": 15.600000000000001,
+          "upper_margin": 12.6,
           "status": "pass",
           "origin": "configured",
           "source": "Notes/FunRad/Excalidraw/FunRadBlockDiagram.excalidraw.svg; https://www.mouser.com/pdfDocs/QPA9127DataSheet.pdf",
@@ -2797,12 +2966,12 @@
           "block": "RX LNA",
           "port": "rf_out",
           "unit": "dBm",
-          "value": 17.800000000584376,
+          "value": -16.499998532104932,
           "minimum": null,
           "maximum": 17.5,
           "lower_margin": null,
-          "upper_margin": -0.3000000005843759,
-          "status": "above maximum",
+          "upper_margin": 33.99999853210493,
+          "status": "pass",
           "origin": "configured",
           "source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6309/QPL9504EVB-01.pdf",
           "conditions": "5 V, 25 C, EVB-01 matching, 5–6 GHz. Lowest tabulated typical OP1dB across this band.",
@@ -2830,12 +2999,12 @@
           "block": "I/Q Demod.",
           "port": "rf_in",
           "unit": "dBm",
-          "value": 17.800000000584376,
+          "value": -16.499998532104932,
           "minimum": null,
           "maximum": 8.2,
           "lower_margin": null,
-          "upper_margin": -9.600000000584377,
-          "status": "above maximum",
+          "upper_margin": 24.69999853210493,
+          "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
           "conditions": "5 V, 25 C, 5800 MHz, LO 0 dBm, ADJ open (~2.4 V), Table 1.",
@@ -2846,12 +3015,12 @@
           "block": "I/Q Demod.",
           "port": "I_out",
           "unit": "V_peak",
-          "value": 4.7863009235484,
+          "value": 0.09225715830671936,
           "minimum": null,
           "maximum": 1.0,
           "lower_margin": null,
-          "upper_margin": -3.7863009235484,
-          "status": "above maximum",
+          "upper_margin": 0.9077428416932807,
+          "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
           "conditions": "Differential I/Q output swing 2 Vpp into 200 ohm; 5 V, datasheet Table 1.",
@@ -2863,12 +3032,12 @@
           "block": "I/Q Demod.",
           "port": "Q_out",
           "unit": "V_peak",
-          "value": 4.7863009235484,
+          "value": 0.09225715830671936,
           "minimum": null,
           "maximum": 1.0,
           "lower_margin": null,
-          "upper_margin": -3.7863009235484,
-          "status": "above maximum",
+          "upper_margin": 0.9077428416932807,
+          "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
           "conditions": "Differential I/Q output swing 2 Vpp into 200 ohm; 5 V, datasheet Table 1.",
@@ -2880,12 +3049,12 @@
           "block": "IF FDA",
           "port": "I_out",
           "unit": "V_peak",
-          "value": 42.657951883029234,
+          "value": 0.8222427889041709,
           "minimum": null,
           "maximum": 4.54,
           "lower_margin": null,
-          "upper_margin": -38.117951883029235,
-          "status": "above maximum",
+          "upper_margin": 3.717757211095829,
+          "status": "pass",
           "origin": "configured",
           "source": "https://www.ti.com/lit/ds/symlink/ths4551.pdf",
           "conditions": "5 V architecture rail, provisional VOCM=2.5 V and differential RL=1 kohm, 25 C. Rail headroom 0.23 V per output (Table 7.5).",
@@ -2897,12 +3066,12 @@
           "block": "IF FDA",
           "port": "Q_out",
           "unit": "V_peak",
-          "value": 42.657951883029234,
+          "value": 0.8222427889041709,
           "minimum": null,
           "maximum": 4.54,
           "lower_margin": null,
-          "upper_margin": -38.117951883029235,
-          "status": "above maximum",
+          "upper_margin": 3.717757211095829,
+          "status": "pass",
           "origin": "configured",
           "source": "https://www.ti.com/lit/ds/symlink/ths4551.pdf",
           "conditions": "5 V architecture rail, provisional VOCM=2.5 V and differential RL=1 kohm, 25 C. Rail headroom 0.23 V per output (Table 7.5).",
@@ -2914,10 +3083,10 @@
           "block": "ADC",
           "port": "I_in",
           "unit": "V_rms",
-          "value": 26.883450029157558,
+          "value": 0.5181852843744806,
           "minimum": 0.00025,
           "maximum": null,
-          "lower_margin": 26.883200029157557,
+          "lower_margin": 0.5179352843744807,
           "upper_margin": null,
           "status": "pass",
           "origin": "ADC threshold"
@@ -2927,12 +3096,12 @@
           "block": "ADC",
           "port": "I_in",
           "unit": "V_peak",
-          "value": 38.018939634614,
+          "value": 0.7328246569845496,
           "minimum": null,
           "maximum": 4.096,
           "lower_margin": null,
-          "upper_margin": -33.922939634613996,
-          "status": "above maximum",
+          "upper_margin": 3.3631753430154507,
+          "status": "pass",
           "origin": "ADC full scale"
         },
         {
@@ -2940,10 +3109,10 @@
           "block": "ADC",
           "port": "Q_in",
           "unit": "V_rms",
-          "value": 26.883450029157558,
+          "value": 0.5181852843744806,
           "minimum": 0.00025,
           "maximum": null,
-          "lower_margin": 26.883200029157557,
+          "lower_margin": 0.5179352843744807,
           "upper_margin": null,
           "status": "pass",
           "origin": "ADC threshold"
@@ -2953,12 +3122,12 @@
           "block": "ADC",
           "port": "Q_in",
           "unit": "V_peak",
-          "value": 38.018939634614,
+          "value": 0.7328246569845496,
           "minimum": null,
           "maximum": 4.096,
           "lower_margin": null,
-          "upper_margin": -33.922939634613996,
-          "status": "above maximum",
+          "upper_margin": 3.3631753430154507,
+          "status": "pass",
           "origin": "ADC full scale"
         },
         {
@@ -3051,7 +3220,7 @@
           {
             "block_id": "tx_attenuator",
             "parameter": "attenuation_db",
-            "nominal": 13.0,
+            "nominal": 10.0,
             "minus": 0.5,
             "plus": 0.5,
             "status": "provisional",
@@ -3063,6 +3232,15 @@
             "nominal": 19.0,
             "minus": 1.0,
             "plus": 1.0,
+            "status": "provisional",
+            "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
+          },
+          {
+            "block_id": "tx_output_attenuator",
+            "parameter": "attenuation_db",
+            "nominal": 3.3,
+            "minus": 0.3,
+            "plus": 0.3,
             "status": "provisional",
             "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
           },
@@ -3139,25 +3317,25 @@
             "source": "Engineering analysis assumption; see Obsidian Simulation Tolerances and Reporting. Not a datasheet limit."
           }
         ],
-        "corner_count": 4096,
+        "corner_count": 8192,
         "fft_metrics": {
           "range_fft": {
-            "passed": 0,
-            "evaluated": 4096,
+            "passed": 6359,
+            "evaluated": 8192,
             "snr_threshold_db": {
               "min": 10.0,
               "max": 10.0
             },
             "snr_limit_range_m": {
-              "min": 145.73367300193254,
-              "max": 174.34018345998632
+              "min": 204.99701030076207,
+              "max": 409.70524723641984
             },
             "adc_limit_range_m": {
-              "min": 58.96054013383467,
+              "min": 56.95888162200507,
               "max": 119.00397099062864
             },
             "adc_margin_db": {
-              "min": -4.17999239911164,
+              "min": -4.779992399111663,
               "max": 8.020007600888363
             },
             "acquired_samples": {
@@ -3185,7 +3363,7 @@
               "max": 3.415604176432292
             },
             "max_range_m": {
-              "min": 58.96054013383467,
+              "min": 56.95888162200507,
               "max": 119.00397099062864
             },
             "max_doppler_velocity_ms": {
@@ -3197,8 +3375,8 @@
               "max": 75051.9214195842
             },
             "snr_db": {
-              "min": 21.539945895954872,
-              "max": 24.653449410831286
+              "min": 27.467450556445172,
+              "max": 39.49641051025162
             },
             "bandwidth_hz": {
               "min": 150000000.0,
@@ -3220,15 +3398,15 @@
             "max": 10.0
           },
           "snr_limit_range_m": {
-            "min": 145.73367300193254,
-            "max": 174.34018345998632
+            "min": 204.99701030076207,
+            "max": 409.70524723641984
           },
           "adc_limit_range_m": {
-            "min": 58.96054013383467,
+            "min": 56.95888162200507,
             "max": 119.00397099062864
           },
           "adc_margin_db": {
-            "min": -4.17999239911164,
+            "min": -4.779992399111663,
             "max": 8.020007600888363
           },
           "acquired_samples": {
@@ -3256,7 +3434,7 @@
             "max": 3.415604176432292
           },
           "max_range_m": {
-            "min": 58.96054013383467,
+            "min": 56.95888162200507,
             "max": 119.00397099062864
           },
           "max_doppler_velocity_ms": {
@@ -3268,8 +3446,8 @@
             "max": 75051.9214195842
           },
           "snr_db": {
-            "min": 21.539945895954872,
-            "max": 24.653449410831286
+            "min": 27.467450556445172,
+            "max": 39.49641051025162
           },
           "bandwidth_hz": {
             "min": 150000000.0,
@@ -3329,16 +3507,16 @@
           },
           "tx_attenuator": {
             "signal_level": {
-              "min": -18.3,
-              "max": -16.9
+              "min": -15.3,
+              "max": -13.9
             },
             "noise_level": {
               "min": -92.2142746036713,
               "max": -92.2142746036713
             },
             "snr_db": {
-              "min": 73.9142746036713,
-              "max": 75.3142746036713
+              "min": 76.9142746036713,
+              "max": 78.3142746036713
             }
           },
           "lo_level_trim": {
@@ -3357,16 +3535,16 @@
           },
           "tx_pa": {
             "signal_level": {
-              "min": -0.3000000000000007,
-              "max": 3.1000000000000014
+              "min": 2.6999999999999993,
+              "max": 6.1
             },
             "noise_level": {
               "min": -72.8142746036713,
               "max": -70.8142746036713
             },
             "snr_db": {
-              "min": 72.5142746036713,
-              "max": 73.91427460367129
+              "min": 75.5142746036713,
+              "max": 76.91427460367129
             }
           },
           "lo_split": {
@@ -3383,18 +3561,18 @@
               "max": 84.66073774669192
             }
           },
-          "tx_coupler": {
+          "tx_output_attenuator": {
             "signal_level": {
-              "min": -1.0000000000000007,
-              "max": 2.8000000000000016
+              "min": -0.9000000000000004,
+              "max": 3.0999999999999996
             },
             "noise_level": {
-              "min": -73.5055623128891,
-              "max": -71.11202505643998
+              "min": -76.35037953238103,
+              "max": -73.78307414958518
             },
             "snr_db": {
-              "min": 72.5055623128891,
-              "max": 73.91202505643997
+              "min": 75.45037953238102,
+              "max": 76.88307414958517
             }
           },
           "lo_split_a": {
@@ -3425,183 +3603,197 @@
               "max": 84.34963044829638
             }
           },
+          "tx_coupler": {
+            "signal_level": {
+              "min": -1.6000000000000003,
+              "max": 2.8
+            },
+            "noise_level": {
+              "min": -77.03073706463329,
+              "max": -74.07861897451177
+            },
+            "snr_db": {
+              "min": 75.43073706463329,
+              "max": 76.87861897451177
+            }
+          },
           "tx_antenna": {
             "signal_level": {
-              "min": 10.0,
+              "min": 9.4,
               "max": 15.8
             },
             "noise_level": {
-              "min": -62.5055623128891,
-              "max": -58.112025056439975
+              "min": -66.03073706463329,
+              "max": -61.07861897451177
             },
             "snr_db": {
-              "min": 72.5055623128891,
-              "max": 73.91202505643997
-            }
-          },
-          "target": {
-            "signal_level": {
-              "min": -113.71089226903108,
-              "max": -107.91089226903108
-            },
-            "noise_level": {
-              "min": -186.21645458192017,
-              "max": -181.82291732547105
-            },
-            "snr_db": {
-              "min": 72.5055623128891,
-              "max": 73.91202505643997
+              "min": 75.43073706463329,
+              "max": 76.87861897451177
             }
           },
           "tx_rx_leakage": {
             "signal_level": {
-              "min": -15.0,
-              "max": -9.2
+              "min": -36.6,
+              "max": -32.2
             },
             "noise_level": {
-              "min": -86.2439373348312,
-              "max": -82.60987400721469
+              "min": -112.03073706463329,
+              "max": -109.07861897451177
             },
             "snr_db": {
-              "min": 71.2439373348312,
-              "max": 73.40987400721468
+              "min": 75.43073706463329,
+              "max": 76.87861897451177
             }
           },
-          "rx_sum": {
+          "target": {
             "signal_level": {
-              "min": -14.999999999415621,
-              "max": -9.199999999415619
+              "min": -114.31089226903109,
+              "max": -107.91089226903108
             },
             "noise_level": {
-              "min": -86.24393733439416,
-              "max": -82.6098740066941
+              "min": -189.74162933366438,
+              "max": -184.78951124354285
             },
             "snr_db": {
-              "min": 71.24393733497854,
-              "max": 73.40987400727848
+              "min": 75.43073706463329,
+              "max": 76.87861897451177
             }
           },
           "rx_antenna": {
             "signal_level": {
-              "min": -3.9999999994156212,
-              "max": 3.8000000005843813
+              "min": -103.31089226903109,
+              "max": -94.91089226903108
             },
             "noise_level": {
-              "min": -75.15755512359587,
-              "max": -69.58609712673395
+              "min": -92.21427459400971,
+              "max": -92.21427455577955
             },
             "snr_db": {
-              "min": 71.15755512418025,
-              "max": 73.38609712731832
+              "min": -11.096617675021378,
+              "max": -2.696617713251527
+            }
+          },
+          "rx_sum": {
+            "signal_level": {
+              "min": -36.59999907382077,
+              "max": -32.199997673543336
+            },
+            "noise_level": {
+              "min": -92.16920510429411,
+              "max": -92.12577978322885
+            },
+            "snr_db": {
+              "min": 55.56920603047334,
+              "max": 59.925782109685514
             }
           },
           "rx_lna": {
             "signal_level": {
-              "min": 13.100000000584377,
-              "max": 22.50000000058438
+              "min": -19.49999907382077,
+              "max": -13.499997673543337
             },
             "noise_level": {
-              "min": -58.04354025937191,
-              "max": -50.882207127532595
+              "min": -74.41553104226945,
+              "max": -72.77814769380849
             },
             "snr_db": {
-              "min": 71.14354025995628,
-              "max": 73.38220712811697
+              "min": 54.915531968448676,
+              "max": 59.27815002026516
             }
           },
           "iq_demodulator": {
             "signal_level": {
-              "min": 5.3897000439445675,
-              "max": 15.789700043944565
+              "min": -27.210299030460583,
+              "max": -20.210297630183153
             },
             "noise_level": {
-              "min": -65.69689664372581,
-              "max": -57.58150154581273
+              "min": -80.16016373430682,
+              "max": -78.05012415735656
             },
             "snr_db": {
-              "min": 71.08659668767038,
-              "max": 73.3712015897573
+              "min": 52.94986470384624,
+              "max": 57.839826527173415
             }
           },
           "if_filter_1": {
             "signal_level": {
-              "min": 4.189700043944567,
-              "max": 14.989700043944564
+              "min": -28.410299030460582,
+              "max": -21.010297630183153
             },
             "noise_level": {
-              "min": -88.65780923428264,
-              "max": -80.14241413636954
+              "min": -103.12107632486364,
+              "max": -100.61103674791337
             },
             "snr_db": {
-              "min": 92.84750927822718,
-              "max": 95.13211418031412
+              "min": 74.71077729440304,
+              "max": 79.60073911773023
             }
           },
           "if_fda": {
             "signal_level": {
-              "min": 23.68970004394457,
-              "max": 35.489700043944566
+              "min": -8.910299030460582,
+              "max": -0.5102976301831532
             },
             "noise_level": {
-              "min": -69.09802692453917,
-              "max": -59.63568918057743
+              "min": -82.19920457021485,
+              "max": -79.41944528293169
             },
             "snr_db": {
-              "min": 92.78772696848374,
-              "max": 95.125389224522
+              "min": 73.28890553975427,
+              "max": 78.90914765274854
             }
           },
           "if_filter_2": {
             "signal_level": {
-              "min": 22.48970004394457,
-              "max": 34.68970004394457
+              "min": -10.110299030460581,
+              "max": -1.3102976301831533
             },
             "noise_level": {
-              "min": -70.29802692453917,
-              "max": -60.43568918057743
+              "min": -83.39920457021485,
+              "max": -80.21944528293169
             },
             "snr_db": {
-              "min": 92.78772696848374,
-              "max": 95.125389224522
+              "min": 73.28890553975427,
+              "max": 78.90914765274854
             }
           },
           "adc": {
             "signal_level": {
-              "min": 22.48970004394457,
-              "max": 34.68970004394457
+              "min": -10.110299030460581,
+              "max": -1.3102976301831533
             },
             "noise_level": {
-              "min": -69.42329437506098,
-              "max": -60.33679788993737
+              "min": -75.95079903555131,
+              "max": -75.17975898935771
             },
             "snr_db": {
-              "min": 91.91299441900554,
-              "max": 95.02649793388196
+              "min": 65.84050000509072,
+              "max": 73.86946135917457
             },
             "headroom_db": {
-              "min": -25.452801041228895,
-              "max": -13.252801041228896
+              "min": 10.547196632898828,
+              "max": 19.347198033176255
             }
           },
           "range_fft": {
             "signal_level": {
-              "min": 25.500000000584382,
-              "max": 37.70000000058438
+              "min": -7.099999073820769,
+              "max": 1.7000023264566588
             },
             "noise_level": {
-              "min": -94.75083816498595,
-              "max": -85.66434167986235
+              "min": -101.27834282547627,
+              "max": -100.50730277928268
             },
             "snr_db": {
-              "min": 120.25083816557033,
-              "max": 123.36434168044674
+              "min": 94.1783437516555,
+              "max": 102.20730510573935
             }
           }
         },
         "level_checks": {
           "pll_divider.out2.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": -1.4,
               "max": -1.2000000000000002
@@ -3616,8 +3808,8 @@
             }
           },
           "tx_attenuator.rf_in.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": -4.8,
               "max": -4.4
@@ -3628,20 +3820,20 @@
             }
           },
           "tx_pa.rf_out.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": -0.3000000000000007,
-              "max": 3.1000000000000014
+              "min": 2.6999999999999993,
+              "max": 6.1
             },
             "upper_margin": {
-              "min": 13.899999999999999,
-              "max": 17.3
+              "min": 10.9,
+              "max": 14.3
             }
           },
           "lo_level_trim.rf_out.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 7.2,
               "max": 7.6
@@ -3652,20 +3844,20 @@
             }
           },
           "rx_lna.rf_out.configured": {
-            "passed": 1760,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 13.100000000584377,
-              "max": 22.50000000058438
+              "min": -19.49999907382077,
+              "max": -13.499997673543337
             },
             "upper_margin": {
-              "min": -5.000000000584379,
-              "max": 4.399999999415623
+              "min": 30.999997673543337,
+              "max": 36.999999073820774
             }
           },
           "iq_demodulator.lo_in.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 0.6000000000000005,
               "max": 1.0
@@ -3680,116 +3872,116 @@
             }
           },
           "iq_demodulator.rf_in.configured": {
-            "passed": 0,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 13.100000000584377,
-              "max": 22.50000000058438
+              "min": -19.49999907382077,
+              "max": -13.499997673543337
             },
             "upper_margin": {
-              "min": -14.30000000058438,
-              "max": -4.900000000584377
+              "min": 21.699997673543336,
+              "max": 27.69999907382077
             }
           },
           "iq_demodulator.I_out.configured": {
-            "passed": 0,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 2.6302679920723446,
-              "max": 8.70963590014678
+              "min": 0.06165950676092109,
+              "max": 0.13803846343295023
             },
             "upper_margin": {
-              "min": -7.709635900146781,
-              "max": -1.6302679920723446
+              "min": 0.8619615365670498,
+              "max": 0.9383404932390789
             }
           },
           "iq_demodulator.Q_out.configured": {
-            "passed": 0,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 2.6302679920723446,
-              "max": 8.70963590014678
+              "min": 0.06165950676092109,
+              "max": 0.13803846343295023
             },
             "upper_margin": {
-              "min": -7.709635900146781,
-              "max": -1.6302679920723446
+              "min": 0.8619615365670498,
+              "max": 0.9383404932390789
             }
           },
           "if_fda.I_out.configured": {
-            "passed": 0,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 21.627185238725264,
-              "max": 84.13951417018033
+              "min": 0.506990762335291,
+              "max": 1.3335217893380478
             },
             "upper_margin": {
-              "min": -79.59951417018033,
-              "max": -17.087185238725265
+              "min": 3.2064782106619525,
+              "max": 4.033009237664709
             }
           },
           "if_fda.Q_out.configured": {
-            "passed": 0,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 21.627185238725264,
-              "max": 84.13951417018033
+              "min": 0.506990762335291,
+              "max": 1.3335217893380478
             },
             "upper_margin": {
-              "min": -79.59951417018033,
-              "max": -17.087185238725265
+              "min": 3.2064782106619525,
+              "max": 4.033009237664709
             }
           },
           "adc.I_in.ADC threshold": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 13.319410446437164,
-              "max": 54.26065127856572
+              "min": 0.3122374909890879,
+              "max": 0.8599735985792616
             },
             "lower_margin": {
-              "min": 13.319160446437165,
-              "max": 54.260401278565716
+              "min": 0.3119874909890879,
+              "max": 0.8597235985792616
             }
           },
           "adc.I_in.ADC full scale": {
-            "passed": 0,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 18.83649089616532,
-              "max": 76.73614894134467
+              "min": 0.44157049443811514,
+              "max": 1.2161863263935877
             },
             "upper_margin": {
-              "min": -72.64014894134466,
-              "max": -14.74049089616532
+              "min": 2.8798136736064124,
+              "max": 3.654429505561885
             }
           },
           "adc.Q_in.ADC threshold": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 13.319410446437164,
-              "max": 54.26065127856572
+              "min": 0.3122374909890879,
+              "max": 0.8599735985792616
             },
             "lower_margin": {
-              "min": 13.319160446437165,
-              "max": 54.260401278565716
+              "min": 0.3119874909890879,
+              "max": 0.8597235985792616
             }
           },
           "adc.Q_in.ADC full scale": {
-            "passed": 0,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
-              "min": 18.83649089616532,
-              "max": 76.73614894134467
+              "min": 0.44157049443811514,
+              "max": 1.2161863263935877
             },
             "upper_margin": {
-              "min": -72.64014894134466,
-              "max": -14.74049089616532
+              "min": 2.8798136736064124,
+              "max": 3.654429505561885
             }
           },
           "lo_split_a.out1.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 0.6000000000000005,
               "max": 1.0
@@ -3804,8 +3996,8 @@
             }
           },
           "lo_split_a.out2.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 0.6000000000000005,
               "max": 1.0
@@ -3820,8 +4012,8 @@
             }
           },
           "lo_split_b.out1.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 0.6000000000000005,
               "max": 1.0
@@ -3836,8 +4028,8 @@
             }
           },
           "lo_split_b.out2.configured": {
-            "passed": 4096,
-            "evaluated": 4096,
+            "passed": 8192,
+            "evaluated": 8192,
             "value": {
               "min": 0.6000000000000005,
               "max": 1.0
@@ -3853,21 +4045,11 @@
           }
         },
         "detection": {
-          "passed": 0,
-          "evaluated": 4096
+          "passed": 6359,
+          "evaluated": 8192
         }
       },
-      "warnings": [
-        "RX LNA rf_out: above maximum (configured).",
-        "I/Q Demod. rf_in: above maximum (configured).",
-        "I/Q Demod. I_out: above maximum (configured).",
-        "I/Q Demod. Q_out: above maximum (configured).",
-        "IF FDA I_out: above maximum (configured).",
-        "IF FDA Q_out: above maximum (configured).",
-        "ADC I_in: above maximum (ADC full scale).",
-        "ADC Q_in: above maximum (ADC full scale).",
-        "ADC: target-only ADC overload at a tolerance corner (-25.45 dB headroom); linear results are invalid there."
-      ]
+      "warnings": []
     }
   ]
 }

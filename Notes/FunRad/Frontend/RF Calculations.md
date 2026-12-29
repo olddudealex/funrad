@@ -74,10 +74,12 @@ This deliberately accumulates worst-case limits. Statistical RSS tolerancing wou
 At the example attenuator setting, with the two dividers after the VCO (PLL split, then TX/LO split),
 
 $$
-P_{TX,out}=2-3-3-13+19=2\ \mathrm{dBm}.
+P_{TX,out}=2-3-3-10+19-3.3=1.7\ \mathrm{dBm}.
 $$
 
-Let the signed PE43711 entry be $g_A=-13\ \mathrm{dB}$. The workbook model for attenuation accuracy is
+The last term is the fixed attenuator after the PA.
+
+Let the signed PE43711 entry be $g_A=-10\ \mathrm{dB}$. The workbook model for attenuation accuracy is
 
 $$
 \Delta A=-\left[(0.06\ \mathrm{dB/dB})g_A+0.25\ \mathrm{dB}\right].
@@ -86,7 +88,7 @@ $$
 Therefore
 
 $$
-\Delta A=-\left[0.06(-13)+0.25\right]=0.53\ \mathrm{dB}.
+\Delta A=-\left[0.06(-10)+0.25\right]=0.35\ \mathrm{dB}.
 $$
 
 The coefficients are device-model inputs; they must remain visible beside the formula rather than being embedded as unexplained numbers.

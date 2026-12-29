@@ -35,10 +35,13 @@ With the weakest VCO, Fin gets -4 dBm, minus the extra loss of the divider and t
 | --- | --- | ---: | ---: | --- |
 | First 1:2 divider | Planar Wilkinson | -3 | -1 | From the VCO, see above |
 | Second 1:2 divider | Planar Wilkinson | -3 | -4 | Ideal division shown; layout loss must be added later |
-| Step attenuator | PE43711B-Z | -13 | -17 | One operating example, not the only setting |
-| PA | QPA9127 | +19 | 2 | Nominal output for the example setting |
+| Step attenuator | PE43711B-Z | -10 | -14 | One operating example, not the only setting. Includes its own insertion loss, 2.4 dB |
+| PA | QPA9127 | +19 | 5 | Nominal output for the example setting |
+| Fixed attenuator | 22 Ω in series, 300 Ω to ground on both sides | -3.3 | 1.7 | Improves the PA output match, see below |
 
-The directional coupler after the PA provides a measurement or monitoring path. Its coupling, through loss, directivity, detector/interface, and calibration method still need to be selected during schematic work.
+**Why a fixed attenuator after the PA?** At 5.8 GHz the output return loss of the QPA9127 is only about 3 dB: it reflects about half of the power that comes back from the coupler or the antenna. The TX power would then change with the antenna match across the chirp. The attenuator improves the return loss to more than 9 dB. The price is 3.3 dB of maximum output power, now about +8.7 dBm at the attenuator output. The step attenuator is set 3 dB lower to keep almost the same TX power. To bypass the fixed attenuator, fit 0 Ω in series and leave out the two resistors to ground.
+
+The directional coupler after the fixed attenuator provides a measurement or monitoring path. Its coupling, through loss, directivity, detector/interface, and calibration method still need to be selected during schematic work.
 
 ## LO distribution
 
