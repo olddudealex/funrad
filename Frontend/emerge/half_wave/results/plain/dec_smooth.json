@@ -1,0 +1,42 @@
+{
+ "what": "comb",
+ "case": "smooth4.5",
+ "Dk": 4.5,
+ "tand": 0.02,
+ "Rq_underside_um": 0,
+ "Rq_L2_um": 0,
+ "nickel": false,
+ "mesh": "wave_baseline",
+ "design": "plain half-wave",
+ "drawn_mm": {
+  "width": 0.37,
+  "gap": 0.6,
+  "length": 13.5,
+  "feed": 3.0,
+  "feed_spacing": 6.0,
+  "port_width": 5.0
+ },
+ "etch_per_edge_mm": 0.0,
+ "solved_mm": {
+  "width": 0.37,
+  "gap": 0.6,
+  "length": 13.5,
+  "feed": 3.0,
+  "feed_spacing": 6.0,
+  "port_width": 5.0
+ },
+ "reason": "same Dk with smooth copper",
+ "parent": "dec_rough",
+ "tetrahedra": 269431,
+ "mesh_sha256": "540e2d9f50b9b1c2bd6db30d495e5ad89d920c5d7a7186ce88c1165499293813",
+ "solve_seconds": 83.70682640001178,
+ "peak_RAM_GB": 14.773911552,
+ "reciprocity": 5.658071685729668e-07,
+ "largest_singular_value": 0.9373561647385213,
+ "length_mm": 24.83651803615609,
+ "faces": {
+  "underside": 2,
+  "top_and_sides": 22,
+  "L2": 1
+ }
+}

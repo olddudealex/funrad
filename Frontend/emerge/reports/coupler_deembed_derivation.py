@@ -1,4 +1,6 @@
-"""Teaching figures from explicit wave paths and saved extraction metrics.
+"""Line-pair, load and phase-test figures from saved extraction metrics.
+
+The wave diagrams are drawn by coupler_deembed_diagram, in one shared style.
 
 Run python -m reports.coupler_deembed_derivation. No new fits or FEM.
 """
@@ -8,7 +10,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
-from .coupler_deembed import OUT, C0
+from .coupler_deembed import OUT, C0, HSRC, load, db
+from coupon_10mm.report_line_parameters import smith_grid
 
 BLUE, ORANGE, GREY = '#2369a1', '#b95d13', '#536570'
 
@@ -25,44 +28,8 @@ def arrow(ax, x0, x1, y, label, colour=BLUE):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    fig,ax=plt.subplots(figsize=(11,4.7))
-    block(ax,1,1.5,1.5,2,'Launch A\nconnector → track','#fff0de')
-    block(ax,7.5,1.5,1.5,2,'Launch B\ntrack → connector','#fff0de')
-    ax.plot([2.5,7.5],[2.5,2.5],color=GREY,lw=5)
-    ax.text(5,2.65,r'$x=e^{-\gamma\ell}$ per pass',ha='center',fontsize=12)
-    for x,label in [(1,'VNA plane'),(2.5,'pad centre'),(7.5,'pad centre'),(9,'VNA plane')]:
-        ax.plot([x,x],[.95,4.0],ls=':',color=GREY,lw=1)
-        ax.text(x,4.1,label,ha='center',fontsize=9)
-    arrow(ax,0,1,2.5,r'$a_1$'); arrow(ax,9,10,2.5,r'$b_2$')
-    arrow(ax,2.6,7.4,3.55,'')
-    ax.text(2.7,3.7,r'$u$',ha='left',color=BLUE,fontsize=12)
-    ax.text(7.3,3.7,r'$xu$',ha='right',color=BLUE,fontsize=12)
-    arrow(ax,7.4,2.6,1.25,'',ORANGE)
-    ax.text(2.7,1.4,r'$e_{11}x^2u$',ha='left',color=ORANGE,fontsize=12)
-    ax.text(7.3,1.4,r'$e_{11}xu$',ha='right',color=ORANGE,fontsize=12)
-    ax.text(5,.45,r'At A: returning wave reflects again → $q u=e_{11}^{2}x^{2}u$',ha='center',fontsize=12)
-    ax.text(9.7,1.55,r'$a_2=0$',ha='center',fontsize=11)
-    ax.set(xlim=(-.2,10.4),ylim=(0,4.8)); ax.axis('off')
-    ax.set_title('One internal round trip: two propagations and two reflections',fontsize=14)
-    fig.tight_layout(); fig.savefig(OUT/'wave_paths.png',dpi=170);plt.close(fig)
-
-    fig,axes=plt.subplots(1,2,figsize=(12,5),gridspec_kw={'width_ratios':[1.15,1]})
-    ax=axes[0];block(ax,2,1.5,2,4,'Four-port\ncore\n$\mathbf{S}_c$','#deebfa')
-    for i,y in enumerate([4.9,3.9,2.9,1.9]):
-        block(ax,-.3,y-.27,1.1,.55,f'Fixture {i+1}','#fff0de')
-        ax.plot([-1,-.3],[y,y],color=GREY);ax.plot([.8,2],[y,y],color=GREY)
-    ax.text(-.9,5.75,'connector\nplanes',ha='center',fontsize=10)
-    ax.text(1.4,5.75,'core\nplanes',ha='center',fontsize=10)
-    ax.text(1.1,1.0,'Each fixture connects to one port only:\nfixture matrices are diagonal.',ha='center',fontsize=11)
-    ax.set(xlim=(-1.5,4.5),ylim=(.3,6.6));ax.axis('off')
-    ax=axes[1];block(ax,1.5,2,2,1,'One fixture\n(port i)','#fff0de');block(ax,5.2,2,1.8,1,'Core','#deebfa')
-    arrow(ax,0,1.4,3.6,r'$a_i$');arrow(ax,1.4,0,1.4,r'$b_i$',ORANGE)
-    arrow(ax,3.6,5.1,3.6,r'$c_i$');arrow(ax,5.1,3.6,1.4,r'$d_i$',ORANGE)
-    ax.text(3.4,.4,r'$b_i=f_{11,i}a_i+h_i d_i$'+'\n'+r'$c_i=h_i a_i+f_{22,i}d_i$',ha='center',fontsize=13)
-    ax.set(xlim=(-.4,7.3),ylim=(0,5));ax.axis('off')
-    fig.suptitle('Same fixture equations at all four ports; vectors collect the four waves',fontsize=14)
-    fig.tight_layout();fig.savefig(OUT/'four_port_waves.png',dpi=170);plt.close(fig)
-
+    artificial_phase_location()
+    load_reflections()
     metrics=json.loads((OUT/'metrics.json').read_text())
     fig,axes=plt.subplots(1,2,figsize=(12,5.2),constrained_layout=True)
     f=np.linspace(5.3,6.3,501)
@@ -73,19 +40,74 @@ def main():
     axes[0].set(xlabel='Frequency (GHz)',ylabel='Round-trip phase leverage (0…2)',ylim=(0,2.1),
                 title='Line pairs: phase separation changes with frequency')
     axes[0].legend(fontsize=9);axes[0].grid(alpha=.25)
-    labels=['All three lines','10 + 90 mm','10 + 40 mm','40 + 90 mm',
-            'No launch reflections','Reflections ×1.5','Reflection phase +60°','Reflection phase −60°']
-    horizontal=list(metrics['horizontal'].values())
+    labels=['All three lines','10 + 90 mm','10 + 40 mm','40 + 90 mm']
+    horizontal=list(metrics['horizontal'].values())[:4]
     assert len(horizontal)==len(labels)
     for i,(label,row) in enumerate(zip(labels,horizontal)):
-        d=row['directivity']['at_5p8GHz_dB'];rms=row['median_fit_rms']
-        axes[1].plot(d,i,'o',color=BLUE if i<4 else ORANGE)
-        axes[1].text(d+.25,i,f'{d:.1f} dB; RMS {rms:.4f}',va='center',fontsize=8)
-    axes[1].set_yticks(range(8),labels,fontsize=8)
-    axes[1].invert_yaxis();axes[1].set(xlim=(7,32),xlabel='Extracted D at 5.8 GHz (dB)',
-        title='Same coupler data, eight fixture assumptions')
+        d=row['directivity']['at_5p8GHz_dB']
+        axes[1].plot(d,i,'o',color=BLUE)
+        axes[1].text(d+.25,i,f'{d:.1f} dB',va='center',fontsize=9)
+    axes[1].set_yticks(range(4),labels,fontsize=8)
+    shared_rms=np.median([row['median_fit_rms'] for row in horizontal])
+    axes[1].invert_yaxis();axes[1].set(xlim=(8,17),xlabel='Extracted horizontal D at 5.8 GHz (dB)',
+        title=f'Four measured-line launch fits\nMedian data-fit RMS ≈ {shared_rms:.4f} (linear S units)')
+    axes[1].title.set_fontsize(10)
     axes[1].grid(axis='x',alpha=.25)
     fig.savefig(OUT/'conditioning_and_variants.png',dpi=170);plt.close(fig)
+
+
+def load_reflections():
+    """Overlay indicated load S11; a was the LOAD calibration standard."""
+    fig,ax=plt.subplots(figsize=(9,4.7),constrained_layout=True)
+    smith,sa=plt.subplots(figsize=(6.8,6.1),constrained_layout=True)
+    smith_grid(sa,zoom=True)
+    sa.set(xlim=(-.16,.16),ylim=(-.16,.16))
+    for name,color in zip('abc',[BLUE,ORANGE,'#238350']):
+        f,s=load(HSRC/f'S11_load_{name}.s1p')
+        y=db(s[:,0]);i=np.argmin(abs(f-5.8))
+        label=f'Load {name}: {y[i]:.1f} dB at 5.8 GHz'
+        if name=='a':label+=' (calibration LOAD)'
+        ax.plot(f,y,lw=1,color=color,label=label)
+        ax.plot(f[i],y[i],'o',ms=4,color=color)
+        g=s[:,0]
+        sa.plot(g.real,g.imag,lw=.7,alpha=.65,color=color,label=f'Load {name}')
+        sa.plot(g[i].real,g[i].imag,'*',ms=13,color=color,
+                markeredgecolor='black',markeredgewidth=.7,zorder=10)
+    ax.axvspan(5.725,5.875,alpha=.12,color=GREY)
+    ax.set(xlabel='Frequency (GHz)',ylabel='Indicated load S11 (dB)',xlim=(5.3,6.3),
+           title='Measured a/b/c loads at their connector planes\nCalibration used load a; its absolute match is not independently known')
+    ax.grid(alpha=.25);ax.legend(fontsize=9,loc='lower right')
+    fig.savefig(OUT/'load_s11.png',dpi=180);plt.close(fig)
+    sa.set_title('Load S11: zoomed 50 Ω Smith chart\nStars: 5.8 GHz; grid resistance normalised to 50 Ω',fontsize=12)
+    sa.set(xlabel=r'Re($\Gamma$)',ylabel=r'Im($\Gamma$)')
+    sa.legend(fontsize=10,loc='upper right')
+    smith.savefig(OUT/'load_smith.png',dpi=180);plt.close(smith)
+
+
+def artificial_phase_location():
+    """The artificial rotation acts on a reflection, not a series phase shifter."""
+    fig,ax=plt.subplots(figsize=(12,5.3))
+    block(ax,2,2.1,3.7,1.5,'Fixture: launch + feed','#fff0de')
+    block(ax,9,2.1,2.2,1.5,'Coupler core\nrefitted $\mathbf{S}_c$','#deebfa')
+    ax.plot([.3,2],[2.85,2.85],color=GREY,lw=2)
+    ax.plot([5.7,9],[2.85,2.85],color=GREY,lw=2)
+    ax.text(.9,3.05,'SMA plane',ha='center',fontsize=10)
+    ax.plot([5.7,5.7],[.6,4.6],ls=':',color=GREY,lw=1.2)
+    ax.text(5.7,4.7,'Core-side fixture plane',ha='center',fontsize=10)
+    arrow(ax,5.9,8.8,3.8,r'$h_f$ unchanged',BLUE)
+    arrow(ax,8.8,5.9,1.9,r'$d_i$: incident from core',GREY)
+    arrow(ax,5.9,8.8,.85,r'$f_{22}^{\prime}d_i$: reflected back to core','#bd3434')
+    ax.annotate('',xy=(5.9,.85),xytext=(5.9,1.9),
+                arrowprops=dict(arrowstyle='->',connectionstyle='arc3,rad=.8',color='#bd3434',lw=1.8))
+    ax.text(3.2,1.25,r'$f_{22}^{\prime}=f_{22}e^{-j60^\circ}$',ha='center',fontsize=16,color='#bd3434',
+            bbox=dict(boxstyle='round,pad=.35',fc='#fff3f3',ec='#bd3434'))
+    ax.text(3.7,3.95,r'$f_{11}$ unchanged',ha='center',fontsize=12)
+    ax.text(5.8,5.4,'Artificial −60° case: change the assumed core-side reflection on ALL FOUR fixtures',
+            ha='center',fontsize=13)
+    ax.text(5.8,.1,'One fixture shown. No series phase shifter is inserted; the same measured data are fitted again.',
+            ha='center',fontsize=11)
+    ax.set(xlim=(0,11.8),ylim=(-.2,5.85));ax.axis('off')
+    fig.tight_layout();fig.savefig(OUT/'artificial_phase_location.png',dpi=180);plt.close(fig)
 
 
 if __name__=='__main__':main()

@@ -14,11 +14,11 @@ from simulation.geometry import install_polygon_dedupe
 SOURCE=Path(__file__).resolve().parents[1]/'results_redesign'/'final51_copper9_e61849bc8c'/'layout.json'
 
 
-def build(p,name):
+def build(p,name,return_air=False):
     em.cleanup()
     install_polygon_dedupe()
     model=em.Simulation(name)
-    mat=em.Material(er=p['er'],tand=p['tand'])
+    mat=em.Material(er=p['er'],tand=p['tand'],cond=p.get('dielectric_conductivity',0.))
     copper=em.Material(cond=p['conductivity'],name='Copper' if p.get('lossy',True) else 'PEC')
     pcb=em.geo.PCBNew(p['h'],unit=1e-3,material=mat,layers=2,
           trace_material=copper,thick_traces=True,trace_thickness=p['copper']*1e-3)
@@ -40,7 +40,7 @@ def build(p,name):
     for i,(x,y) in enumerate(((0,1.25),(length,1.25),(0,-1.25),(length,-1.25))):
         port=em.geo.Plate(np.array([x,y-p['port_width']/2,-p['h']])*1e-3,
                np.array([0,p['port_width'],0])*1e-3,
-               np.array([0,0,p['h']+p['air']])*1e-3,name=f'P{i+1}')
+               np.array([0,0,p['h']+p.get('port_height',p['air'])])*1e-3,name=f'P{i+1}')
         port.properties+=em.WavePortAttribute(i+1,'TEM',False,1.85,np.array([x,y,0])*1e-3)
         ports.append(port)
     gmsh.model.occ.synchronize()
@@ -51,4 +51,5 @@ def build(p,name):
               outline_sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
               box_z=[-p['h']-p['copper'],p['air']],
               air_bounds_mm=[[v*1000 for v in gmsh.model.getBoundingBox(*dt)] for dt in air.dimtags])
-    return model,metal,ground,substrate,ports,info
+    result=(model,metal,ground,substrate,ports,info)
+    return result+(air,) if return_air else result

@@ -1,0 +1,7 @@
+{
+  "status": "failed_during_second_frequency",
+  "first_frequency_solver_completed": true,
+  "complete_s_matrix_saved": false,
+  "reason": "Access violation in repeated PARDISO phase-12 factorization with disk-backed factors.",
+  "replacement": "Same model, disk-backed factors and corrected numeric-only phase 22."
+}

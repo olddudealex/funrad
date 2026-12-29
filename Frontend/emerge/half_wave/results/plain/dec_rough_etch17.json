@@ -1,0 +1,27 @@
+{
+ "design": "plain half-wave",
+ "case": "rough4.5",
+ "Dk": 4.5,
+ "tand": 0.02,
+ "mesh": "wave_baseline",
+ "drawn_mm": {
+  "width": 0.37,
+  "gap": 0.6,
+  "length": 13.5,
+  "feed": 3.0,
+  "feed_spacing": 6.0,
+  "port_width": 5.0
+ },
+ "etch_per_edge_mm": 0.0175,
+ "solved_mm": {
+  "width": 0.33499999999999996,
+  "gap": 0.635,
+  "length": 13.5,
+  "feed": 3.0,
+  "feed_spacing": 6.0,
+  "port_width": 5.0
+ },
+ "reason": "tracks lose 17.5 um per edge, as in the 65 um finger case",
+ "parent": "dec_rough",
+ "remark": "description written afterwards; the run itself did not save it"
+}

@@ -1,0 +1,41 @@
+{
+ "what": "comb",
+ "case": "rough4.5",
+ "Dk": 4.5,
+ "tand": 0.02,
+ "Rq_underside_um": 2.8,
+ "Rq_L2_um": 0.6,
+ "nickel": true,
+ "mesh": "comb_coarse",
+ "tape": "combs_bridged",
+ "tape_Dk": 3.1,
+ "tape_tand": 0.01,
+ "tape_mm": 0.068,
+ "regions_mm": {
+  "left": [
+   2.2,
+   3.75
+  ],
+  "middle": [
+   3.75,
+   9.36303607231218
+  ],
+  "right": [
+   9.36303607231218,
+   10.913036072312181
+  ]
+ },
+ "half_width_mm": 1.0,
+ "tetrahedra": 205966,
+ "mesh_sha256": "2ed9a3b4e6830b93c57618c0e08fc1af31261522dbeeee180413ee8ec7d01cce",
+ "solve_seconds": 38.750432099972386,
+ "peak_RAM_GB": 11.15011072,
+ "reciprocity": 7.367322307594292e-07,
+ "largest_singular_value": 0.9561172675489941,
+ "length_mm": 13.11303607231218,
+ "faces": {
+  "underside": 10,
+  "top_and_sides": 110,
+  "L2": 1
+ }
+}

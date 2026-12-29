@@ -1,0 +1,7 @@
+{
+  "status": "stopped_before_first_frequency_completed",
+  "reason": "All-frequency assembly plus factorization exceeded physical RAM; paging-heavy attempt stopped.",
+  "observed_private_memory_GB": 53.46,
+  "physical_RAM_GB": 31.6,
+  "replacement": "Same model and second-order basis; frequency_group_size=1."
+}

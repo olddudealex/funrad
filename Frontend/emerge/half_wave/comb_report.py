@@ -113,7 +113,7 @@ At 5.8 GHz the edge refinement lowers D by **{current-(mesh['centre_db'][2]-mesh
 
 **Verdict:** {verdict}
 
-The dashed measurement curves are **apparent** directivity at connector planes, with different terminations and, for horizontal/vertical coupons, different sessions. They are representative recordings, not an independently de-embedded intrinsic result. The two horizontal ratios reuse the original S31 trace. The [measurement comparison](Coupler%20Measurement%20Comparison.md) retains the full load/reconnection analysis. The FEM curves exclude SMA connectors and long coupon access lines; ordinary equal matched feed loss would largely cancel in D, whereas feed/load reflections would not.
+The dashed measurement curves are **apparent** directivity at connector planes, with different terminations and, for horizontal/vertical coupons, different sessions. They are representative recordings, not an independently de-embedded intrinsic result. The two horizontal ratios reuse the original S31 trace. The [measurement comparison](Archive/Coupler%20Measurement%20Comparison.md) retains the full load/reconnection analysis. The FEM curves exclude SMA connectors and long coupon access lines; ordinary equal matched feed loss would largely cancel in D, whereas feed/load reflections would not.
 
 This compares an **unchanged, as-built comb layout** with the proposed half-wave candidate. It does not compare the best possible comb design retuned for εr = 4.8. [Updated original-comb four-port Touchstone](assets/half_wave/comb_er4p8_wave_50ohm.s4p).
 

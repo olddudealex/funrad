@@ -110,7 +110,7 @@ def section(case):
 
 ![Loaded isolation and launch-mismatch sensitivity](assets/half_wave/comb_loaded_isolation.png)
 
-The black curves use the **new comb FEM**, the measured complex load reflections, and the same empirical feed loss/phase budget as the [coupon analysis](Coupler%20Measurement%20Comparison.md): the 10 mm transmission plus 36.85 mm extra route, with propagation extracted from 90/10 mm. With matched launches, the predicted S41 at 5.8 GHz is **{rows['ab']['matched_launch_S41_dB']:.2f} dB (a/b)** and **{rows['ac']['matched_launch_S41_dB']:.2f} dB (a/c)**. Load a was the calibration standard: these calculations assume it is ideal.
+The black curves use the **new comb FEM**, the measured complex load reflections, and the same empirical feed loss/phase budget as the [coupon analysis](Archive/Coupler%20Measurement%20Comparison.md): the 10 mm transmission plus 36.85 mm extra route, with propagation extracted from 90/10 mm. With matched launches, the predicted S41 at 5.8 GHz is **{rows['ab']['matched_launch_S41_dB']:.2f} dB (a/b)** and **{rows['ac']['matched_launch_S41_dB']:.2f} dB (a/c)**. Load a was the calibration standard: these calculations assume it is ideal.
 
 The coloured bands add **nonideal connector/launch matching**. Each of four interfaces is passive and reciprocal, with return loss 10, 15, 20 or 25 dB. For each level, 512 fixed-seed combinations of independent interface phases are evaluated, including all repeated reflections. These are sensitivity cases, **not extracted connector parameters or confidence intervals**. No phase is fitted to the coupler measurements. Return loss refers to one model interface, not the measured return loss of a two-launch coupon.
 

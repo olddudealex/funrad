@@ -1,0 +1,5 @@
+{
+  "status": "stopped_before_first_frequency_completed",
+  "reason": "Single-frequency assembly reduced allocation to 38 GB but still exceeded physical RAM.",
+  "replacement": "Same model with disk-backed PARDISO factors."
+}

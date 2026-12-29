@@ -1,0 +1,49 @@
+{
+  "status": "completed",
+  "geometry": "line",
+  "definitions_mm": [
+    [
+      0,
+      0.0,
+      1
+    ],
+    [
+      24.83651803615609,
+      0.0,
+      -1
+    ]
+  ],
+  "parameters": {
+    "er": 4.8,
+    "dielectric_conductivity": 0.030976177543668715,
+    "copper": "PEC",
+    "h_mm": 0.2104,
+    "t_mm": 0.035
+  },
+  "core_length_mm": 24.83651803615609,
+  "uniform_tails_mm": 6.0,
+  "source_offset_mm": 3.0,
+  "air_height_mm": 8.0,
+  "board_halfwidth_mm": 8.0,
+  "boundary": "No lid. First-order outgoing-wave boundaries on all exposed air/substrate edges; only copper and L2 are PEC.",
+  "readout": "Local V/I at original core planes, S=B inv(A), reference 50 ohms; feed-plane lumped S is not used",
+  "mesh": {
+    "trace": 0.2,
+    "edge": 0.07,
+    "port": 0.1,
+    "substrate": 0.65,
+    "resolution": 0.15
+  },
+  "tetrahedra": 203981,
+  "solver": "corvid",
+  "frequency_GHz": [
+    5.725,
+    5.8,
+    5.875
+  ],
+  "source_sha256": "2fc968c68ea5db8d02b0f35730aeba3cf0717840ecab32054c8c7ffb7f545097",
+  "solve_seconds": 31.531487000000197,
+  "max_reciprocity_error": 0.028025952976101467,
+  "max_network_sigma": 0.9655214257352269,
+  "usage": "Experimental local-integration check only; not used to predict coupler directivity."
+}

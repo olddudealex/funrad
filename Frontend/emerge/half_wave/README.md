@@ -1,5 +1,43 @@
 # Half-wave FR-4 coupler — EMerge 3 study
 
+## Short report, 26 December 2026
+
+`Half-wave Coupler Design.md` in the vault is now a short, hand-written page. Its runs come from `half_wave.plain`
+(rough copper, nickel, etching, Dk; results in `results/plain`), its numbers and plots from `reports.half_wave_report`.
+The long page of the December study is in `Archive/Half-wave Coupler Design full version.md`; `report.py`,
+`unshielded_update.py` and `check_results.py` now point there.
+
+## Current no-lid comparison
+
+The coupon measurements had **no lid**. The original `run.py` campaign used
+a 2.5-mm PEC enclosure; its dense sweeps are retained as design history.
+The current no-lid checks keep the copper outline and use absorbing boundaries:
+
+```powershell
+.\.venv-emerge3\Scripts\python.exe -m half_wave.openems_open_reference --solver corvid --target-only --abc-order 1 --case unshielded_wave_target
+.\.venv-emerge3\Scripts\python.exe -m half_wave.openems_open_reference --half-wave --solver corvid --abc-order 1
+.\.venv-emerge3\Scripts\python.exe -m half_wave.unshielded_update
+```
+
+These are three directly solved frequencies: 5.725, 5.8 and 5.875 GHz.
+The upper air boundary is 8 mm above the PCB and **absorbing**. The modal
+apertures are 2.5 mm high at the ends; they do not form a conducting cover.
+`comb_geometry.py` / `geometry.py` separate `air` from `port_height`.
+
+| Case / script | Status and purpose |
+|---|---|
+| `unshielded_wave_target` | Native WavePort no-lid comb; current comparison reference, PEC copper and conductive FR4 |
+| `halfwave_unshielded_finiteCu` | No-lid half-wave boundary check; finite copper |
+| `openems_box_PEC_conductive_FR4` | Completed boxed diagnostic, same loss law as openEMS; not the measurement environment |
+| `openems_unshielded_PEC_conductive_FR4` | Aborted order-2/tall-port/direct-solver attempts; not used in plots |
+| `openems_vi_reference.py` / `unshielded_vi_line` | Experimental local-integration control; not used as the coupler prediction |
+
+The accepted no-lid run uses the first-order radiation boundary and CORVID.
+Order-2 radiation runs converged slowly; the direct-solver attempt exhausted
+workstation RAM. No partial values from those attempts enter the plots.
+
+## Historical boxed study
+
 Run all commands from `Frontend/emerge` in **Windows PowerShell**. Activation is
 optional: the explicit interpreter below selects the correct environment.
 

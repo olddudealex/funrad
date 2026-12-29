@@ -12,12 +12,12 @@ DEFAULT = dict(width=.37, gap=.60, length=13.5, feed=3.,
                conductivity=5.8e7, air=2.5, side_margin=3., port_width=5.)
 
 
-def build(p, name):
+def build(p, name, return_air=False):
     assert p['port_width'] < p['feed_spacing'], 'Modal faces must not overlap'
     assert p['port_width']/2 < p['side_margin']+p['width']/2, 'Port must fit on the box end face'
     em.cleanup()
     model = em.Simulation(name)
-    dielectric = em.Material(er=p['er'], tand=p['tand'])
+    dielectric = em.Material(er=p['er'], tand=p['tand'], cond=p.get('dielectric_conductivity',0.))
     copper = em.Material(cond=p['conductivity'], name='Copper' if p.get('lossy',True) else 'PEC')
     pcb = em.geo.PCBNew(p['h'], unit=1e-3, material=dielectric, layers=2,
                        trace_material=copper, thick_traces=True,
@@ -43,7 +43,7 @@ def build(p, name):
         path.straight(diagonal).turn(sign*45, corner_type='square', dsratio=.5)
         path.straight(p['feed']).store(end)
     polygons = [outline(path) for path in pcb.paths]
-    ports = [pcb.modal_port(pcb.load(n), i+1, height=p['air'], width=p['port_width'],
+    ports = [pcb.modal_port(pcb.load(n), i+1, height=p.get('port_height',p['air']), width=p['port_width'],
                            mode_type='TEM', target_neff=1.8) for i,n in enumerate(names)]
     metal = pcb.compile_paths(merge=True)
     pcb.determine_bounds(leftmargin=0, rightmargin=0,
@@ -61,4 +61,5 @@ def build(p, name):
                 feed_spacing=p['feed_spacing'],feed=p['feed'],port_width=p['port_width'],
                 box_z=[-p['h']-p['copper'], p['air']],
                 air_bounds_mm=[[v*1000 for v in gmsh.model.getBoundingBox(*dt)] for dt in air.dimtags])
-    return model, metal, ground, substrate, ports, info
+    result=(model,metal,ground,substrate,ports,info)
+    return result+(air,) if return_air else result

@@ -1,7 +1,7 @@
 """Independent wave-equation checks, not fits to the measured coupon."""
 import unittest
 import numpy as np
-from reports.coupler_deembed import embed, line_model, terminate
+from reports.coupler_deembed import embed, line_model, terminate, core_matrix, observe, H_FILES
 
 
 class WaveEquations(unittest.TestCase):
@@ -44,6 +44,23 @@ class WaveEquations(unittest.TestCase):
             a=np.linalg.solve(np.eye(4)-G@s,source)
             np.testing.assert_allclose(reduced[:,j],(s@a)[[0,3]],atol=1e-13)
         np.testing.assert_allclose(terminate(s,[0,3],{1:0,2:0}),s[np.ix_([0,3],[0,3])])
+
+    def test_common_fixture_change_can_preserve_all_observations(self):
+        core=core_matrix(.08+.02j,.8-.1j,.12j,.008)
+        outer=embed(core,.04+.01j,.09-.03j,.7-.2j)
+        loads={name:np.array([value]) for name,value in
+               zip('abc',[.01j,.1+.03j,.005-.01j])}
+        expected=observe(outer,H_FILES,loads,0,.1j)
+        eye=np.eye(4)
+        for f11,f22,t in [(0,0,.7-.2j),(.06+.01j,.13-.05j,.65-.23j),
+                          (.04+.01j,(.09-.03j)*np.exp(1j*np.pi/3),.7-.2j)]:
+            X=(outer-f11*eye)/t
+            changed_core=np.linalg.solve(eye+X*f22,X)
+            changed_outer=embed(changed_core,f11,f22,t)
+            np.testing.assert_allclose(changed_outer,outer,atol=1e-13)
+            np.testing.assert_allclose(observe(changed_outer,H_FILES,loads,0,.1j),expected,atol=1e-13)
+            # The transformed core still has the model's mirror-symmetric form.
+            np.testing.assert_allclose(changed_core,core_matrix(*changed_core[0]),atol=1e-13)
 
 
 if __name__=='__main__':unittest.main()

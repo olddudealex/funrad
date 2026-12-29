@@ -7,7 +7,8 @@ from .analytical import db
 from .data import metrics,catalogue,touchstone
 
 HERE=p.HERE
-REPORT=p.VAULT/'Frontend'/'Coupler'/'Half-wave Coupler Design.md'
+# The long note is archived; its generated links are relative to the parent folder.
+REPORT=p.VAULT/'Frontend'/'Coupler'/'Archive'/'Half-wave Coupler Design full version.md'
 
 
 def point_count(case,solver='corvid'):

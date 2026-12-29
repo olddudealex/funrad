@@ -113,7 +113,7 @@ def analyse(source, out, f, sf, s, short, extracts, delta_length, measurements):
         ax.grid(alpha=.25)
         ax.axvline(5.8, color='#cccccc', ls=':', lw=1)
         ax.legend(fontsize=7, loc='lower left')
-    fig.suptitle('Loading the nominal FEM + matched feeds — assuming calibration load a is ideal\n'
+    fig.suptitle('Loading the nominal EMerge core + matched feeds — assuming calibration load a is ideal\n'
                  'The upper bound applies only to this model and the indicated load magnitudes')
     fig.savefig(out/'loaded_model.png', dpi=170)
     plt.close(fig)

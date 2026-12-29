@@ -1,0 +1,15 @@
+contourpy==1.3.3
+CSXCAD @ file:///C:/Fun/openEMS/python/CSXCAD-0.6.3-cp311-cp311-win_amd64.whl#sha256=fad34f17fd09a7e6c0568cd8470cda8f113956aadc255fd6cabc1e347e297c41
+cycler==0.12.1
+fonttools==4.69.1
+h5py==3.16.0
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==1.26.4
+openEMS @ file:///C:/Fun/openEMS/python/openEMS-0.0.36-cp311-cp311-win_amd64.whl#sha256=730cf5e02889832599ee14b7747bd10e8e3ceaf1cad175e0f3ce1ade12e4b029
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.4
+python-dateutil==4.0.0
+scipy==1.17.1
+tzdata==2026.6

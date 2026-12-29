@@ -1,0 +1,21 @@
+{
+ "what": "5",
+ "case": "smooth4.5",
+ "Dk": 4.5,
+ "tand": 0.02,
+ "Rq_underside_um": 0,
+ "Rq_L2_um": 0,
+ "nickel": false,
+ "mesh": "comb",
+ "tetrahedra": 51744,
+ "mesh_sha256": "ecab5449c7f8d4f7e396e65317ff0aed559e27f327a9fc138855c28f5eefcaa7",
+ "solve_seconds": 5.669466599996667,
+ "reciprocity": 2.5028531364544947e-11,
+ "largest_singular_value": 0.9892674070996064,
+ "length_mm": 5.0,
+ "faces": {
+  "underside": 1,
+  "top_and_sides": 3,
+  "L2": 1
+ }
+}

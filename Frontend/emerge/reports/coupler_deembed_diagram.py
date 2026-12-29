@@ -1,243 +1,333 @@
-"""Schematic of the de-embedding set-up: what is measured and what is removed.
+"""All schematic diagrams of the de-embedding theory, in one visual style.
 
-Writes assets/deembedding/setup_diagram.png next to the de-embedding note.
+Every figure uses the same scale (100 units = 12 inches, equal aspect), the
+same blocks, colours and fonts:
+  orange block  launch (removed)        blue arrow  wave travelling right
+  blue block    coupler core (wanted)   red arrow   wave travelling left
+  grey line     track of known length   dashed line reference plane
+Writes assets/deembedding/{setup_diagram,wave_paths,gamma_reference_planes,
+four_port_waves}.png and Coupon/assets/launch/{launch_planes,reference_planes}.png.
 Run from Frontend/emerge: python -m reports.coupler_deembed_diagram
+(reference_planes reads the plane positions saved by coupon_10mm.report_launch)
 """
+import json
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
-from reports.coupler_deembed import OUT, LINES, FEED
+from reports.coupler_deembed import OUT, VAULT, FEED, LINES
 
-LAUNCH = '#f2a65a'   # unknown error box, removed
-TRACK = '#8c8c8c'    # known-length track
-CORE = '#5b8fd1'     # what we want
-VNA = '#e6e6e6'
-PLANE = '#c0392b'
-
-
-def box(ax, x0, y0, w, h, fc, text, fs=9, ec='black', bold=False):
-    ax.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle='round,pad=0.02,rounding_size=0.4',
-                                fc=fc, ec=ec, lw=1.2))
-    ax.text(x0+w/2, y0+h/2, text, ha='center', va='center', fontsize=fs,
-            weight='bold' if bold else 'normal')
+LAUNCH, CORE, VNA, LOAD = '#fbd9b0', '#bcd4ee', '#e4e7ea', '#cfe3c6'
+EDGE, TRACK, INK, NOTE = '#3d4a54', '#8a959d', '#1f2a32', '#5b6770'
+RIGHT, LEFT = '#1f66ad', '#c0392b'
+TITLE, TEXT, SMALL, MATH = 12, 10, 9, 12
+COUPON_OUT = VAULT/'Frontend/Coupon/assets/launch'
 
 
-def track(ax, x0, x1, y, label=None, dy=0.55):
-    ax.plot([x0, x1], [y, y], color=TRACK, lw=5, solid_capstyle='butt', zorder=1)
-    if label:
-        ax.text((x0+x1)/2, y+dy, label, ha='center', va='bottom', fontsize=8.5)
-
-
-def plane(ax, x, y0, y1, label=None, color=PLANE, ls='--', top=True):
-    ax.plot([x, x], [y0, y1], color=color, ls=ls, lw=1.3, zorder=3)
-    if label:
-        ax.text(x, y1+0.15 if top else y0-0.15, label, ha='center',
-                va='bottom' if top else 'top', fontsize=7.5, color=color)
-
-
-def brace(ax, x0, x1, y, text, color):
-    ax.annotate('', xy=(x0, y), xytext=(x1, y),
-                arrowprops=dict(arrowstyle='|-|', color=color, lw=1.2, shrinkA=0, shrinkB=0))
-    ax.text((x0+x1)/2, y-0.25, text, ha='center', va='top', fontsize=8, color=color)
-
-
-def arrow(ax, x0, y0, x1, y1, text=None, tx=0, ty=0, color='black'):
-    ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle='-|>', mutation_scale=10,
-                                 color=color, lw=1))
-    if text:
-        ax.text(x1+tx, y1+ty, text, fontsize=8.5, color=color, ha='center', va='center')
-
-
-def line_coupon(ax):
-    ax.set_title('(a) Calibration structure: line coupon, measured three times '
-                 '(10 / 40 / 90 mm)', loc='left', fontsize=10.5, weight='bold')
-    y = 5
-    box(ax, 0, y-1.3, 8, 2.6, VNA, 'VNA\nport 1\n(source)')
-    box(ax, 92, y-1.3, 8, 2.6, VNA, 'VNA\nport 2\n(receiver,\nreflects $\\Gamma_r$)', fs=8)
-    track(ax, 8, 10, y)
-    track(ax, 90, 92, y)
-    box(ax, 10, y-1.5, 12, 3, LAUNCH, 'launch A\nSMA + pad\ntransition')
-    box(ax, 78, y-1.5, 12, 3, LAUNCH, 'launch B\n(mirror of A)')
-    lens = ' / '.join(f'{v*1e3:.1f}' for v in LINES.values())
-    track(ax, 22, 78, y, f'microstrip track, pad centre to pad centre: {lens} mm\n'
-                         'no reflections (reference = track $Z_c$), only $x=e^{-\\gamma\\ell}$')
-    plane(ax, 10, y-2.2, y+2.4, 'VNA calibration\nplane')
-    plane(ax, 90, y-2.2, y+2.4, 'VNA calibration\nplane')
-    plane(ax, 22, y-2.2, y+2.4, 'pad\ncentre', color='black', ls=':')
-    plane(ax, 78, y-2.2, y+2.4, 'pad\ncentre', color='black', ls=':')
-    # error-box terms on launch A
-    arrow(ax, 11.5, y+2.0, 8.8, y+2.0, '$e_{00}$', tx=-1.3, ty=0.15)
-    arrow(ax, 20.5, y+2.0, 23.2, y+2.0, '$e_{11}$', tx=1.3, ty=0.15)
-    ax.text(16, y-1.95, '$t=e_{10}^2$ through', ha='center', va='top', fontsize=8.5)
-    brace(ax, 10, 22, y-3.0, 'error box E (unknown)', '#b5651d')
-    brace(ax, 78, 90, y-3.0, 'same error box E', '#b5651d')
-    brace(ax, 22, 78, y-3.0, 'known length; $\\gamma$ (loss, $\\varepsilon_{eff}$) fitted', '#555555')
-    ax.text(50, y-4.6, 'Measured per coupon: S11 with port 2 on VNA, S21, and S11 with port 2 on a '
-            'matched load.   Fitted: $e_{00}, e_{11}, t, \\gamma, \\Gamma_r$.',
-            ha='center', va='top', fontsize=8.5, style='italic')
-    ax.set_xlim(-1, 101)
-    ax.set_ylim(-0.3, 9.6)
-
-
-def coupler_coupon(ax):
-    ax.set_title('(b) Device: coupler coupon. Every port has the same launch, '
-                 f'plus a {FEED*1e3:.3f} mm feed', loc='left', fontsize=10.5, weight='bold')
-    yt, yb = 7.0, 3.4
-    box(ax, 41, yb-1.2, 18, yt-yb+2.4, CORE, 'coupler core\n$\\mathbf{S}_{core}$\n(what we want)',
-        fs=9.5, bold=True)
-    ports = [('P1 input\nVNA port 1', yt, 'L'), ('P3 coupled\nVNA 2 or load', yb, 'L'),
-             ('P2 through\nVNA 2 or load', yt, 'R'), ('P4 isolated\nVNA 2 or load', yb, 'R')]
-    for name, y, side in ports:
-        if side == 'L':
-            box(ax, 0, y-0.8, 8, 1.6, VNA, name, fs=8)
-            track(ax, 8, 10, y)
-            box(ax, 10, y-0.9, 8, 1.8, LAUNCH, 'launch', fs=8.5)
-            track(ax, 18, 41, y, 'feed (same track, $\\gamma$)' if y == yt else None, dy=0.35)
-            plane(ax, 10, y-1.1, y+1.1, 'VNA calibration\nplane' if y == yt else None)
-            plane(ax, 41, y-1.1, y+1.1, color='black', ls=':')
-        else:
-            box(ax, 92, y-0.8, 8, 1.6, VNA, name, fs=8)
-            track(ax, 90, 92, y)
-            box(ax, 82, y-0.9, 8, 1.8, LAUNCH, 'launch', fs=8.5)
-            track(ax, 59, 82, y, 'feed (same track, $\\gamma$)' if y == yt else None, dy=0.35)
-            plane(ax, 90, y-1.1, y+1.1)
-            plane(ax, 59, y-1.1, y+1.1, color='black', ls=':')
-    ax.text(41, yb-1.6, 'core\nplane', ha='center', va='top', fontsize=7.5)
-    ax.text(59, yb-1.6, 'core\nplane', ha='center', va='top', fontsize=7.5)
-    brace(ax, 10, 41, 0.9, 'fixture = launch E + feed  (removed)', '#b5651d')
-    brace(ax, 59, 90, 0.9, 'fixture = launch E + feed  (removed)', '#b5651d')
-    ax.text(50, -0.75, 'Ports not on the VNA are closed with the external loads a/b/c; '
-            'the port being received sees $\\Gamma_r$.', ha='center', va='top', fontsize=8.5,
-            style='italic')
-    ax.set_xlim(-1, 101)
-    ax.set_ylim(-1.8, 9.6)
-
-
-def steps(ax):
-    ax.set_title('(c) Procedure', loc='left', fontsize=10.5, weight='bold')
-    items = [('1. Line coupons (a)\nfit launch E, track $\\gamma$,\nreceiver $\\Gamma_r$', LAUNCH),
-             ('2. Build each port fixture\nlaunch E + 25.824 mm feed\n(same $\\gamma$)', LAUNCH),
-             ('3. Coupler files (b)\nfit $\\mathbf{S}_{core}$ with the fixtures,\nloads and $\\Gamma_r$', CORE)]
-    for k, (text, c) in enumerate(items):
-        x0 = 2+k*34
-        box(ax, x0, 0.3, 28, 2.4, c, text, fs=8.5)
-        if k < 2:
-            arrow(ax, x0+28.5, 1.5, x0+33.5, 1.5)
-    ax.set_xlim(-1, 101)
-    ax.set_ylim(0, 3.0)
-
-
-TOP, BOT = 1.3, -1.3   # rightward waves on top, leftward waves below
-
-
-def uturn(ax, x, side, label, color='#c0392b'):
-    """Reflection at a face at x. side='L': wave arrives from the left (top) and goes
-    back left (bottom); side='R': arrives from the right (bottom), goes back right (top)."""
-    if side == 'L':
-        a, b, rad, tx = (x-1.4, TOP), (x-1.4, BOT), -0.9, x-3.0
-    else:
-        a, b, rad, tx = (x+1.4, BOT), (x+1.4, TOP), -0.9, x+3.0
-    ax.add_patch(FancyArrowPatch(a, b, arrowstyle='-|>', mutation_scale=11, color=color, lw=1.4,
-                                 connectionstyle=f'arc3,rad={rad}'))
-    ax.text(tx, 0, label, ha='center', va='center', fontsize=11, color=color, weight='bold',
-            bbox=dict(fc='white', ec='none', pad=0.5))
-
-
-def wave(ax, x0, x1, y, label=None, color='black', fs=10):
-    ax.add_patch(FancyArrowPatch((x0, y), (x1, y), arrowstyle='-|>', mutation_scale=11,
-                                 color=color, lw=1.2))
-    if label:
-        ax.text((x0+x1)/2, y+(0.35 if y > 0 else -0.35), label, ha='center',
-                va='bottom' if y > 0 else 'top', fontsize=fs, color=color)
-
-
-def generic(ax):
-    ax.set_title('(a) The identity: a two-port S with a load Γ on port 2',
-                 loc='left', fontsize=10.5, weight='bold')
-    box(ax, 0, -2.2, 11, 4.4, VNA, 'VNA port 1\n(calibrated:\nsends $a_1$,\nmeasures $b_1$)', fs=8.5)
-    box(ax, 36, -2.4, 20, 4.8, '#d9d9d9', 'two-port\nS', fs=11, bold=True)
-    box(ax, 82, -2.2, 11, 4.4, '#cfe3c6', 'load\nΓ', fs=11, bold=True)
-    wave(ax, 11.5, 35.5, TOP, '$a_1$ (incident)')
-    wave(ax, 35.5, 11.5, BOT, '$b_1$ out: no reflection back,\nthe calibrated port absorbs it', fs=8.5)
-    wave(ax, 56.5, 81.5, TOP, '$b_2$ (leaves port 2)')
-    wave(ax, 81.5, 56.5, BOT, '$a_2=\\Gamma b_2$ (comes back)')
-    ax.text(46, TOP+1.6, '$S_{21}$: through, left → right', ha='center', fontsize=9)
-    ax.text(46, BOT-1.6, '$S_{12}$: through, right → left', ha='center', va='top', fontsize=9)
-    uturn(ax, 36, 'L', '$S_{11}$')
-    uturn(ax, 56, 'R', '$S_{22}$')
-    uturn(ax, 82, 'L', 'Γ')
-    ax.text(69, -4.6, 'mirrors facing each other: $S_{22}$ (two-port, wave arriving from the right)'
-            ' and Γ (load, wave arriving from the left)\n→ bounces $(S_{22}\\Gamma)^n$', ha='center',
-            va='top', fontsize=8.5, style='italic')
-    ax.set_xlim(-1, 101)
-    ax.set_ylim(-6.6, 4.6)
-
-
-def coupon_reflections(ax):
-    ax.set_title('(b) Line coupon: every reflection and transmission in the model',
-                 loc='left', fontsize=10.5, weight='bold')
-    box(ax, 0, -2.2, 8, 4.4, VNA, 'VNA\nport 1', fs=9)
-    box(ax, 18, -2.4, 13, 4.8, LAUNCH, 'launch A', fs=10, bold=True)
-    box(ax, 69, -2.4, 13, 4.8, LAUNCH, 'launch B\n(mirrored)', fs=10, bold=True)
-    box(ax, 92, -2.2, 9, 4.4, VNA, 'VNA\nport 2\n(receiver)', fs=8.5)
-    ax.plot([31, 69], [0, 0], color=TRACK, lw=5, zorder=0)
-    ax.text(50, 0, 'track $\\ell$', ha='center', va='center', fontsize=9,
-            bbox=dict(fc='white', ec='none', pad=1))
-    wave(ax, 8.5, 17.5, TOP)
-    wave(ax, 17.5, 8.5, BOT)
-    wave(ax, 31.5, 68.5, TOP, '$x=e^{-\\gamma\\ell}$')
-    wave(ax, 68.5, 31.5, BOT, '$x=e^{-\\gamma\\ell}$')
-    wave(ax, 82.5, 91.5, TOP)
-    wave(ax, 91.5, 82.5, BOT)
-    ax.text(24.5, TOP+1.6, '$e_{10}$', ha='center', fontsize=10)
-    ax.text(24.5, BOT-1.6, '$e_{01}$', ha='center', va='top', fontsize=10)
-    ax.text(75.5, TOP+1.6, '$e_{01}$', ha='center', fontsize=10)
-    ax.text(75.5, BOT-1.6, '$e_{10}$', ha='center', va='top', fontsize=10)
-    uturn(ax, 18, 'L', '$e_{00}$')
-    uturn(ax, 31, 'R', '$e_{11}$')
-    uturn(ax, 69, 'L', '$e_{11}$')
-    uturn(ax, 82, 'R', '$e_{00}$')
-    uturn(ax, 92, 'L', '$\\Gamma_r$')
-    ax.text(4, -2.6, 'no reflection:\ncalibrated', ha='center', va='top', fontsize=8)
-    ax.text(50, -4.4, 'connector-side faces reflect $e_{00}$; track-side faces reflect $e_{11}$; '
-            '$t=e_{10}e_{01}$.  For the terminated S11 the receiver is replaced by a load with '
-            'Γ = 0.', ha='center', va='top', fontsize=8.5, style='italic')
-    ax.set_xlim(-1, 102)
-    ax.set_ylim(-6.0, 4.6)
-
-
-def reflections():
-    fig, axes = plt.subplots(2, 1, figsize=(12, 6.6))
-    generic(axes[0])
-    coupon_reflections(axes[1])
-    for ax in axes:
+def canvas(height, rows=1, heights=None):
+    """Axes of 100 units width; 1 unit is 0.12 inch in every figure."""
+    heights = heights or [height]
+    fig, axes = plt.subplots(rows, 1, figsize=(12, .12*sum(heights)), squeeze=False,
+                             gridspec_kw=dict(height_ratios=heights, hspace=0, left=0, right=1, top=1, bottom=0))
+    for ax, h in zip(axes[:, 0], heights):
+        ax.set(xlim=(0, 100), ylim=(0, h))
+        ax.set_aspect('equal')
         ax.axis('off')
-    fig.text(0.01, 0.005, 'Top arrows: waves travelling right.  Bottom arrows: waves travelling left.'
-             '  Red U-turns: reflections, labelled with the coefficient used.',
-             ha='left', fontsize=8, color='#555555')
-    fig.tight_layout()
-    fig.savefig(OUT/'reflections_diagram.png', dpi=150)
-    print('wrote', OUT/'reflections_diagram.png')
+    return fig, list(axes[:, 0])
+
+
+def save(fig, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=150, facecolor='white')
+    plt.close(fig)
+    print('wrote', path)
+
+
+def title(ax, text):
+    ax.text(2, ax.get_ylim()[1]-1.2, text, ha='left', va='top', fontsize=TITLE, weight='bold', color=INK)
+
+
+def note(ax, x, y, text, **kw):
+    kw = dict(dict(ha='center', va='center', fontsize=SMALL, color=NOTE), **kw)
+    ax.text(x, y, text, **kw)
+
+
+def box(ax, x, y, w, h, colour, text, size=TEXT):
+    """Block centred vertically on y."""
+    ax.add_patch(FancyBboxPatch((x, y-h/2), w, h, boxstyle='round,pad=0,rounding_size=.6',
+                                fc=colour, ec=EDGE, lw=1.2, zorder=3))
+    ax.text(x+w/2, y, text, ha='center', va='center', fontsize=size, color=INK, zorder=4)
+
+
+def track(ax, x0, x1, y):
+    ax.plot([x0, x1], [y, y], color=TRACK, lw=4.5, solid_capstyle='butt', zorder=1)
+
+
+def wave(ax, x0, x1, y, text='', above=True):
+    colour = RIGHT if x1 > x0 else LEFT
+    ax.add_patch(FancyArrowPatch((x0, y), (x1, y), arrowstyle='-|>', mutation_scale=13, color=colour,
+                                 lw=1.6, shrinkA=0, shrinkB=0, zorder=5))
+    if text:
+        ax.text((x0+x1)/2, y+(.6 if above else -.6), text, ha='center', va='bottom' if above else 'top',
+                fontsize=MATH, color=colour, zorder=6)
+
+
+def turn(ax, x, y, text, side, half=2.6):
+    """Reflection at a block face. side='left': the wave came from the left."""
+    s = -1 if side == 'left' else 1
+    colour = LEFT if side == 'left' else RIGHT
+    start, end = (y+half, y-half) if side == 'left' else (y-half, y+half)
+    ax.add_patch(FancyArrowPatch((x+s*.6, start), (x+s*.6, end), arrowstyle='-|>', mutation_scale=13,
+                                 color=colour, lw=1.6, connectionstyle='arc3,rad=-.75', shrinkA=0, shrinkB=0, zorder=5))
+    ax.text(x+s*3.6, y, text, ha='center', va='center', fontsize=MATH, color=colour, zorder=6,
+            bbox=dict(fc='white', ec='none', pad=.8))
+
+
+def plane(ax, x, y0, y1, text='', colour=EDGE, top=True):
+    ax.plot([x, x], [y0, y1], color=colour, ls=(0, (4, 3)), lw=1.2, zorder=2)
+    if text:
+        ax.text(x, y1+.5 if top else y0-.5, text, ha='center', va='bottom' if top else 'top',
+                fontsize=SMALL, color=colour)
+
+
+def span(ax, x0, x1, y, text, colour=EDGE):
+    ax.annotate('', xy=(x0, y), xytext=(x1, y),
+                arrowprops=dict(arrowstyle='|-|,widthA=.35,widthB=.35', color=colour, lw=1.2, shrinkA=0, shrinkB=0))
+    ax.text((x0+x1)/2, y-.7, text, ha='center', va='top', fontsize=SMALL, color=colour,
+            bbox=dict(fc='white', ec='none', pad=1), zorder=3)
+
+
+def legend(ax, y):
+    """The same key under every wave diagram."""
+    for x0, x1, text in ((24, 30, 'wave travelling right'), (54, 48, 'wave travelling left')):
+        wave(ax, x0, x1, y)
+        note(ax, max(x0, x1)+1, y, text, ha='left')
+    ax.plot([71, 77], [y, y], color=EDGE, ls=(0, (4, 3)), lw=1.2)
+    note(ax, 78, y, 'reference plane', ha='left')
+
+
+def setup():
+    fig, (a, b, c) = canvas(0, 3, [26, 36, 15])
+    title(a, '(a) Line coupon — measured with three track lengths')
+    y = 13.5
+    box(a, 2, y, 9, 6, VNA, 'VNA\nport 1')
+    box(a, 89, y, 9, 6, VNA, 'VNA\nport 2')
+    track(a, 11, 89, y)
+    box(a, 14, y, 13, 6, LAUNCH, 'launch A\nSMA + pad')
+    box(a, 73, y, 13, 6, LAUNCH, 'launch B\n= A mirrored')
+    lengths = ' / '.join(f'{v*1e3:.1f}' for v in LINES.values())
+    note(a, 50, y+1.6, f'track, {lengths} mm', fontsize=TEXT, color=INK)
+    for x, text in ((14, 'SMA plane'), (27, 'pad centre'), (73, 'pad centre'), (86, 'SMA plane')):
+        plane(a, x, y-5, y+5, text)
+    span(a, 14, 27, 6.6, 'unknown launch', LEFT)
+    span(a, 27, 73, 6.6, 'only loss and phase: $x=e^{-\\gamma\\ell}$')
+    span(a, 73, 86, 6.6, 'same unknown launch', LEFT)
+
+    title(b, '(b) Coupler coupon — the same launch on all four ports')
+    top, bottom = 25, 13
+    for y, left, right in ((top, 'P1\ninput', 'P2\nthrough'), (bottom, 'P3\ncoupled', 'P4\nisolated')):
+        track(b, 11, 89, y)
+        box(b, 2, y, 9, 6, VNA, left)
+        box(b, 89, y, 9, 6, VNA, right)
+        box(b, 14, y, 10, 6, LAUNCH, 'launch')
+        box(b, 76, y, 10, 6, LAUNCH, 'launch')
+        note(b, 32, y+1.6, f'feed {FEED*1e3:.1f} mm', color=INK)
+        note(b, 68, y+1.6, f'feed {FEED*1e3:.1f} mm', color=INK)
+    box(b, 40, (top+bottom)/2, 20, 18, CORE, 'coupler core\n$\\mathbf{S}_c$\n(what we want)', 11)
+    for x, text in ((14, 'SMA plane'), (40, 'core plane'), (60, 'core plane'), (86, 'SMA plane')):
+        plane(b, x, 8.5, 29.5, text)
+    span(b, 14, 40, 6.8, 'fixture = launch + feed, removed', LEFT)
+    span(b, 60, 86, 6.8, 'fixture = launch + feed, removed', LEFT)
+    note(b, 50, 2, 'P1 is driven, one port is received by the VNA, the other two are closed with loads A and B.')
+
+    title(c, '(c) Procedure')
+    for x, colour, text in ((4, LAUNCH, '1. Fit the line coupons:\nlaunch, $\\gamma$, receiver'),
+                            (37, LAUNCH, '2. Build each fixture:\nlaunch + feed'),
+                            (70, CORE, '3. Remove four fixtures:\ncore $\\mathbf{S}_c$')):
+        box(c, x, 6, 26, 6, colour, text)
+    for x in (30.5, 63.5):
+        c.add_patch(FancyArrowPatch((x, 6), (x+6, 6), arrowstyle='-|>', mutation_scale=13, color=EDGE, lw=1.6))
+    save(fig, OUT/'setup_diagram.png')
+
+
+def wave_paths():
+    fig, (ax,) = canvas(34)
+    title(ax, 'One round trip between the two launches')
+    y = 17.5
+    track(ax, 5, 95, y)
+    box(ax, 16, y, 13, 10, LAUNCH, 'launch A')
+    box(ax, 71, y, 13, 10, LAUNCH, 'launch B')
+    for x, text in ((16, 'SMA plane'), (29, 'pad centre'), (71, 'pad centre'), (84, 'SMA plane')):
+        plane(ax, x, y-8.5, y+8.5, text)
+    note(ax, 50, y, '  track: $x=e^{-\\gamma\\ell}$ per pass  ', fontsize=TEXT, color=INK,
+         bbox=dict(fc='white', ec='none', pad=1), zorder=3)
+    wave(ax, 5, 15, y+4, '$a_1$')
+    wave(ax, 85, 95, y+4, '$b_2$')
+    wave(ax, 36, 64, y+4)
+    ax.text(37, y+4.6, '$u$', fontsize=MATH, color=RIGHT, ha='left', va='bottom')
+    ax.text(63, y+4.6, '$xu$', fontsize=MATH, color=RIGHT, ha='right', va='bottom')
+    wave(ax, 64, 36, y-4)
+    ax.text(63, y-4.6, '$e_{11}xu$', fontsize=MATH, color=LEFT, ha='right', va='top')
+    ax.text(37, y-4.6, '$e_{11}x^2u$', fontsize=MATH, color=LEFT, ha='left', va='top')
+    turn(ax, 71, y, '$e_{11}$', 'left', 4)
+    turn(ax, 29, y, '$e_{11}$', 'right', 4)
+    note(ax, 50, 5.3, 'After the second reflection the wave is $e_{11}^2x^2u=q\\,u$ and starts the same trip again.',
+         fontsize=TEXT, color=INK)
+    note(ax, 90, y-4, '$a_2=0$', fontsize=MATH)
+    legend(ax, 1.8)
+    save(fig, OUT/'wave_paths.png')
+
+
+def gamma_planes():
+    fig, (ax,) = canvas(38)
+    title(ax, 'Three reflection coefficients, each looking to the right')
+    y = 25
+    track(ax, 3, 84, y)
+    box(ax, 10, y, 13, 6, LAUNCH, 'launch A')
+    box(ax, 57, y, 13, 6, LAUNCH, 'launch B')
+    box(ax, 82, y, 14, 6, VNA, 'VNA receiver')
+    note(ax, 37, y+1.6, 'track: $x=e^{-\\gamma\\ell}$ per pass', fontsize=TEXT, color=INK)
+    for x, low, symbol, text in ((23, 16, '$\\Gamma_L$', 'track + launch B + receiver'),
+                                 (57, 11, '$\\Gamma_B$', 'launch B + receiver'),
+                                 (82, 6, '$\\Gamma_r$', 'receiver')):
+        plane(ax, x, low-.4, y+5)
+        wave(ax, x-.4, x-6.5, y+4.4)
+        ax.text(x-7, y+4.4, symbol, ha='right', va='center', fontsize=MATH+1, color=LEFT)
+        span(ax, x, 96, low, symbol+': '+text)
+    legend(ax, 1.8)
+    save(fig, OUT/'gamma_reference_planes.png')
+
+
+def four_port_waves():
+    fig, (ax,) = canvas(38)
+    title(ax, 'Four fixtures around the core, and the waves at one of them')
+    rows = [(27, 'P1', 'P2'), (16, 'P3', 'P4')]
+    for y, left, right in rows:
+        track(ax, 3, 45, y)
+        box(ax, 6, y, 9, 5, LAUNCH, f'fixture\n{left}', SMALL)
+        box(ax, 33, y, 9, 5, LAUNCH, f'fixture\n{right}', SMALL)
+    box(ax, 18.5, 21.5, 11, 18, CORE, 'core\n$\\mathbf{S}_c$', 11)
+    note(ax, 24, 8.5, 'Each fixture touches one port only,\nso the fixture matrices are diagonal.')
+    ax.plot([49, 49], [6, 34], color='#cfd5d9', lw=1)
+    y = 21.5
+    track(ax, 52, 98, y)
+    box(ax, 65, y, 13, 10, LAUNCH, 'one fixture\n(port $i$)')
+    box(ax, 89, y, 9, 10, CORE, 'core')
+    for x, text in ((65, 'SMA plane'), (78, 'core plane')):
+        plane(ax, x, y-7.5, y+7.5, text)
+    wave(ax, 53, 64, y+4, '$a_i$')
+    wave(ax, 64, 53, y-4, '$b_i$', False)
+    wave(ax, 79, 88, y+4, '$c_i$')
+    wave(ax, 88, 79, y-4, '$d_i$', False)
+    note(ax, 74, 8.5, '$b_i=f_{11}a_i+h_f d_i$\n$c_i=h_f a_i+f_{22}d_i$', fontsize=MATH, color=INK)
+    legend(ax, 1.8)
+    save(fig, OUT/'four_port_waves.png')
+
+
+def launch_planes():
+    """Physical launch (top view) above the two-port it becomes."""
+    fig, (ax,) = canvas(45)
+    title(ax, 'One launch: the hardware and its S-parameters')
+    y = 31
+    ax.add_patch(Rectangle((37, y-6), 59, 12, fc='#e3efe4', ec='#7fa08a', lw=1, zorder=0))
+    box(ax, 16, y, 17, 5.6, VNA, 'SMA barrel')
+    ax.add_patch(Rectangle((33, y-5), 4, 10, fc='#d5dade', ec=EDGE, lw=1.2, zorder=3))
+    ax.add_patch(Rectangle((38, y-3.6), 18, 7.2, fc='none', ec=NOTE, lw=1.1, ls=':', zorder=2))
+    copper = dict(fc='#d9a441', ec='#8a6420', lw=1)
+    ax.add_patch(plt.Polygon([(38, y-1.6), (56, y-1.6), (61, y-.5), (96, y-.5), (96, y+.5), (61, y+.5), (56, y+1.6),
+                              (38, y+1.6)], zorder=3, **copper))
+    ax.add_patch(Rectangle((37, y-.7), 16, 1.4, fc='#f1dfb4', ec='#8a6420', lw=.8, zorder=4))
+    note(ax, 81, y+2.1, 'track, 0.37 mm wide', color=INK)
+    note(ax, 59, y-4.6, 'pad 1.2 × 4.8 mm; dotted: L2 opening 2.8 × 4.8 mm', color=INK, ha='left')
+    plane(ax, 16, 8, y+7.4, 'connector end\n(nominal cable side)')
+    plane(ax, 24, y-5.2, y+4.4, 'EMerge coax port\n(inside the barrel)', NOTE, top=False)
+    plane(ax, 47, 8, y+7.4, 'pad centre\n(track plane)')
+    y = 14
+    track(ax, 4, 96, y)
+    box(ax, 16, y, 31, 9, LAUNCH, '')
+    ax.text(31.5, y, 'launch as a two-port', ha='center', va='center', fontsize=TEXT, color=INK, zorder=6)
+    ax.add_patch(FancyArrowPatch((20, y+2.6), (43, y+2.6), arrowstyle='<|-|>', mutation_scale=12, color=INK, lw=1.4, zorder=6))
+    ax.text(31.5, y-2.6, '$S_{21}=S_{12}$: through', ha='center', va='center', fontsize=TEXT, color=INK, zorder=6)
+    turn(ax, 16, y, '$S_{11}$', 'left', 3.2)
+    turn(ax, 47, y, '$S_{22}$', 'right', 3.2)
+    note(ax, 55, y+2.6, '$S_{11}=e_{00}$: reflection seen from the cable', color=INK, ha='left')
+    note(ax, 55, y-2.6, '$S_{22}=e_{11}$: reflection seen from the track', color=INK, ha='left')
+    legend(ax, 2.2)
+    save(fig, COUPON_OUT/'launch_planes.png')
+
+
+def reference_planes():
+    """The 10 mm coupon with the planes of EMerge (top) and of the VNA files (bottom).
+
+    Horizontal positions are to scale. The VNA planes are electrical distances
+    from the EMerge port, drawn as the length they would have in PTFE.
+    """
+    planes = json.loads((COUPON_OUT/'metrics.json').read_text(encoding='utf-8'))['planes']
+    tau, extra = planes['s11_beyond_emerge_port_ps'], planes['s21_extra_ps']
+    mm = lambda ps: ps*.299792458/2.1**.5                  # PTFE, er 2.1
+    X = lambda v: 29.9+2*v                                 # mm from the left board edge -> drawing units
+    board, body, port, pad = 20.16, 9.6, 8.1, 2.68
+    fig, (a, b) = canvas(0, 2, [27, 42])
+
+    def coupon(ax, y):
+        ax.add_patch(Rectangle((X(0), y-4), X(board)-X(0), 8, fc='#e3efe4', ec='#7fa08a', lw=1, zorder=1))
+        for edge, s in ((0, 1), (board, -1)):
+            at = lambda v: X(edge+s*v)
+            for v0, v1, h, colour in ((-body, -1.6, 2.6, VNA), (-1.6, -.1, 3.6, '#d5dade')):
+                ax.add_patch(Rectangle((min(at(v0), at(v1)), y-h), abs(at(v1)-at(v0)), 2*h, fc=colour, ec=EDGE, lw=1.1, zorder=2))
+            ax.add_patch(plt.Polygon([(at(.28), y-.9), (at(5.08), y-.9), (at(6.27), y-.3), (at(board/2), y-.3), (at(board/2), y+.3),
+                                      (at(6.27), y+.3), (at(5.08), y+.9), (at(.28), y+.9)], fc='#d9a441', ec='none', zorder=3))
+            ax.text(at(-5.6), y, 'SMA', ha='center', va='center', fontsize=TEXT, color=INK, zorder=4)
+
+    def pads(ax, y, text):
+        for x in (pad, board-pad):
+            plane(ax, X(x), y-5.4, y+5.4, text)
+
+    title(a, 'EMerge model')
+    y = 12
+    coupon(a, y)
+    pads(a, y, 'pad centre')
+    for x in (-port, board+port):
+        plane(a, X(x), y-5.4, y+5.4, 'EMerge port', RIGHT)
+    span(a, X(-port), X(pad), 5, 'launch in EMerge', RIGHT)
+    span(a, X(board-pad), X(board+port), 5, 'same launch', RIGHT)
+    span(a, X(pad), X(board-pad), 5, 'track, 14.8 mm')
+
+    title(b, 'VNA files, same 10 mm coupon')
+    y = 27
+    s11, ideal = -port-mm(tau), board+port+mm(tau)
+    s21 = ideal+mm(extra)
+    for x0, x1, name in ((-14.4, -body, 'cable from\nVNA port 1'), (board+body, 34.5, 'cable to\nVNA port 2')):
+        b.add_patch(Rectangle((X(x0), y-1.5), X(x1)-X(x0), 3, fc='#f3f4f5', ec=TRACK, lw=1, zorder=1))
+        b.text(X((x0+x1)/2), y-4.3, name, ha='center', va='center', fontsize=SMALL, color=NOTE)
+    coupon(b, y)
+    pads(b, y, 'pad centre')
+    for x in (-body, board+body):
+        plane(b, X(x), y-2.6, y+5.4, 'connector end\n(assumed until now)', NOTE)
+    for x, ha in ((-port, 'right'), (board+port, 'left')):
+        plane(b, X(x), 13, y+2.6, '', RIGHT)
+        note(b, X(x)+(-.8 if ha == 'right' else .8), 13.8, 'EMerge port', ha=ha, color=RIGHT)
+    plane(b, X(s11), 13, y+4.6, '', LEFT)
+    plane(b, X(ideal), 13, y+4.6, '', NOTE)
+    plane(b, X(s21), 13, y+4.6, '', LEFT)
+    note(b, X(s11), 11, 'VNA S11 plane', color=LEFT, fontsize=TEXT, weight='bold')
+    note(b, X(ideal)-.3, 11, 'S21 should\nend here', ha='right')
+    note(b, X(s21)+.3, 11, 'S21 really\nends here', color=LEFT, fontsize=TEXT, weight='bold', ha='left')
+    span(b, X(-port), X(s11), 18.6, f'{-tau:.1f} ps = {-mm(tau):.1f} mm', LEFT)
+    span(b, X(ideal), X(s21), 18.6, f'{extra:g} ps = {mm(extra):.1f} mm', LEFT)
+    note(b, 50, 5.4, f'Removed from every S21 file: {extra:g} ps. After that, S11 and S21 use the same plane at both ends.', color=INK, fontsize=TEXT)
+    note(b, 50, 2.4, 'Horizontal positions to scale. The delays are measured; mm is the same delay in the PTFE of the connector (εr 2.1).')
+    save(fig, COUPON_OUT/'reference_planes.png')
 
 
 def main():
-    fig, axes = plt.subplots(3, 1, figsize=(12, 10.6),
-                             gridspec_kw=dict(height_ratios=[9.9, 11.4, 3.0]))
-    line_coupon(axes[0])
-    coupler_coupon(axes[1])
-    steps(axes[2])
-    for ax in axes:
-        ax.axis('off')
-    fig.text(0.01, 0.005, 'Orange: unknown, removed.   Grey: track of known length.   '
-             'Blue: the part we want.', ha='left', fontsize=8, color='#555555')
-    fig.text(0.99, 0.005, 'Schematic, not to scale.', ha='right', fontsize=8, color='#555555')
-    fig.tight_layout()
-    OUT.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT/'setup_diagram.png', dpi=150)
-    print('wrote', OUT/'setup_diagram.png')
-    reflections()
+    setup()
+    wave_paths()
+    gamma_planes()
+    four_port_waves()
+    launch_planes()
+    reference_planes()
 
 
 if __name__ == '__main__':
