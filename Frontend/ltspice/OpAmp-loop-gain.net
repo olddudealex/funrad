@@ -1,0 +1,24 @@
+*
+V1 VCC 0 10
+V2 3V3 0 3.3
+I1 0 vin 0
+C1 vin 0 8.2p
+R2 vin fb 470
+R3 fb opout 1G
+C2 fb N001 6.8n
+R1 N001 opout 470
+Vinj inm fb AC 1
+V3 N002 0 2.5
+X§U1 N002 inm VCC 0 opout OPAx197 ;§pnba In+)In-)V+)V-)OUT
+R4 opout vout 2.7
+C3 vout 0 1n
+C4 vout 0 17p
+.lib ../tina-ti/opa197/OPAx197.LIB
+.ac dec 200 1k 100Meg
+.options meascplxfmt=polar
+.meas AC fu WHEN mag(V(fb)/V(inm))=1
+.meas AC ph_fu FIND ph(-V(fb)/V(inm)) AT fu
+.meas AC PM PARAM 180+ph_fu
+* Op-amp local loop gain T = -V(fb)/V(inm), Middlebrook voltage injection (Vinj) at the high-impedance In- pin. I1 = 0 A: an ideal charge pump is an open circuit for this loop.
+.backanno
+.end

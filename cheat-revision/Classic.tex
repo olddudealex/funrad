@@ -1,0 +1,234 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,graphicx,xcolor,geometry}
+\geometry{a4paper,margin=13mm}
+\pagestyle{empty}\parindent=0pt
+\definecolor{blueink}{HTML}{135B71}
+\definecolor{ink}{HTML}{122A40}
+\newbox\rowbox\newbox\pagebox
+\newcommand{\row}[2]{\setbox\rowbox=\hbox{\strut$\displaystyle #2$}
+\hbox to\hsize{\ifx\relax#1\relax\hfil\else\makebox[114pt][l]{\color{blueink}\small #1}\fi
+\ifdim\wd\rowbox>\linewidth\typeout{WIDE \the\wd\rowbox}\resizebox{\linewidth}{!}{\box\rowbox}\else\box\rowbox\fi\hfil}}
+\begin{document}\color{ink}
+\vbox to\textheight{\hbox to\textwidth{\small\color{blueink} ENGINEERING QUICK REFERENCE\hfil SI UNITS \quad / \quad 1 OF 8}\vskip 6pt{\LARGE\bfseries Electromagnetic fields and Maxwell's equations\par}\vskip 9pt
+\setbox\pagebox=\vbox{\hsize=408pt\offinterlineskip
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Fields and sources}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 7.5pt
+\linewidth=294pt\row{Electric field (V/m)}{ \mathbf F=q\mathbf E\qquad \mathbf D=\varepsilon_0\mathbf E+\mathbf P\quad[\mathrm{C/m^2}]}\vskip 7.5pt
+\linewidth=294pt\row{Magnetic field (A/m)}{ \mathbf B=\mu_0(\mathbf H+\mathbf M)\quad[\mathrm T=\mathrm{Wb/m^2}]}\vskip 7.5pt
+\linewidth=294pt\row{Charge and current}{ \rho_v\ [\mathrm{C/m^3}],\quad\rho_s\ [\mathrm{C/m^2}],\quad I=\int_S\mathbf J\cdot d\mathbf A}\vskip 7.5pt
+\vbox{\normalbaselines\small\itshape Polarization $\mathbf P$ (C/m$^2$) and magnetization $\mathbf M$ (A/m) measure dipole moment per volume.\par}\vskip 7.5pt
+\linewidth=294pt\row{Material parameters}{\varepsilon=\varepsilon_0\varepsilon_r\ [\mathrm{F/m}]\qquad \mu=\mu_0\mu_r\ [\mathrm{H/m}]\qquad \mathbf J_c=\sigma\mathbf E,\quad\sigma\ [\mathrm{S/m}]}\vskip 7.5pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Maxwell's equations in differential and integral form}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 7.5pt
+\linewidth=294pt\row{Electric Gauss law}{\nabla\cdot\mathbf D=\rho_{\rm free}\qquad \oint_S\mathbf D\cdot d\mathbf A=Q_{\rm free,encl}}\vskip 7.5pt
+\linewidth=294pt\row{Magnetic Gauss law}{\nabla\cdot\mathbf B=0\qquad \oint_S\mathbf B\cdot d\mathbf A=0}\vskip 7.5pt
+\linewidth=294pt\row{Faraday}{\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t}\qquad \oint_C\mathbf E\cdot d\mathbf l=-\frac{d}{dt}\int_S\mathbf B\cdot d\mathbf A=-\frac{d\Phi_B}{dt}}\vskip 7.5pt
+\linewidth=294pt\row{Ampère--Maxwell}{\nabla\times\mathbf H=\mathbf J_f+\frac{\partial\mathbf D}{\partial t}\qquad \oint_C\mathbf H\cdot d\mathbf l=\int_S\mathbf J_f\cdot d\mathbf A+\frac{d}{dt}\int_S\mathbf D\cdot d\mathbf A}\vskip 7.5pt
+\vbox{\normalbaselines\small\itshape $\mathbf J_f$ is free current density. For fixed surfaces, orient contour and normal by the right-hand rule.\par}\vskip 7.5pt
+\linewidth=294pt\row{Charge continuity}{\nabla\cdot\mathbf J+\frac{\partial\rho}{\partial t}=0\qquad \nabla\cdot\mathbf J=0\quad\text{(steady DC)}}\vskip 7.5pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Flux, potentials and forces}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 7.5pt
+\linewidth=294pt\row{Flux}{\Phi_E=\int_S\mathbf E\cdot d\mathbf A\ [\mathrm{V\,m}]\qquad \Psi=\int_S\mathbf D\cdot d\mathbf A\ [\mathrm C]\qquad \Phi_B=\int_S\mathbf B\cdot d\mathbf A\ [\mathrm{Wb}]}\vskip 7.5pt
+\linewidth=294pt\row{Potentials}{\mathbf B=\nabla\times\mathbf A\qquad \mathbf E=-\nabla\varphi-\frac{\partial\mathbf A}{\partial t}}\vskip 7.5pt
+\linewidth=294pt\row{Electrostatic voltage}{V_{ab}=\varphi(a)-\varphi(b)=-\int_b^a\mathbf E\cdot d\mathbf l\qquad W=qV}\vskip 7.5pt
+\linewidth=294pt\row{Lorentz force}{\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B)\qquad \mathbf f=\rho_v\mathbf E+\mathbf J\times\mathbf B}\vskip 7.5pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Vacuum constants}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 7.5pt
+\linewidth=408pt\row{}{\varepsilon_0\simeq8.854\,187\,8128\times10^{-12}\ \mathrm{F/m}\qquad \mu_0\simeq1.256\,637\,062\times10^{-6}\ \mathrm{H/m}}\vskip 7.5pt
+\linewidth=408pt\row{}{c_0=\frac1{\sqrt{\mu_0\varepsilon_0}}=299\,792\,458\ \mathrm{m/s}\qquad \eta_0=\sqrt{\frac{\mu_0}{\varepsilon_0}}\simeq376.73\ \Omega}\vskip 7.5pt
+}\typeout{HEIGHT 1 \the\ht\pagebox}\hbox to\textwidth{\hfil\resizebox{\textwidth}{!}{\box\pagebox}\hfil}\vss}\newpage
+\vbox to\textheight{\hbox to\textwidth{\small\color{blueink} ENGINEERING QUICK REFERENCE\hfil SI UNITS \quad / \quad 2 OF 8}\vskip 6pt{\LARGE\bfseries Materials, electrostatics and boundaries\par}\vskip 9pt
+\setbox\pagebox=\vbox{\hsize=425pt\offinterlineskip
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Constitutive relations and polarization}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 7pt
+\linewidth=311pt\row{Electric response}{\mathbf P=\varepsilon_0\chi_e\mathbf E\qquad \mathbf D=\varepsilon\mathbf E\qquad \varepsilon=\varepsilon_0(1+\chi_e)=\varepsilon_0\varepsilon_r}\vskip 7pt
+\linewidth=311pt\row{Magnetic response}{\mathbf M=\chi_m\mathbf H\qquad \mathbf B=\mu\mathbf H\qquad \mu=\mu_0(1+\chi_m)=\mu_0\mu_r}\vskip 7pt
+\linewidth=311pt\row{Total current}{\mathbf J_{\rm total}=\sigma\mathbf E+\frac{\partial\mathbf D}{\partial t}}\vskip 7pt
+\vbox{\normalbaselines\small\itshape Linear isotropic media use scalar parameters. Anisotropy requires tensors. Loss and dispersion can require complex frequency-dependent parameters.\par}\vskip 7pt
+\linewidth=311pt\row{Bound charge}{\rho_b=-\nabla\cdot\mathbf P\qquad \sigma_b=\mathbf P\cdot\hat{\mathbf n}\qquad \rho=\rho_{\rm free}+\rho_b}\vskip 7pt
+\linewidth=311pt\row{Gauss laws}{\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0}\qquad \nabla\cdot\mathbf D=\rho_{\rm free}}\vskip 7pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Electrostatics}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 7pt
+\linewidth=311pt\row{Conservative field}{\nabla\times\mathbf E=0\implies\mathbf E=-\nabla\varphi\qquad \nabla\cdot(\varepsilon\mathbf E)=\rho_{\rm free}}\vskip 7pt
+\linewidth=311pt\row{Poisson}{\nabla\cdot(\varepsilon\nabla\varphi)=-\rho_{\rm free}\qquad \nabla^2\varphi=-\frac{\rho_{\rm free}}{\varepsilon}\quad(\varepsilon\text{ constant})}\vskip 7pt
+\linewidth=311pt\row{Laplace}{\nabla^2\varphi=0\quad(\rho_{\rm free}=0,\ \varepsilon\text{ constant})}\vskip 7pt
+\linewidth=311pt\row{Point charges}{\mathbf E=\frac{q\hat{\mathbf r}}{4\pi\varepsilon r^2}\qquad \varphi=\frac{q}{4\pi\varepsilon r}\qquad \mathbf F=\frac{q_1q_2\hat{\mathbf r}}{4\pi\varepsilon r^2}}\vskip 7pt
+\linewidth=311pt\row{Continuous charge}{\varphi(\mathbf r)=\frac1{4\pi\varepsilon}\int_V\frac{\rho(\mathbf r')}{\lvert\mathbf r-\mathbf r'\rvert}\,dV'}\vskip 7pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Capacitance and energy}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 7pt
+\linewidth=311pt\row{Parallel plates}{C=\frac QV=\frac{\varepsilon A}{d}\qquad \frac1{C_{\rm series}}=\sum_k\frac1{C_k}\qquad C_{\rm parallel}=\sum_k C_k}\vskip 7pt
+\linewidth=311pt\row{Stored energy}{W_e=\frac12 CV^2=\frac{Q^2}{2C}=\frac12\int_V\mathbf E\cdot\mathbf D\,dV}\vskip 7pt
+\linewidth=311pt\row{Energy and pressure}{u_e=\frac12\mathbf E\cdot\mathbf D\qquad p=\frac12\varepsilon E^2\quad\text{(normal to conductor)}}\vskip 7pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Interface conditions}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 7pt
+\vbox{\normalbaselines\small\itshape The unit normal $\hat{\mathbf n}$ points from medium 1 to medium 2. Surface current is measured in A/m.\par}\vskip 7pt
+\linewidth=311pt\row{Tangential fields}{\hat{\mathbf n}\times(\mathbf E_2-\mathbf E_1)=0\qquad \hat{\mathbf n}\times(\mathbf H_2-\mathbf H_1)=\mathbf J_{s,\rm free}}\vskip 7pt
+\linewidth=311pt\row{Normal fields}{\hat{\mathbf n}\cdot(\mathbf D_2-\mathbf D_1)=\rho_{s,\rm free}\qquad \hat{\mathbf n}\cdot(\mathbf B_2-\mathbf B_1)=0}\vskip 7pt
+\linewidth=311pt\row{Ideal conductor (DC)}{\mathbf E_{\rm inside}=0\qquad \varphi=\mathrm{const}\qquad E_t=0\qquad D_{n,\rm out}=\rho_s}\vskip 7pt
+\vbox{\normalbaselines\small\itshape Dirichlet data specify $\varphi$. Neumann data specify $\partial\varphi/\partial n$ or normal flux and leave an additive constant if used alone. Linear solutions obey superposition.\par}\vskip 7pt
+}\typeout{HEIGHT 2 \the\ht\pagebox}\hbox to\textwidth{\hfil\resizebox{\textwidth}{!}{\box\pagebox}\hfil}\vss}\newpage
+\vbox to\textheight{\hbox to\textwidth{\small\color{blueink} ENGINEERING QUICK REFERENCE\hfil SI UNITS \quad / \quad 3 OF 8}\vskip 6pt{\LARGE\bfseries Waves, power and transmission lines\par}\vskip 9pt
+\setbox\pagebox=\vbox{\hsize=453pt\offinterlineskip
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Plane waves with the $e^{j\omega t}$ convention}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.7pt
+\linewidth=339pt\row{Phasors}{\nabla\times\mathbf E=-j\omega\mathbf B\qquad \nabla\times\mathbf H=\mathbf J+j\omega\mathbf D}\vskip 4.7pt
+\linewidth=339pt\row{Source-free, lossless}{\nabla^2\mathbf E-\mu\varepsilon\frac{\partial^2\mathbf E}{\partial t^2}=0\qquad v=\frac1{\sqrt{\mu\varepsilon}}\qquad \beta=\omega\sqrt{\mu\varepsilon}=\frac{2\pi}{\lambda}\qquad \lambda=\frac vf}\vskip 4.7pt
+\linewidth=339pt\row{Uniform plane wave}{\mathbf H=\frac1\eta\hat{\mathbf k}\times\mathbf E\qquad \mathbf E=-\eta\hat{\mathbf k}\times\mathbf H\qquad \eta_{\rm lossless}=\sqrt{\frac\mu\varepsilon}}\vskip 4.7pt
+\linewidth=339pt\row{Lossy medium}{\gamma=\alpha+j\beta=\sqrt{j\omega\mu(\sigma+j\omega\varepsilon)}\qquad \eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}}}\vskip 4.7pt
+\linewidth=339pt\row{Good conductor}{\alpha\simeq\beta\simeq\sqrt{\frac{\omega\mu\sigma}{2}}\qquad \delta=\frac1\alpha\simeq\sqrt{\frac2{\omega\mu\sigma}}}\vskip 4.7pt
+\linewidth=339pt\row{Wave speeds}{v_p=\frac{\omega}{\beta}\qquad v_g=\frac{d\omega}{d\beta}}\vskip 4.7pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Poynting vector and energy}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.7pt
+\linewidth=339pt\row{Instantaneous}{\mathbf S=\mathbf E\times\mathbf H\ [\mathrm{W/m^2}]\qquad u=\tfrac12(\mathbf E\cdot\mathbf D+\mathbf B\cdot\mathbf H)}\vskip 4.7pt
+\linewidth=339pt\row{Mean power flux}{\langle\mathbf S\rangle=\tfrac12\operatorname{Re}(\mathbf E_{\rm pk}\times\mathbf H_{\rm pk}^*)=\operatorname{Re}(\mathbf E_{\rm rms}\times\mathbf H_{\rm rms}^*)}\vskip 4.7pt
+\linewidth=339pt\row{Conservation}{\nabla\cdot\mathbf S+\frac{\partial u}{\partial t}+\mathbf J\cdot\mathbf E=0\qquad \langle S\rangle=\frac{E_{\rm rms}^2}{\eta}=\eta H_{\rm rms}^2\quad\text{(lossless plane wave)}}\vskip 4.7pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Normal incidence between lossless media}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.7pt
+\linewidth=339pt\row{Field coefficients}{\Gamma=\frac{\eta_2-\eta_1}{\eta_2+\eta_1}\qquad \tau=1+\Gamma=\frac{2\eta_2}{\eta_1+\eta_2}}\vskip 4.7pt
+\linewidth=339pt\row{Power coefficients}{R=|\Gamma|^2\qquad T=\frac{\eta_1}{\eta_2}|\tau|^2=1-R}\vskip 4.7pt
+\linewidth=339pt\row{Standing waves}{\mathrm{VSWR}=\frac{1+|\Gamma|}{1-|\Gamma|}\qquad |\Gamma|=\frac{\mathrm{VSWR}-1}{\mathrm{VSWR}+1}}\vskip 4.7pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Transmission lines and matching}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.7pt
+\linewidth=339pt\row{Telegrapher equations}{\frac{\partial V}{\partial z}=-RI-L\frac{\partial I}{\partial t}\qquad \frac{\partial I}{\partial z}=-GV-C\frac{\partial V}{\partial t}}\vskip 4.7pt
+\linewidth=339pt\row{Line parameters}{\gamma=\sqrt{(R+j\omega L)(G+j\omega C)}\qquad Z_0=\sqrt{\frac{R+j\omega L}{G+j\omega C}}}\vskip 4.7pt
+\linewidth=339pt\row{Lossless line}{Z_0=\sqrt{\frac LC}\qquad v_p=\frac1{\sqrt{LC}}\qquad \beta=\omega\sqrt{LC}}\vskip 4.7pt
+\linewidth=339pt\row{Load at $z=0$}{\Gamma_L=\frac{Z_L-Z_0}{Z_L+Z_0}\qquad \Gamma(z)=\Gamma_L e^{2\gamma z}}\vskip 4.7pt
+\linewidth=339pt\row{Input impedance}{Z_{\rm in}=Z_0\frac{Z_L+Z_0\tanh(\gamma\ell)}{Z_0+Z_L\tanh(\gamma\ell)}\qquad Z_{\rm in,lossless}=Z_0\frac{Z_L+jZ_0\tan(\beta\ell)}{Z_0+jZ_L\tan(\beta\ell)}}\vskip 4.7pt
+\linewidth=339pt\row{Quarter and half wave}{Z_{\rm in}(\lambda/4)=\frac{Z_0^2}{Z_L}\qquad Z_0=\sqrt{Z_SZ_L}\ \text{(real match)}\qquad Z_{\rm in}(\lambda/2)=Z_L}\vskip 4.7pt
+\linewidth=339pt\row{Lossless stubs}{Z_{\rm short}=jZ_0\tan(\beta\ell)\qquad Z_{\rm open}=-jZ_0\cot(\beta\ell)\qquad Z_L=Z_0\implies\Gamma_L=0}\vskip 4.7pt
+}\typeout{HEIGHT 3 \the\ht\pagebox}\hbox to\textwidth{\hfil\resizebox{\textwidth}{!}{\box\pagebox}\hfil}\vss}\newpage
+\vbox to\textheight{\hbox to\textwidth{\small\color{blueink} ENGINEERING QUICK REFERENCE\hfil SI UNITS \quad / \quad 4 OF 8}\vskip 6pt{\LARGE\bfseries Vector calculus in Cartesian coordinates\par}\vskip 9pt
+\setbox\pagebox=\vbox{\hsize=425pt\offinterlineskip
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Differential operators}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 5.2pt
+\linewidth=311pt\row{Gradient}{\nabla f=\hat{\mathbf x}\frac{\partial f}{\partial x}+\hat{\mathbf y}\frac{\partial f}{\partial y}+\hat{\mathbf z}\frac{\partial f}{\partial z}}\vskip 5.2pt
+\linewidth=311pt\row{Directional derivative}{D_{\mathbf u}f=\hat{\mathbf u}\cdot\nabla f\qquad \max_{\hat{\mathbf u}}D_{\mathbf u}f=|\nabla f|}\vskip 5.2pt
+\linewidth=311pt\row{Divergence}{\nabla\cdot\mathbf A=\frac{\partial A_x}{\partial x}+\frac{\partial A_y}{\partial y}+\frac{\partial A_z}{\partial z}}\vskip 5.2pt
+\linewidth=311pt\row{Curl}{\nabla\times\mathbf A=\hat{\mathbf x}\left(\frac{\partial A_z}{\partial y}-\frac{\partial A_y}{\partial z}\right)+\hat{\mathbf y}\left(\frac{\partial A_x}{\partial z}-\frac{\partial A_z}{\partial x}\right)+\hat{\mathbf z}\left(\frac{\partial A_y}{\partial x}-\frac{\partial A_x}{\partial y}\right)}\vskip 5.2pt
+\linewidth=311pt\row{Scalar Laplacian}{\nabla^2 f=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}+\frac{\partial^2f}{\partial z^2}=\nabla\cdot\nabla f}\vskip 5.2pt
+\vbox{\normalbaselines\small\itshape The gradient points uphill. Divergence measures outward flux per volume. Curl measures local circulation and equals twice the angular velocity for rigid rotation.\par}\vskip 5.2pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Products and differential elements}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 5.2pt
+\linewidth=311pt\row{Dot product}{\mathbf A\cdot\mathbf B=A_xB_x+A_yB_y+A_zB_z=|\mathbf A||\mathbf B|\cos\theta}\vskip 5.2pt
+\linewidth=311pt\row{Determinants}{\nabla\times\mathbf A=\begin{vmatrix}\hat x&\hat y&\hat z\\\partial_x&\partial_y&\partial_z\\A_x&A_y&A_z\end{vmatrix}\qquad \mathbf A\times\mathbf B=\begin{vmatrix}\hat x&\hat y&\hat z\\A_x&A_y&A_z\\B_x&B_y&B_z\end{vmatrix}}\vskip 5.2pt
+\linewidth=311pt\row{Elements}{d\mathbf l=\hat x\,dx+\hat y\,dy+\hat z\,dz\qquad dV=dx\,dy\,dz\qquad d\mathbf A_x=\hat x\,dy\,dz\quad\text{(cyclic)}}\vskip 5.2pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Integral theorems}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 5.2pt
+\linewidth=311pt\row{Gradient theorem}{\int_a^b\nabla f\cdot d\mathbf l=f(b)-f(a)}\vskip 5.2pt
+\linewidth=311pt\row{Gauss}{\int_V\nabla\cdot\mathbf A\,dV=\oint_{\partial V}\mathbf A\cdot\hat{\mathbf n}\,dS}\vskip 5.2pt
+\linewidth=311pt\row{Stokes}{\int_S(\nabla\times\mathbf A)\cdot\hat{\mathbf n}\,dS=\oint_{\partial S}\mathbf A\cdot d\mathbf l}\vskip 5.2pt
+\vbox{\normalbaselines\small\itshape Use outward normals for closed surfaces and the right-hand rule for oriented boundaries.\par}\vskip 5.2pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Vector identities}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 5.2pt
+\linewidth=311pt\row{Zero identities}{\nabla\times(\nabla f)=0\qquad \nabla\cdot(\nabla\times\mathbf A)=0}\vskip 5.2pt
+\linewidth=311pt\row{Product rules}{\nabla\cdot(f\mathbf A)=f\nabla\cdot\mathbf A+\mathbf A\cdot\nabla f\qquad \nabla\times(f\mathbf A)=f\nabla\times\mathbf A+\nabla f\times\mathbf A}\vskip 5.2pt
+\linewidth=311pt\row{Divergence}{\nabla\cdot(\mathbf A\times\mathbf B)=\mathbf B\cdot(\nabla\times\mathbf A)-\mathbf A\cdot(\nabla\times\mathbf B)}\vskip 5.2pt
+\linewidth=311pt\row{Curl}{\nabla\times(\mathbf A\times\mathbf B)=\mathbf A(\nabla\cdot\mathbf B)-\mathbf B(\nabla\cdot\mathbf A)+(\mathbf B\cdot\nabla)\mathbf A-(\mathbf A\cdot\nabla)\mathbf B}\vskip 5.2pt
+\linewidth=311pt\row{Double curl}{\nabla\times(\nabla\times\mathbf A)=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A}\vskip 5.2pt
+\linewidth=311pt\row{Gradient}{\nabla(\mathbf A\cdot\mathbf B)=(\mathbf A\cdot\nabla)\mathbf B+(\mathbf B\cdot\nabla)\mathbf A+\mathbf A\times(\nabla\times\mathbf B)+\mathbf B\times(\nabla\times\mathbf A)}\vskip 5.2pt
+\vbox{\normalbaselines\small\itshape On a simply connected domain, curl-free fields are conservative. Divergence-free fields are locally curls. A nonconstant harmonic function has no interior maximum or minimum.\par}\vskip 5.2pt
+}\typeout{HEIGHT 4 \the\ht\pagebox}\hbox to\textwidth{\hfil\resizebox{\textwidth}{!}{\box\pagebox}\hfil}\vss}\newpage
+\vbox to\textheight{\hbox to\textwidth{\small\color{blueink} ENGINEERING QUICK REFERENCE\hfil SI UNITS \quad / \quad 5 OF 8}\vskip 6pt{\LARGE\bfseries Derivatives and integrals\par}\vskip 9pt
+\setbox\pagebox=\vbox{\hsize=490pt\offinterlineskip
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Differentiation}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.25pt
+\linewidth=376pt\row{Linear and product}{(af+bg)'=af'+bg'\qquad (fg)'=f'g+fg'\qquad \left(\frac fg\right)'=\frac{f'g-fg'}{g^2}}\vskip 4.25pt
+\linewidth=376pt\row{Chain and inverse}{\frac{d}{dx}f(g(x))=f'(g(x))g'(x)\qquad (f^{-1})'(y)=\frac1{f'(x)},\quad y=f(x)}\vskip 4.25pt
+\linewidth=376pt\row{Implicit}{F(x,y)=0\implies\frac{dy}{dx}=-\frac{F_x}{F_y}}\vskip 4.25pt
+\linewidth=376pt\row{Leibniz}{\frac d{dx}\int_{a(x)}^{b(x)}f(x,t)\,dt=f(x,b)b'-f(x,a)a'+\int_a^b\frac{\partial f}{\partial x}\,dt}\vskip 4.25pt
+\linewidth=376pt\row{Powers and logs}{(x^n)'=nx^{n-1}\qquad (e^{ax})'=ae^{ax}\qquad (a^x)'=a^x\ln a\qquad (\ln x)'=\frac1x\qquad (\log_a x)'=\frac1{x\ln a}}\vskip 4.25pt
+\linewidth=376pt\row{Trigonometric}{(\sin ax)'=a\cos ax\qquad (\cos ax)'=-a\sin ax\qquad (\tan x)'=\sec^2x}\vskip 4.25pt
+\linewidth=376pt\row{Inverse functions}{(\arcsin x)'=\frac1{\sqrt{1-x^2}}\qquad (\arctan x)'=\frac1{1+x^2}}\vskip 4.25pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Integration}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.25pt
+\linewidth=376pt\row{Fundamental theorem}{\int_a^b f(x)\,dx=F(b)-F(a),\quad F'=f}\vskip 4.25pt
+\linewidth=376pt\row{Substitution and parts}{\int f(g(x))g'(x)\,dx=\int f(u)\,du\qquad \int u\,dv=uv-\int v\,du}\vskip 4.25pt
+\linewidth=376pt\row{Power and log}{\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\quad(n\ne-1)\qquad \int\frac{dx}x=\ln|x|+C}\vskip 4.25pt
+\linewidth=376pt\row{Common forms}{\int e^{ax}\,dx=\frac{e^{ax}}a+C\qquad \int\sin(ax)\,dx=-\frac{\cos(ax)}a+C\qquad \int\cos(ax)\,dx=\frac{\sin(ax)}a+C}\vskip 4.25pt
+\linewidth=376pt\row{Inverse forms ($a>0$)}{\int\frac{dx}{x^2+a^2}=\frac1a\arctan\frac xa+C\qquad \int\frac{dx}{\sqrt{a^2-x^2}}=\arcsin\frac xa+C}\vskip 4.25pt
+\linewidth=376pt\row{Definite ($a>0$)}{\int_{-\infty}^\infty e^{-ax^2}\,dx=\sqrt{\frac\pi a}\qquad \int_0^\infty x^n e^{-ax}\,dx=\frac{n!}{a^{n+1}},\quad n=0,1,\ldots}\vskip 4.25pt
+\linewidth=376pt\row{Symmetry}{\int_{-a}^a f\,dx=2\int_0^a f\,dx\ \text{(even)}\qquad \int_{-a}^a f\,dx=0\ \text{(odd)}}\vskip 4.25pt
+\linewidth=376pt\row{Trig identities}{\sin^2x=\tfrac12(1-\cos2x)\qquad \cos^2x=\tfrac12(1+\cos2x)\qquad \sin x\cos x=\tfrac12\sin2x}\vskip 4.25pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Several variables}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.25pt
+\linewidth=376pt\row{Differentials}{df=f_x\,dx+f_y\,dy+f_z\,dz\qquad \frac{dz}{dt}=\frac{\partial z}{\partial x}\frac{dx}{dt}+\frac{\partial z}{\partial y}\frac{dy}{dt}}\vskip 4.25pt
+\linewidth=376pt\row{Jacobian}{\iint_R f(x,y)\,dx\,dy=\iint_S f(x(u,v),y(u,v))\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv}\vskip 4.25pt
+\linewidth=376pt\row{Polar and cylindrical}{x=r\cos\theta\qquad y=r\sin\theta\qquad dA=r\,dr\,d\theta\qquad dV=r\,dr\,d\theta\,dz}\vskip 4.25pt
+\linewidth=376pt\row{Spherical}{dV=r^2\sin\theta\,dr\,d\theta\,d\varphi\qquad dA=r^2\sin\theta\,d\theta\,d\varphi}\vskip 4.25pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Ordinary differential equations}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.25pt
+\linewidth=376pt\row{First order}{y'+p(x)y=q(x)\qquad M=e^{\int p\,dx}\qquad y=M^{-1}\left(\int Mq\,dx+C\right)}\vskip 4.25pt
+\linewidth=376pt\row{Constant coefficients}{ay''+by'+cy=0\implies ar^2+br+c=0}\vskip 4.25pt
+\linewidth=376pt\row{Distinct or repeated}{y=C_1e^{r_1x}+C_2e^{r_2x}\qquad y=(C_1+C_2x)e^{rx}\quad(r_1=r_2=r)}\vskip 4.25pt
+\linewidth=376pt\row{Complex roots}{r=\alpha\pm j\beta\implies y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)}\vskip 4.25pt
+}\typeout{HEIGHT 5 \the\ht\pagebox}\hbox to\textwidth{\hfil\resizebox{\textwidth}{!}{\box\pagebox}\hfil}\vss}\newpage
+\vbox to\textheight{\hbox to\textwidth{\small\color{blueink} ENGINEERING QUICK REFERENCE\hfil SI UNITS \quad / \quad 6 OF 8}\vskip 6pt{\LARGE\bfseries Series, complex numbers and phasors\par}\vskip 9pt
+\setbox\pagebox=\vbox{\hsize=480pt\offinterlineskip
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Sequences and convergence}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4pt
+\linewidth=366pt\row{Arithmetic}{a_n=a_1+(n-1)d\qquad \sum_{k=1}^na_k=\frac n2(a_1+a_n)}\vskip 4pt
+\linewidth=366pt\row{Geometric}{\sum_{k=0}^nar^k=a\frac{1-r^{n+1}}{1-r}\quad(r\ne1)\qquad \sum_{k=0}^\infty ar^k=\frac a{1-r}\quad(|r|<1)}\vskip 4pt
+\linewidth=366pt\row{The $p$-series}{\sum_{n=1}^\infty\frac1{n^p}\ \text{converges iff }p>1\qquad \sum_{n=1}^\infty\frac1n\ \text{diverges}}\vskip 4pt
+\linewidth=366pt\row{Necessary condition}{\sum a_n\ \text{converges}\implies a_n\to0\quad\text{(converse false)}}\vskip 4pt
+\linewidth=366pt\row{Ratio and root tests}{L=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|\quad\text{or}\quad L=\limsup_{n\to\infty}\sqrt[n]{|a_n|}}\vskip 4pt
+\vbox{\normalbaselines\small\itshape $L<1$ gives absolute convergence. $L>1$ gives divergence. $L=1$ is inconclusive. If $b_n$ decreases to zero, $\sum(-1)^n b_n$ converges.\par}\vskip 4pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Taylor and Maclaurin expansions}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4pt
+\linewidth=366pt\row{Taylor polynomial}{P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k\qquad R_n=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}}\vskip 4pt
+\linewidth=366pt\row{Exponential}{e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots}\vskip 4pt
+\linewidth=366pt\row{Sine and cosine}{\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots\qquad \cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots}\vskip 4pt
+\linewidth=366pt\row{Logarithm}{\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\cdots,\quad -1<x\le1\quad\text{(conditional at 1)}}\vskip 4pt
+\linewidth=366pt\row{Binomial}{(1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2+\cdots,\quad |x|<1}\vskip 4pt
+\linewidth=366pt\row{Small $\lvert x\rvert$}{\sin x\simeq x\qquad \cos x\simeq1-x^2/2\qquad e^x\simeq1+x\qquad \ln(1+x)\simeq x}\vskip 4pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Complex numbers}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4pt
+\linewidth=366pt\row{Euler}{j^2=-1\qquad z=a+jb=re^{j\theta}=r(\cos\theta+j\sin\theta)}\vskip 4pt
+\linewidth=366pt\row{Polar form}{r=|z|=\sqrt{a^2+b^2}\qquad \theta=\operatorname{atan2}(b,a)\qquad z^*=a-jb\qquad zz^*=|z|^2}\vskip 4pt
+\linewidth=366pt\row{Exponential forms}{\cos\theta=\frac{e^{j\theta}+e^{-j\theta}}2\qquad \sin\theta=\frac{e^{j\theta}-e^{-j\theta}}{2j}}\vskip 4pt
+\linewidth=366pt\row{Products and ratios}{z_1z_2=r_1r_2\angle(\theta_1+\theta_2)\qquad \frac{z_1}{z_2}=\frac{r_1}{r_2}\angle(\theta_1-\theta_2)}\vskip 4pt
+\linewidth=366pt\row{Powers and roots}{z^n=r^ne^{jn\theta}\qquad z_k^{\phantom n}=\sqrt[n]r\,e^{j(\theta+2\pi k)/n},\quad k=0,\ldots,n-1,\quad z_k^n=z}\vskip 4pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Phasors and sinusoidal steady state}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4pt
+\linewidth=366pt\row{Peak convention}{x(t)=X_m\cos(\omega t+\varphi)=\operatorname{Re}(X_me^{j\varphi}e^{j\omega t})\qquad X_{\rm pk}=X_m\angle\varphi}\vskip 4pt
+\linewidth=366pt\row{RMS convention}{X=\frac{X_m}{\sqrt2}\angle\varphi\qquad \frac d{dt}\leftrightarrow j\omega\qquad \int dt\leftrightarrow\frac1{j\omega}}\vskip 4pt
+\linewidth=366pt\row{Impedance}{V=ZI\qquad Z_R=R\qquad Z_L=j\omega L\qquad Z_C=\frac1{j\omega C}}\vskip 4pt
+\linewidth=366pt\row{Complex power}{S=VI^*=P+jQ\qquad P=|V||I|\cos\varphi\qquad Q=|V||I|\sin\varphi\qquad |S|=|V||I|}\vskip 4pt
+\linewidth=366pt\row{Power factor}{\mathrm{PF}=\frac{P}{|S|}=\cos\varphi\quad\text{(lagging inductive, leading capacitive)}}\vskip 4pt
+}\typeout{HEIGHT 6 \the\ht\pagebox}\hbox to\textwidth{\hfil\resizebox{\textwidth}{!}{\box\pagebox}\hfil}\vss}\newpage
+\vbox to\textheight{\hbox to\textwidth{\small\color{blueink} ENGINEERING QUICK REFERENCE\hfil SI UNITS \quad / \quad 7 OF 8}\vskip 6pt{\LARGE\bfseries Fourier series and transforms\par}\vskip 9pt
+\setbox\pagebox=\vbox{\hsize=460pt\offinterlineskip
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Periodic signals with $\omega_0=2\pi/T_0$}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.9pt
+\linewidth=346pt\row{Trigonometric series}{x(t)=\frac{a_0}2+\sum_{n=1}^\infty[a_n\cos(n\omega_0t)+b_n\sin(n\omega_0t)]}\vskip 4.9pt
+\linewidth=346pt\row{Coefficients}{a_n=\frac2{T_0}\int_{T_0}x(t)\cos(n\omega_0t)\,dt\qquad b_n=\frac2{T_0}\int_{T_0}x(t)\sin(n\omega_0t)\,dt}\vskip 4.9pt
+\linewidth=346pt\row{Complex series}{x(t)=\sum_{k=-\infty}^{\infty}c_ke^{jk\omega_0t}\qquad c_k=\frac1{T_0}\int_{T_0}x(t)e^{-jk\omega_0t}\,dt}\vskip 4.9pt
+\linewidth=346pt\row{Parseval}{\frac1{T_0}\int_{T_0}|x(t)|^2\,dt=\sum_k|c_k|^2}\vskip 4.9pt
+\vbox{\normalbaselines\small\itshape Integrate over one period. Real signals have $c_{-k}=c_k^*$. Even signals use cosines and odd signals use sines.\par}\vskip 4.9pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Continuous Fourier transform}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.9pt
+\linewidth=346pt\row{Angular frequency}{X(\omega)=\int_{-\infty}^\infty x(t)e^{-j\omega t}\,dt\qquad x(t)=\frac1{2\pi}\int_{-\infty}^\infty X(\omega)e^{j\omega t}\,d\omega}\vskip 4.9pt
+\linewidth=346pt\row{Frequency in Hz}{X(f)=\int_{-\infty}^\infty x(t)e^{-j2\pi ft}\,dt\qquad x(t)=\int_{-\infty}^\infty X(f)e^{j2\pi ft}\,df}\vskip 4.9pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Transform pairs in angular frequency}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.9pt
+\linewidth=346pt\row{Impulse and DC}{\delta(t)\leftrightarrow1\qquad 1\leftrightarrow2\pi\delta(\omega)\qquad e^{j\omega_0t}\leftrightarrow2\pi\delta(\omega-\omega_0)}\vskip 4.9pt
+\linewidth=346pt\row{Cosine}{\cos(\omega_0t)\leftrightarrow\pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]}\vskip 4.9pt
+\linewidth=346pt\row{Sine}{\sin(\omega_0t)\leftrightarrow j\pi[\delta(\omega+\omega_0)-\delta(\omega-\omega_0)]}\vskip 4.9pt
+\linewidth=346pt\row{Decay ($a>0$)}{e^{-at}u(t)\leftrightarrow\frac1{a+j\omega}\qquad e^{-a|t|}\leftrightarrow\frac{2a}{a^2+\omega^2}}\vskip 4.9pt
+\linewidth=346pt\row{Pulses}{\operatorname{rect}(t/T)\leftrightarrow T\operatorname{sinc}(\omega T/2)\qquad \operatorname{tri}(t/T)\leftrightarrow T\operatorname{sinc}^2(\omega T/2)\qquad \operatorname{sinc}x=\frac{\sin x}x}\vskip 4.9pt
+\linewidth=346pt\row{Impulse train}{\sum_n\delta(t-nT_s)\leftrightarrow\frac{2\pi}{T_s}\sum_k\delta(\omega-k\omega_s)\qquad \omega_s=\frac{2\pi}{T_s}}\vskip 4.9pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Properties and sampling}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.9pt
+\linewidth=346pt\row{Linearity}{ax(t)+by(t)\leftrightarrow aX(\omega)+bY(\omega)}\vskip 4.9pt
+\linewidth=346pt\row{Shifts}{x(t-t_0)\leftrightarrow e^{-j\omega t_0}X(\omega)\qquad e^{j\omega_0t}x(t)\leftrightarrow X(\omega-\omega_0)}\vskip 4.9pt
+\linewidth=346pt\row{Scaling and reversal}{x(at)\leftrightarrow\frac1{|a|}X(\omega/a)\qquad x(-t)\leftrightarrow X(-\omega)\qquad x^*(t)\leftrightarrow X^*(-\omega)}\vskip 4.9pt
+\linewidth=346pt\row{Derivatives}{\frac{dx}{dt}\leftrightarrow j\omega X(\omega)\qquad tx(t)\leftrightarrow j\frac{dX}{d\omega}}\vskip 4.9pt
+\linewidth=346pt\row{Convolution}{(x*y)(t)\leftrightarrow X(\omega)Y(\omega)\qquad x(t)y(t)\leftrightarrow\frac1{2\pi}(X*Y)(\omega)}\vskip 4.9pt
+\linewidth=346pt\row{Parseval}{\int_{-\infty}^{\infty}|x(t)|^2\,dt=\frac1{2\pi}\int_{-\infty}^{\infty}|X(\omega)|^2\,d\omega}\vskip 4.9pt
+\linewidth=346pt\row{LTI systems}{y=x*h\leftrightarrow Y=XH\qquad H=\frac YX\qquad \tau_p=-\frac{\angle H}{\omega}\qquad \tau_g=-\frac{d\angle H}{d\omega}}\vskip 4.9pt
+\vbox{\normalbaselines\small\itshape For a bandlimited baseband signal, choose $f_s>2f_{\max}$. Filter before sampling. Spectral copies repeat every $f_s$.\par}\vskip 4.9pt
+}\typeout{HEIGHT 7 \the\ht\pagebox}\hbox to\textwidth{\hfil\resizebox{\textwidth}{!}{\box\pagebox}\hfil}\vss}\newpage
+\vbox to\textheight{\hbox to\textwidth{\small\color{blueink} ENGINEERING QUICK REFERENCE\hfil SI UNITS \quad / \quad 8 OF 8}\vskip 6pt{\LARGE\bfseries Laplace transforms and engineering essentials\par}\vskip 9pt
+\setbox\pagebox=\vbox{\hsize=515pt\offinterlineskip
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Unilateral Laplace transform}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.45pt
+\linewidth=401pt\row{Definition}{X(s)=\int_{0^-}^\infty x(t)e^{-st}\,dt\qquad s=\sigma+j\omega\qquad x(t)=\mathcal L^{-1}\{X(s)\}}\vskip 4.45pt
+\linewidth=401pt\row{Zero initial data}{H(s)=\frac{Y(s)}{X(s)}\quad\text{(poles from denominator, zeros from numerator after cancellation)}}\vskip 4.45pt
+\vbox{\normalbaselines\small\itshape For causal rational systems the region of convergence lies right of the rightmost pole. BIBO stability requires all poles in the open left half-plane.\par}\vskip 4.45pt
+\linewidth=401pt\row{Impulse, step, power}{\delta(t)\leftrightarrow1\qquad 1\leftrightarrow\frac1s\qquad t^n\leftrightarrow\frac{n!}{s^{n+1}}\qquad e^{at}\leftrightarrow\frac1{s-a}}\vskip 4.45pt
+\linewidth=401pt\row{Sinusoids}{\sin\omega t\leftrightarrow\frac\omega{s^2+\omega^2}\qquad \cos\omega t\leftrightarrow\frac s{s^2+\omega^2}}\vskip 4.45pt
+\linewidth=401pt\row{Damped sinusoids}{e^{-at}\sin\omega t\leftrightarrow\frac\omega{(s+a)^2+\omega^2}\qquad e^{-at}\cos\omega t\leftrightarrow\frac{s+a}{(s+a)^2+\omega^2}}\vskip 4.45pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Operations and limiting values}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.45pt
+\linewidth=401pt\row{Linearity and delay}{\mathcal L\{ax+by\}=aX+bY\qquad \mathcal L\{x(t-a)u(t-a)\}=e^{-as}X(s),\quad a\ge0}\vskip 4.45pt
+\linewidth=401pt\row{Shift and scaling}{\mathcal L\{e^{at}x(t)\}=X(s-a)\qquad \mathcal L\{x(at)\}=\frac1aX(s/a),\quad a>0}\vskip 4.45pt
+\linewidth=401pt\row{Derivatives}{\mathcal L\{x'\}=sX-x(0^-)\qquad \mathcal L\{x''\}=s^2X-sx(0^-)-x'(0^-)}\vskip 4.45pt
+\linewidth=401pt\row{Integration}{\mathcal L\left\{\int_0^t x(\tau)\,d\tau\right\}=\frac{X(s)}s\qquad \mathcal L\{tx(t)\}=-\frac{dX}{ds}\qquad \mathcal L\{x*y\}=XY}\vskip 4.45pt
+\linewidth=401pt\row{Initial and final values}{x(0^+)=\lim_{s\to\infty}sX(s)\qquad x(\infty)=\lim_{s\to0}sX(s)}\vskip 4.45pt
+\vbox{\normalbaselines\small\itshape For the rational final-value theorem, all poles of $sX(s)$ must lie strictly in the left half-plane.\par}\vskip 4.45pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Circuits and resonance}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.45pt
+\linewidth=401pt\row{Kirchhoff and Ohm}{\sum_{\rm node}I_k=0\qquad \sum_{\rm loop}V_k=0\qquad V=IR}\vskip 4.45pt
+\linewidth=401pt\row{Energy storage}{i_C=C\frac{dv_C}{dt}\qquad W_C=\frac12Cv_C^2\qquad v_L=L\frac{di_L}{dt}\qquad W_L=\frac12Li_L^2}\vskip 4.45pt
+\linewidth=401pt\row{Combinations}{Z_{\rm series}=\sum Z_k\qquad Y_{\rm parallel}=\sum\frac1{Z_k}\qquad V_o=V_i\frac{Z_2}{Z_1+Z_2}}\vskip 4.45pt
+\linewidth=401pt\row{First order}{x(t)=x(\infty)+[x(0^+)-x(\infty)]e^{-t/\tau}\qquad \tau_{RC}=R_{\rm th}C\qquad \tau_{RL}=\frac L{R_{\rm th}}}\vskip 4.45pt
+\linewidth=401pt\row{Series RLC}{\omega_0=\frac1{\sqrt{LC}}\qquad f_0=\frac{\omega_0}{2\pi}\qquad Q=\frac{\omega_0L}R=\frac1{\omega_0CR}\qquad \Delta\omega=\frac{\omega_0}Q}\vskip 4.45pt
+\linewidth=401pt\row{Thévenin and Norton}{V_{\rm th}=V_{\rm oc}\qquad I_N=I_{\rm sc}\qquad Z_N=Z_{\rm th}=\frac{V_{\rm oc}}{I_{\rm sc}}}\vskip 4.45pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Decibels and thermal noise}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.45pt
+\linewidth=401pt\row{Equal impedances}{L_{\rm dB}=10\log_{10}\frac{P_2}{P_1}=20\log_{10}\left|\frac{V_2}{V_1}\right|\qquad P_{\rm dBm}=10\log_{10}\frac P{1\,\mathrm{mW}}=P_{\rm dBW}+30}\vskip 4.45pt
+\linewidth=401pt\row{Johnson noise}{v_{n,\rm rms}=\sqrt{4k_BTRB}\qquad N=k_BTB\qquad F=\frac{\mathrm{SNR}_{\rm in}}{\mathrm{SNR}_{\rm out}}}\vskip 4.45pt
+\linewidth=401pt\row{Noise and Friis}{\mathrm{NF}=10\log_{10}F\qquad F=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}+\cdots}\vskip 4.45pt
+\vskip 5pt\hbox{\color{blueink}\large\bfseries Constants and prefixes}\vskip 3pt\hrule height .35pt\vskip 2pt\vskip 4.45pt
+\linewidth=515pt\row{}{e=1.602\,176\,634\times10^{-19}\,\mathrm C\qquad k_B=1.380\,649\times10^{-23}\,\mathrm{J/K}\qquad h=6.626\,070\,15\times10^{-34}\,\mathrm{J\,s}}\vskip 4.45pt
+\linewidth=515pt\row{}{1\,\mathrm{eV}=1.602\,176\,634\times10^{-19}\,\mathrm J\qquad 20^\circ\mathrm C=293.15\,\mathrm K\qquad T_{\rm room}\simeq290\text{--}300\,\mathrm K}\vskip 4.45pt
+\vbox{\normalbaselines\small\itshape SI prefixes in steps of $10^3$ from $10^{-12}$ to $10^{12}$ are p, n, $\mu$, m, unity, k, M, G and T.\par}\vskip 4.45pt
+}\typeout{HEIGHT 8 \the\ht\pagebox}\hbox to\textwidth{\hfil\resizebox{\textwidth}{!}{\box\pagebox}\hfil}\vss}\newpage
+\end{document}

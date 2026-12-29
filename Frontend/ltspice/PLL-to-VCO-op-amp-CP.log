@@ -1,0 +1,22 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Fun\ToyRadar\Frontend\ltspice\PLL-to-VCO-op-amp-CP.net
+Start Time: Wed Dec  2 22:42:06 2026
+solver = Normal
+Maximum thread count: 32
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.229 seconds.
+Total iterations: 9814
+
+Files loaded:
+C:\Fun\ToyRadar\Frontend\ltspice\PLL-to-VCO-op-amp-CP.net
+C:\Fun\ToyRadar\Frontend\tina-ti\opa197\OPAx197.LIB
+
+vout_max: MAX(V(vout))=4.6127820015 FROM 5e-06 TO 2e-05
+vout_min: MIN(V(vout))=0.41441527009 FROM 5e-06 TO 2e-05
+inm_max: MAX(V(inm))=4.38152694702 FROM 5e-06 TO 2e-05
+inm_min: MIN(V(inm))=0.618566155434 FROM 5e-06 TO 2e-05
+vin_max: MAX(V(vin))=4.84193086624 FROM 5e-06 TO 2e-05
+vin_min: MIN(V(vin))=0.158227175474 FROM 5e-06 TO 2e-05

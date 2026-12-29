@@ -1,0 +1,20 @@
+{
+  "units": "mm",
+  "outer_dimensions": [
+    130.0,
+    95.0,
+    20.0
+  ],
+  "wall_thickness": 2.0,
+  "floor_thickness": 2.0,
+  "pocket_bounding_dimensions": [
+    126.0,
+    91.0,
+    18.0
+  ],
+  "pocket_vertical_corner_radius": 3.0,
+  "volume_mm3": 40751.06199011845,
+  "step_valid": true,
+  "solid_count": 1,
+  "purpose": "Simplified open-top enclosure for preliminary CNC quotation; no lid, holes or partitions."
+}

@@ -1,0 +1,20 @@
+LTspice 26.1.1 for Windows
+Circuit: C:\Fun\ToyRadar\Frontend\ltspice\PLL-loop-gain.net
+Start Time: Wed Dec  2 23:01:05 2026
+Options:meascplxfmt=polar
+solver = Normal
+Maximum thread count: 32
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.083 seconds.
+Total iterations: 5
+
+Files loaded:
+C:\Fun\ToyRadar\Frontend\ltspice\PLL-loop-gain.net
+C:\Fun\ToyRadar\Frontend\tina-ti\opa197\OPAx197.LIB
+
+fc: mag(V(loop))=1 AT 310104.11626
+ph_fc: ph(V(loop))=(103.103134729,180°) at 310104.11626
+pm: 180+ph_fc=(76.8968652707,0°)
