@@ -281,31 +281,63 @@
         "parameter_metadata": {}
       },
       {
-        "type": "AmplifierBlock",
-        "id": "lo_level_trim",
-        "name": "LO Amplifier",
+        "type": "AttenuatorBlock",
+        "id": "lo_input_attenuator",
+        "name": "LO Input Atten.",
         "pos": [
           198,
           163
         ],
         "mirrored": false,
         "params": {
-          "gain_db": 12.0,
-          "nf_db": 3.0
+          "attenuation_db": 3.3
         },
-        "part_number": "GALI-84+",
+        "part_number": "22 / 300 / 300 ohm, 0402",
+        "parameter_metadata": {},
+        "note": "Fixed resistor attenuator before the LO amplifier (R22, R23, R24 on the LO Distribution page). It sets the drive level and improves the match seen by the TX/LO split."
+      },
+      {
+        "type": "AmplifierBlock",
+        "id": "lo_level_trim",
+        "name": "LO Amplifier",
+        "pos": [
+          343,
+          163
+        ],
+        "mirrored": false,
+        "params": {
+          "gain_db": 19.0,
+          "nf_db": 1.4
+        },
+        "part_number": "QPA9127",
         "level_limits": {
           "rf_out": {
             "unit": "dBm",
-            "source": "https://www.mouser.com/datasheet/3/3705/1/GALI_84_.pdf",
-            "conditions": "6 GHz typical OP1dB, 25 C, 100 mA device bias; device voltage 5.4–6.2 V.",
-            "status": "conditional typical screening",
-            "max": 15.5,
-            "note": "Diagram assigns 5 V upstream rail: insufficient for the specified 100 mA bias without another supply arrangement. Gain and this screening ceiling remain conditional."
+            "source": "Notes/FunRad/Excalidraw/FunRadBlockDiagram.excalidraw.svg; https://www.mouser.com/pdfDocs/QPA9127DataSheet.pdf",
+            "conditions": "5 V architecture rail, 5.8 GHz. Diagram screening value; datasheet tabulated 19.5 dBm is at 3.5 GHz.",
+            "status": "provisional architecture screening",
+            "max": 17.0,
+            "note": "5.8 GHz compression ceiling is not yet independently qualified; do not substitute the 3.5 GHz datasheet number."
           }
         },
-        "note": "gain_db: RF Architecture diagram assigns 5 V rail; GALI-84+ specifies 5.4–6.2 V device voltage at 100 mA and a higher feed supply with bias resistor. Resolve rail/bias before qualifying 12 dB gain or P1dB.\ngain_db: FunRad Rev.A Specification: LO amplifier 12 dB working value\nnf_db: Placeholder 3 dB; LO noise is not used by current demodulator performance model.",
+        "note": "Same part and circuit as the TX PA, always on (U7 on the LO Distribution page). LO noise is not used by the current demodulator performance model.",
         "parameter_metadata": {}
+      },
+      {
+        "type": "AttenuatorBlock",
+        "id": "lo_output_attenuator",
+        "name": "LO Output Atten.",
+        "pos": [
+          488,
+          163
+        ],
+        "mirrored": false,
+        "params": {
+          "attenuation_db": 3.3
+        },
+        "part_number": "22 / 300 / 300 ohm, 0402",
+        "parameter_metadata": {},
+        "note": "Fixed resistor attenuator after the LO amplifier (R25, R26, R27 on the LO Distribution page). It improves the amplifier output return loss at 5.8 GHz from about 3 dB to 9.6 dB, so the 1:4 divider keeps its outputs isolated."
       },
       {
         "type": "AntennaBlock",
@@ -565,7 +597,7 @@
         "id": "lo_split",
         "name": "LO split 1:2",
         "pos": [
-          350,
+          650,
           155
         ],
         "mirrored": false,
@@ -573,7 +605,7 @@
           "insertion_loss_db": 0.3
         },
         "part_number": "Planar Wilkinson",
-        "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified.",
+        "note": "insertion_loss_db: 0.3 dB per two-way splitter. EMerge simulation of the whole 1:4 divider: 0.75 to 0.85 dB for both splitters and the tracks between them. Not measured.",
         "parameter_metadata": {}
       },
       {
@@ -581,8 +613,8 @@
         "id": "lo_split_a",
         "name": "LO outputs 1/2",
         "pos": [
-          490,
-          125
+          795,
+          138
         ],
         "mirrored": false,
         "params": {
@@ -607,7 +639,7 @@
             "max": 6.0
           }
         },
-        "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified.",
+        "note": "insertion_loss_db: 0.3 dB per two-way splitter. EMerge simulation of the whole 1:4 divider: 0.75 to 0.85 dB for both splitters and the tracks between them. Not measured.",
         "parameter_metadata": {}
       },
       {
@@ -615,8 +647,8 @@
         "id": "lo_split_b",
         "name": "LO outputs 3/4",
         "pos": [
-          489,
-          234
+          795,
+          243
         ],
         "mirrored": false,
         "params": {
@@ -641,7 +673,7 @@
             "max": 6.0
           }
         },
-        "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified.",
+        "note": "insertion_loss_db: 0.3 dB per two-way splitter. EMerge simulation of the whole 1:4 divider: 0.75 to 0.85 dB for both splitters and the tracks between them. Not measured.",
         "parameter_metadata": {}
       },
       {
@@ -649,7 +681,7 @@
         "id": "tx_rx_leakage",
         "name": "TX-RX Isolation",
         "pos": [
-          790,
+          956,
           190
         ],
         "mirrored": false,
@@ -726,7 +758,19 @@
       {
         "src_block": "source_divider",
         "src_port": "out2",
+        "dst_block": "lo_input_attenuator",
+        "dst_port": "rf_in"
+      },
+      {
+        "src_block": "lo_input_attenuator",
+        "src_port": "rf_out",
         "dst_block": "lo_level_trim",
+        "dst_port": "rf_in"
+      },
+      {
+        "src_block": "lo_level_trim",
+        "src_port": "rf_out",
+        "dst_block": "lo_output_attenuator",
         "dst_port": "rf_in"
       },
       {
@@ -802,7 +846,7 @@
         "dst_port": "Q_in"
       },
       {
-        "src_block": "lo_level_trim",
+        "src_block": "lo_output_attenuator",
         "src_port": "rf_out",
         "dst_block": "lo_split",
         "dst_port": "rf_in"
@@ -852,7 +896,7 @@
     ]
   },
   "engine_version": "1.4",
-  "source_configuration_sha256": "ae977647b0080f464ec7b5d25e75b7394f1ec144e6491e820ee79df19d25efcc",
+  "source_configuration_sha256": "b8257030869fb57c411b811b20648a26a5cc0603fc6e1101b8e749ebab18394e",
   "design": {
     "name": "FunRad",
     "revision": "Rev.A",
@@ -1010,13 +1054,13 @@
           "port": "rf_out",
           "headroom_db": null,
           "validity": "not hardware-qualified",
-          "block_id": "lo_level_trim",
-          "block_type": "AmplifierBlock",
-          "label": "LO Amplifier",
-          "part_number": "GALI-84+",
-          "signal_level": 7.4,
-          "noise_level": -77.2142746036713,
-          "snr_db": 84.6142746036713,
+          "block_id": "lo_input_attenuator",
+          "block_type": "AttenuatorBlock",
+          "label": "LO Input Atten.",
+          "part_number": "22 / 300 / 300 ohm, 0402",
+          "signal_level": -7.8999999999999995,
+          "noise_level": -92.2142746036713,
+          "snr_db": 84.3142746036713,
           "unit": "dBm",
           "domain": "RF",
           "auto_plot": "LO path",
@@ -1039,16 +1083,16 @@
           "budget_plot": "RF path"
         },
         {
-          "port": "out1",
+          "port": "rf_out",
           "headroom_db": null,
           "validity": "not hardware-qualified",
-          "block_id": "lo_split",
-          "block_type": "WilkinsonDividerBlock",
-          "label": "LO split 1:2",
-          "part_number": "Planar Wilkinson",
-          "signal_level": 4.1000000000000005,
-          "noise_level": -80.36073774669192,
-          "snr_db": 84.46073774669192,
+          "block_id": "lo_level_trim",
+          "block_type": "AmplifierBlock",
+          "label": "LO Amplifier",
+          "part_number": "QPA9127",
+          "signal_level": 11.100000000000001,
+          "noise_level": -71.8142746036713,
+          "snr_db": 82.91427460367129,
           "unit": "dBm",
           "domain": "RF",
           "auto_plot": "LO path",
@@ -1071,32 +1115,16 @@
           "budget_plot": "RF path"
         },
         {
-          "port": "out1",
+          "port": "rf_out",
           "headroom_db": null,
           "validity": "not hardware-qualified",
-          "block_id": "lo_split_a",
-          "block_type": "WilkinsonDividerBlock",
-          "label": "LO outputs 1/2",
-          "part_number": "Planar Wilkinson",
-          "signal_level": 0.8000000000000007,
-          "noise_level": -83.34963044829638,
-          "snr_db": 84.14963044829638,
-          "unit": "dBm",
-          "domain": "RF",
-          "auto_plot": "LO path",
-          "budget_plot": "LO path"
-        },
-        {
-          "port": "out1",
-          "headroom_db": null,
-          "validity": "not hardware-qualified",
-          "block_id": "lo_split_b",
-          "block_type": "WilkinsonDividerBlock",
-          "label": "LO outputs 3/4",
-          "part_number": "Planar Wilkinson",
-          "signal_level": 0.8000000000000007,
-          "noise_level": -83.34963044829638,
-          "snr_db": 84.14963044829638,
+          "block_id": "lo_output_attenuator",
+          "block_type": "AttenuatorBlock",
+          "label": "LO Output Atten.",
+          "part_number": "22 / 300 / 300 ohm, 0402",
+          "signal_level": 7.800000000000002,
+          "noise_level": -75.06943433944053,
+          "snr_db": 82.86943433944053,
           "unit": "dBm",
           "domain": "RF",
           "auto_plot": "LO path",
@@ -1117,6 +1145,22 @@
           "domain": "RF",
           "auto_plot": "RF path",
           "budget_plot": "RF path"
+        },
+        {
+          "port": "out1",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "lo_split",
+          "block_type": "WilkinsonDividerBlock",
+          "label": "LO split 1:2",
+          "part_number": "Planar Wilkinson",
+          "signal_level": 4.500000000000002,
+          "noise_level": -78.27509290652972,
+          "snr_db": 82.77509290652972,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
         },
         {
           "port": "rf_out",
@@ -1149,6 +1193,38 @@
           "domain": "RF",
           "auto_plot": "RF path",
           "budget_plot": "RF path"
+        },
+        {
+          "port": "out1",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "lo_split_a",
+          "block_type": "WilkinsonDividerBlock",
+          "label": "LO outputs 1/2",
+          "part_number": "Planar Wilkinson",
+          "signal_level": 1.200000000000002,
+          "noise_level": -81.38001700125257,
+          "snr_db": 82.58001700125257,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
+        },
+        {
+          "port": "out1",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "lo_split_b",
+          "block_type": "WilkinsonDividerBlock",
+          "label": "LO outputs 3/4",
+          "part_number": "Planar Wilkinson",
+          "signal_level": 1.200000000000002,
+          "noise_level": -81.38001700125257,
+          "snr_db": 82.58001700125257,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
         },
         {
           "port": "rx_out",
@@ -1367,17 +1443,17 @@
           "block": "LO Amplifier",
           "port": "rf_out",
           "unit": "dBm",
-          "value": 7.4,
+          "value": 11.100000000000001,
           "minimum": null,
-          "maximum": 15.5,
+          "maximum": 17.0,
           "lower_margin": null,
-          "upper_margin": 8.1,
+          "upper_margin": 5.899999999999999,
           "status": "pass",
           "origin": "configured",
-          "source": "https://www.mouser.com/datasheet/3/3705/1/GALI_84_.pdf",
-          "conditions": "6 GHz typical OP1dB, 25 C, 100 mA device bias; device voltage 5.4–6.2 V.",
-          "note": "Diagram assigns 5 V upstream rail: insufficient for the specified 100 mA bias without another supply arrangement. Gain and this screening ceiling remain conditional.",
-          "evidence": "conditional typical screening"
+          "source": "Notes/FunRad/Excalidraw/FunRadBlockDiagram.excalidraw.svg; https://www.mouser.com/pdfDocs/QPA9127DataSheet.pdf",
+          "conditions": "5 V architecture rail, 5.8 GHz. Diagram screening value; datasheet tabulated 19.5 dBm is at 3.5 GHz.",
+          "note": "5.8 GHz compression ceiling is not yet independently qualified; do not substitute the 3.5 GHz datasheet number.",
+          "evidence": "provisional architecture screening"
         },
         {
           "id": "rx_lna.rf_out.configured",
@@ -1401,11 +1477,11 @@
           "block": "I/Q Demod.",
           "port": "lo_in",
           "unit": "dBm",
-          "value": 0.8000000000000007,
+          "value": 1.200000000000002,
           "minimum": -6.0,
           "maximum": 6.0,
-          "lower_margin": 6.800000000000001,
-          "upper_margin": 5.199999999999999,
+          "lower_margin": 7.200000000000002,
+          "upper_margin": 4.799999999999998,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -1553,11 +1629,11 @@
           "block": "LO outputs 1/2",
           "port": "out1",
           "unit": "dBm",
-          "value": 0.8000000000000007,
+          "value": 1.200000000000002,
           "minimum": -6.0,
           "maximum": 6.0,
-          "lower_margin": 6.800000000000001,
-          "upper_margin": 5.199999999999999,
+          "lower_margin": 7.200000000000002,
+          "upper_margin": 4.799999999999998,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -1569,11 +1645,11 @@
           "block": "LO outputs 1/2",
           "port": "out2",
           "unit": "dBm",
-          "value": 0.8000000000000007,
+          "value": 1.200000000000002,
           "minimum": -6.0,
           "maximum": 6.0,
-          "lower_margin": 6.800000000000001,
-          "upper_margin": 5.199999999999999,
+          "lower_margin": 7.200000000000002,
+          "upper_margin": 4.799999999999998,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -1585,11 +1661,11 @@
           "block": "LO outputs 3/4",
           "port": "out1",
           "unit": "dBm",
-          "value": 0.8000000000000007,
+          "value": 1.200000000000002,
           "minimum": -6.0,
           "maximum": 6.0,
-          "lower_margin": 6.800000000000001,
-          "upper_margin": 5.199999999999999,
+          "lower_margin": 7.200000000000002,
+          "upper_margin": 4.799999999999998,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -1601,11 +1677,11 @@
           "block": "LO outputs 3/4",
           "port": "out2",
           "unit": "dBm",
-          "value": 0.8000000000000007,
+          "value": 1.200000000000002,
           "minimum": -6.0,
           "maximum": 6.0,
-          "lower_margin": 6.800000000000001,
-          "upper_margin": 5.199999999999999,
+          "lower_margin": 7.200000000000002,
+          "upper_margin": 4.799999999999998,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -1937,18 +2013,18 @@
               "max": 61.3142746036713
             }
           },
-          "lo_level_trim": {
+          "lo_input_attenuator": {
             "signal_level": {
-              "min": 7.2,
-              "max": 7.6
+              "min": -8.1,
+              "max": -7.7
             },
             "noise_level": {
-              "min": -77.2142746036713,
-              "max": -77.2142746036713
+              "min": -92.2142746036713,
+              "max": -92.2142746036713
             },
             "snr_db": {
-              "min": 84.4142746036713,
-              "max": 84.8142746036713
+              "min": 84.1142746036713,
+              "max": 84.5142746036713
             }
           },
           "tx_pa": {
@@ -1965,18 +2041,18 @@
               "max": 59.914274603671295
             }
           },
-          "lo_split": {
+          "lo_level_trim": {
             "signal_level": {
-              "min": 3.9000000000000004,
-              "max": 4.3
+              "min": 10.9,
+              "max": 11.3
             },
             "noise_level": {
-              "min": -80.36073774669192,
-              "max": -80.36073774669192
+              "min": -71.8142746036713,
+              "max": -71.8142746036713
             },
             "snr_db": {
-              "min": 84.26073774669193,
-              "max": 84.66073774669192
+              "min": 82.7142746036713,
+              "max": 83.11427460367129
             }
           },
           "tx_output_attenuator": {
@@ -1993,32 +2069,18 @@
               "max": 59.88307414958518
             }
           },
-          "lo_split_a": {
+          "lo_output_attenuator": {
             "signal_level": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 7.6000000000000005,
+              "max": 8.0
             },
             "noise_level": {
-              "min": -83.34963044829638,
-              "max": -83.34963044829638
+              "min": -75.06943433944053,
+              "max": -75.06943433944053
             },
             "snr_db": {
-              "min": 83.94963044829638,
-              "max": 84.34963044829638
-            }
-          },
-          "lo_split_b": {
-            "signal_level": {
-              "min": 0.6000000000000005,
-              "max": 1.0
-            },
-            "noise_level": {
-              "min": -83.34963044829638,
-              "max": -83.34963044829638
-            },
-            "snr_db": {
-              "min": 83.94963044829638,
-              "max": 84.34963044829638
+              "min": 82.66943433944053,
+              "max": 83.06943433944053
             }
           },
           "tx_coupler": {
@@ -2033,6 +2095,20 @@
             "snr_db": {
               "min": 58.43073706463329,
               "max": 59.87861897451177
+            }
+          },
+          "lo_split": {
+            "signal_level": {
+              "min": 4.300000000000001,
+              "max": 4.7
+            },
+            "noise_level": {
+              "min": -78.27509290652972,
+              "max": -78.27509290652972
+            },
+            "snr_db": {
+              "min": 82.57509290652972,
+              "max": 82.97509290652972
             }
           },
           "tx_antenna": {
@@ -2061,6 +2137,34 @@
             "snr_db": {
               "min": 58.43073706463329,
               "max": 59.87861897451177
+            }
+          },
+          "lo_split_a": {
+            "signal_level": {
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
+            },
+            "noise_level": {
+              "min": -81.38001700125257,
+              "max": -81.38001700125257
+            },
+            "snr_db": {
+              "min": 82.38001700125257,
+              "max": 82.78001700125257
+            }
+          },
+          "lo_split_b": {
+            "signal_level": {
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
+            },
+            "noise_level": {
+              "min": -81.38001700125257,
+              "max": -81.38001700125257
+            },
+            "snr_db": {
+              "min": 82.38001700125257,
+              "max": 82.78001700125257
             }
           },
           "target": {
@@ -2253,12 +2357,12 @@
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 7.2,
-              "max": 7.6
+              "min": 10.9,
+              "max": 11.3
             },
             "upper_margin": {
-              "min": 7.9,
-              "max": 8.3
+              "min": 5.699999999999999,
+              "max": 6.1
             }
           },
           "rx_lna.rf_out.configured": {
@@ -2277,16 +2381,16 @@
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
             },
             "lower_margin": {
-              "min": 6.6000000000000005,
-              "max": 7.0
+              "min": 7.000000000000001,
+              "max": 7.4
             },
             "upper_margin": {
-              "min": 5.0,
-              "max": 5.3999999999999995
+              "min": 4.6,
+              "max": 4.999999999999999
             }
           },
           "iq_demodulator.rf_in.configured": {
@@ -2401,64 +2505,64 @@
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
             },
             "lower_margin": {
-              "min": 6.6000000000000005,
-              "max": 7.0
+              "min": 7.000000000000001,
+              "max": 7.4
             },
             "upper_margin": {
-              "min": 5.0,
-              "max": 5.3999999999999995
+              "min": 4.6,
+              "max": 4.999999999999999
             }
           },
           "lo_split_a.out2.configured": {
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
             },
             "lower_margin": {
-              "min": 6.6000000000000005,
-              "max": 7.0
+              "min": 7.000000000000001,
+              "max": 7.4
             },
             "upper_margin": {
-              "min": 5.0,
-              "max": 5.3999999999999995
+              "min": 4.6,
+              "max": 4.999999999999999
             }
           },
           "lo_split_b.out1.configured": {
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
             },
             "lower_margin": {
-              "min": 6.6000000000000005,
-              "max": 7.0
+              "min": 7.000000000000001,
+              "max": 7.4
             },
             "upper_margin": {
-              "min": 5.0,
-              "max": 5.3999999999999995
+              "min": 4.6,
+              "max": 4.999999999999999
             }
           },
           "lo_split_b.out2.configured": {
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
             },
             "lower_margin": {
-              "min": 6.6000000000000005,
-              "max": 7.0
+              "min": 7.000000000000001,
+              "max": 7.4
             },
             "upper_margin": {
-              "min": 5.0,
-              "max": 5.3999999999999995
+              "min": 4.6,
+              "max": 4.999999999999999
             }
           }
         },
@@ -2592,13 +2696,13 @@
           "port": "rf_out",
           "headroom_db": null,
           "validity": "not hardware-qualified",
-          "block_id": "lo_level_trim",
-          "block_type": "AmplifierBlock",
-          "label": "LO Amplifier",
-          "part_number": "GALI-84+",
-          "signal_level": 7.4,
-          "noise_level": -77.2142746036713,
-          "snr_db": 84.6142746036713,
+          "block_id": "lo_input_attenuator",
+          "block_type": "AttenuatorBlock",
+          "label": "LO Input Atten.",
+          "part_number": "22 / 300 / 300 ohm, 0402",
+          "signal_level": -7.8999999999999995,
+          "noise_level": -92.2142746036713,
+          "snr_db": 84.3142746036713,
           "unit": "dBm",
           "domain": "RF",
           "auto_plot": "LO path",
@@ -2621,16 +2725,16 @@
           "budget_plot": "RF path"
         },
         {
-          "port": "out1",
+          "port": "rf_out",
           "headroom_db": null,
           "validity": "not hardware-qualified",
-          "block_id": "lo_split",
-          "block_type": "WilkinsonDividerBlock",
-          "label": "LO split 1:2",
-          "part_number": "Planar Wilkinson",
-          "signal_level": 4.1000000000000005,
-          "noise_level": -80.36073774669192,
-          "snr_db": 84.46073774669192,
+          "block_id": "lo_level_trim",
+          "block_type": "AmplifierBlock",
+          "label": "LO Amplifier",
+          "part_number": "QPA9127",
+          "signal_level": 11.100000000000001,
+          "noise_level": -71.8142746036713,
+          "snr_db": 82.91427460367129,
           "unit": "dBm",
           "domain": "RF",
           "auto_plot": "LO path",
@@ -2653,32 +2757,16 @@
           "budget_plot": "RF path"
         },
         {
-          "port": "out1",
+          "port": "rf_out",
           "headroom_db": null,
           "validity": "not hardware-qualified",
-          "block_id": "lo_split_a",
-          "block_type": "WilkinsonDividerBlock",
-          "label": "LO outputs 1/2",
-          "part_number": "Planar Wilkinson",
-          "signal_level": 0.8000000000000007,
-          "noise_level": -83.34963044829638,
-          "snr_db": 84.14963044829638,
-          "unit": "dBm",
-          "domain": "RF",
-          "auto_plot": "LO path",
-          "budget_plot": "LO path"
-        },
-        {
-          "port": "out1",
-          "headroom_db": null,
-          "validity": "not hardware-qualified",
-          "block_id": "lo_split_b",
-          "block_type": "WilkinsonDividerBlock",
-          "label": "LO outputs 3/4",
-          "part_number": "Planar Wilkinson",
-          "signal_level": 0.8000000000000007,
-          "noise_level": -83.34963044829638,
-          "snr_db": 84.14963044829638,
+          "block_id": "lo_output_attenuator",
+          "block_type": "AttenuatorBlock",
+          "label": "LO Output Atten.",
+          "part_number": "22 / 300 / 300 ohm, 0402",
+          "signal_level": 7.800000000000002,
+          "noise_level": -75.06943433944053,
+          "snr_db": 82.86943433944053,
           "unit": "dBm",
           "domain": "RF",
           "auto_plot": "LO path",
@@ -2699,6 +2787,22 @@
           "domain": "RF",
           "auto_plot": "RF path",
           "budget_plot": "RF path"
+        },
+        {
+          "port": "out1",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "lo_split",
+          "block_type": "WilkinsonDividerBlock",
+          "label": "LO split 1:2",
+          "part_number": "Planar Wilkinson",
+          "signal_level": 4.500000000000002,
+          "noise_level": -78.27509290652972,
+          "snr_db": 82.77509290652972,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
         },
         {
           "port": "rf_out",
@@ -2731,6 +2835,38 @@
           "domain": "RF",
           "auto_plot": "RF path",
           "budget_plot": "RF path"
+        },
+        {
+          "port": "out1",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "lo_split_a",
+          "block_type": "WilkinsonDividerBlock",
+          "label": "LO outputs 1/2",
+          "part_number": "Planar Wilkinson",
+          "signal_level": 1.200000000000002,
+          "noise_level": -81.38001700125257,
+          "snr_db": 82.58001700125257,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
+        },
+        {
+          "port": "out1",
+          "headroom_db": null,
+          "validity": "not hardware-qualified",
+          "block_id": "lo_split_b",
+          "block_type": "WilkinsonDividerBlock",
+          "label": "LO outputs 3/4",
+          "part_number": "Planar Wilkinson",
+          "signal_level": 1.200000000000002,
+          "noise_level": -81.38001700125257,
+          "snr_db": 82.58001700125257,
+          "unit": "dBm",
+          "domain": "RF",
+          "auto_plot": "LO path",
+          "budget_plot": "LO path"
         },
         {
           "port": "rx_out",
@@ -2949,17 +3085,17 @@
           "block": "LO Amplifier",
           "port": "rf_out",
           "unit": "dBm",
-          "value": 7.4,
+          "value": 11.100000000000001,
           "minimum": null,
-          "maximum": 15.5,
+          "maximum": 17.0,
           "lower_margin": null,
-          "upper_margin": 8.1,
+          "upper_margin": 5.899999999999999,
           "status": "pass",
           "origin": "configured",
-          "source": "https://www.mouser.com/datasheet/3/3705/1/GALI_84_.pdf",
-          "conditions": "6 GHz typical OP1dB, 25 C, 100 mA device bias; device voltage 5.4–6.2 V.",
-          "note": "Diagram assigns 5 V upstream rail: insufficient for the specified 100 mA bias without another supply arrangement. Gain and this screening ceiling remain conditional.",
-          "evidence": "conditional typical screening"
+          "source": "Notes/FunRad/Excalidraw/FunRadBlockDiagram.excalidraw.svg; https://www.mouser.com/pdfDocs/QPA9127DataSheet.pdf",
+          "conditions": "5 V architecture rail, 5.8 GHz. Diagram screening value; datasheet tabulated 19.5 dBm is at 3.5 GHz.",
+          "note": "5.8 GHz compression ceiling is not yet independently qualified; do not substitute the 3.5 GHz datasheet number.",
+          "evidence": "provisional architecture screening"
         },
         {
           "id": "rx_lna.rf_out.configured",
@@ -2983,11 +3119,11 @@
           "block": "I/Q Demod.",
           "port": "lo_in",
           "unit": "dBm",
-          "value": 0.8000000000000007,
+          "value": 1.200000000000002,
           "minimum": -6.0,
           "maximum": 6.0,
-          "lower_margin": 6.800000000000001,
-          "upper_margin": 5.199999999999999,
+          "lower_margin": 7.200000000000002,
+          "upper_margin": 4.799999999999998,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -3135,11 +3271,11 @@
           "block": "LO outputs 1/2",
           "port": "out1",
           "unit": "dBm",
-          "value": 0.8000000000000007,
+          "value": 1.200000000000002,
           "minimum": -6.0,
           "maximum": 6.0,
-          "lower_margin": 6.800000000000001,
-          "upper_margin": 5.199999999999999,
+          "lower_margin": 7.200000000000002,
+          "upper_margin": 4.799999999999998,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -3151,11 +3287,11 @@
           "block": "LO outputs 1/2",
           "port": "out2",
           "unit": "dBm",
-          "value": 0.8000000000000007,
+          "value": 1.200000000000002,
           "minimum": -6.0,
           "maximum": 6.0,
-          "lower_margin": 6.800000000000001,
-          "upper_margin": 5.199999999999999,
+          "lower_margin": 7.200000000000002,
+          "upper_margin": 4.799999999999998,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -3167,11 +3303,11 @@
           "block": "LO outputs 3/4",
           "port": "out1",
           "unit": "dBm",
-          "value": 0.8000000000000007,
+          "value": 1.200000000000002,
           "minimum": -6.0,
           "maximum": 6.0,
-          "lower_margin": 6.800000000000001,
-          "upper_margin": 5.199999999999999,
+          "lower_margin": 7.200000000000002,
+          "upper_margin": 4.799999999999998,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -3183,11 +3319,11 @@
           "block": "LO outputs 3/4",
           "port": "out2",
           "unit": "dBm",
-          "value": 0.8000000000000007,
+          "value": 1.200000000000002,
           "minimum": -6.0,
           "maximum": 6.0,
-          "lower_margin": 6.800000000000001,
-          "upper_margin": 5.199999999999999,
+          "lower_margin": 7.200000000000002,
+          "upper_margin": 4.799999999999998,
           "status": "pass",
           "origin": "configured",
           "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf",
@@ -3519,18 +3655,18 @@
               "max": 78.3142746036713
             }
           },
-          "lo_level_trim": {
+          "lo_input_attenuator": {
             "signal_level": {
-              "min": 7.2,
-              "max": 7.6
+              "min": -8.1,
+              "max": -7.7
             },
             "noise_level": {
-              "min": -77.2142746036713,
-              "max": -77.2142746036713
+              "min": -92.2142746036713,
+              "max": -92.2142746036713
             },
             "snr_db": {
-              "min": 84.4142746036713,
-              "max": 84.8142746036713
+              "min": 84.1142746036713,
+              "max": 84.5142746036713
             }
           },
           "tx_pa": {
@@ -3547,18 +3683,18 @@
               "max": 76.91427460367129
             }
           },
-          "lo_split": {
+          "lo_level_trim": {
             "signal_level": {
-              "min": 3.9000000000000004,
-              "max": 4.3
+              "min": 10.9,
+              "max": 11.3
             },
             "noise_level": {
-              "min": -80.36073774669192,
-              "max": -80.36073774669192
+              "min": -71.8142746036713,
+              "max": -71.8142746036713
             },
             "snr_db": {
-              "min": 84.26073774669193,
-              "max": 84.66073774669192
+              "min": 82.7142746036713,
+              "max": 83.11427460367129
             }
           },
           "tx_output_attenuator": {
@@ -3575,32 +3711,18 @@
               "max": 76.88307414958517
             }
           },
-          "lo_split_a": {
+          "lo_output_attenuator": {
             "signal_level": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 7.6000000000000005,
+              "max": 8.0
             },
             "noise_level": {
-              "min": -83.34963044829638,
-              "max": -83.34963044829638
+              "min": -75.06943433944053,
+              "max": -75.06943433944053
             },
             "snr_db": {
-              "min": 83.94963044829638,
-              "max": 84.34963044829638
-            }
-          },
-          "lo_split_b": {
-            "signal_level": {
-              "min": 0.6000000000000005,
-              "max": 1.0
-            },
-            "noise_level": {
-              "min": -83.34963044829638,
-              "max": -83.34963044829638
-            },
-            "snr_db": {
-              "min": 83.94963044829638,
-              "max": 84.34963044829638
+              "min": 82.66943433944053,
+              "max": 83.06943433944053
             }
           },
           "tx_coupler": {
@@ -3615,6 +3737,20 @@
             "snr_db": {
               "min": 75.43073706463329,
               "max": 76.87861897451177
+            }
+          },
+          "lo_split": {
+            "signal_level": {
+              "min": 4.300000000000001,
+              "max": 4.7
+            },
+            "noise_level": {
+              "min": -78.27509290652972,
+              "max": -78.27509290652972
+            },
+            "snr_db": {
+              "min": 82.57509290652972,
+              "max": 82.97509290652972
             }
           },
           "tx_antenna": {
@@ -3643,6 +3779,34 @@
             "snr_db": {
               "min": 75.43073706463329,
               "max": 76.87861897451177
+            }
+          },
+          "lo_split_a": {
+            "signal_level": {
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
+            },
+            "noise_level": {
+              "min": -81.38001700125257,
+              "max": -81.38001700125257
+            },
+            "snr_db": {
+              "min": 82.38001700125257,
+              "max": 82.78001700125257
+            }
+          },
+          "lo_split_b": {
+            "signal_level": {
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
+            },
+            "noise_level": {
+              "min": -81.38001700125257,
+              "max": -81.38001700125257
+            },
+            "snr_db": {
+              "min": 82.38001700125257,
+              "max": 82.78001700125257
             }
           },
           "target": {
@@ -3835,12 +3999,12 @@
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 7.2,
-              "max": 7.6
+              "min": 10.9,
+              "max": 11.3
             },
             "upper_margin": {
-              "min": 7.9,
-              "max": 8.3
+              "min": 5.699999999999999,
+              "max": 6.1
             }
           },
           "rx_lna.rf_out.configured": {
@@ -3859,16 +4023,16 @@
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
             },
             "lower_margin": {
-              "min": 6.6000000000000005,
-              "max": 7.0
+              "min": 7.000000000000001,
+              "max": 7.4
             },
             "upper_margin": {
-              "min": 5.0,
-              "max": 5.3999999999999995
+              "min": 4.6,
+              "max": 4.999999999999999
             }
           },
           "iq_demodulator.rf_in.configured": {
@@ -3983,64 +4147,64 @@
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
             },
             "lower_margin": {
-              "min": 6.6000000000000005,
-              "max": 7.0
+              "min": 7.000000000000001,
+              "max": 7.4
             },
             "upper_margin": {
-              "min": 5.0,
-              "max": 5.3999999999999995
+              "min": 4.6,
+              "max": 4.999999999999999
             }
           },
           "lo_split_a.out2.configured": {
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
             },
             "lower_margin": {
-              "min": 6.6000000000000005,
-              "max": 7.0
+              "min": 7.000000000000001,
+              "max": 7.4
             },
             "upper_margin": {
-              "min": 5.0,
-              "max": 5.3999999999999995
+              "min": 4.6,
+              "max": 4.999999999999999
             }
           },
           "lo_split_b.out1.configured": {
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
             },
             "lower_margin": {
-              "min": 6.6000000000000005,
-              "max": 7.0
+              "min": 7.000000000000001,
+              "max": 7.4
             },
             "upper_margin": {
-              "min": 5.0,
-              "max": 5.3999999999999995
+              "min": 4.6,
+              "max": 4.999999999999999
             }
           },
           "lo_split_b.out2.configured": {
             "passed": 8192,
             "evaluated": 8192,
             "value": {
-              "min": 0.6000000000000005,
-              "max": 1.0
+              "min": 1.0000000000000009,
+              "max": 1.4000000000000004
             },
             "lower_margin": {
-              "min": 6.6000000000000005,
-              "max": 7.0
+              "min": 7.000000000000001,
+              "max": 7.4
             },
             "upper_margin": {
-              "min": 5.0,
-              "max": 5.3999999999999995
+              "min": 4.6,
+              "max": 4.999999999999999
             }
           }
         },

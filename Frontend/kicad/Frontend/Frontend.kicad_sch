@@ -3277,6 +3277,213 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Frontend:Wilkinson_1to2_5GHz8"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "PD"
+				(at -1.27 4.826 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Wilkinson 100Ω"
+				(at 0.762 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Frontend:Wilkinson_1to2_5GHz8_7.4x3.3mm"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Wilkinson divider 1:2 for 5.8 GHz, round turns, contains its 100Ω 0402 resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C25076"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Part" "0402WGF1000TCE"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Class" "Basic Component"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Wilkinson_1to2_5GHz8_0_1"
+				(rectangle
+					(start -3.81 3.81)
+					(end 3.81 -3.81)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Wilkinson_1to2_5GHz8_1_1"
+				(pin input line
+					(at -6.35 0 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 6.35 1.27 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 6.35 -1.27 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(wire
+		(pts
+			(xy 214.63 34.29)
+			(xy 236.22 34.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39e0c9d1-fbf2-4e84-ab75-357ebe09a7dc")
+	)
+	(wire
+		(pts
+			(xy 120.65 36.83)
+			(xy 130.81 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b4a9f96-7de2-4a0e-8781-9d8bdc0eef32")
+	)
+	(wire
+		(pts
+			(xy 171.45 36.83)
+			(xy 186.69 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a999de1-7f90-4028-9e64-3508fe6b7ade")
 	)
 	(wire
 		(pts
@@ -3291,10 +3498,38 @@
 	)
 	(wire
 		(pts
-			(xy 120.65 36.83)
-			(xy 130.81 36.83)
+			(xy 120.65 39.37)
+			(xy 123.19 39.37)
 		)
-		(uuid "7b4a9f96-7de2-4a0e-8781-9d8bdc0eef32")
+		(uuid "21dd48d8-cca5-41ba-ad3c-17b79954819a")
+	)
+	(wire
+		(pts
+			(xy 123.19 39.37)
+			(xy 123.19 52.07)
+		)
+		(uuid "60d21b2d-45ff-435b-97cb-d7016a984f0e")
+	)
+	(wire
+		(pts
+			(xy 123.19 52.07)
+			(xy 92.71 52.07)
+		)
+		(uuid "18d5ad0f-e2c7-4238-a275-9a56b474fa3f")
+	)
+	(wire
+		(pts
+			(xy 92.71 52.07)
+			(xy 92.71 66.04)
+		)
+		(uuid "aeadcd1e-5088-4863-b7ad-111b5912e3df")
+	)
+	(wire
+		(pts
+			(xy 92.71 66.04)
+			(xy 97.79 66.04)
+		)
+		(uuid "10647bab-f1da-4e1e-ad5f-c7a6e829ee25")
 	)
 	(sheet
 		(at 88.9 137.16)
@@ -3380,6 +3615,26 @@
 				(justify left top)
 			)
 		)
+		(pin "LO_IN" input
+			(at 97.79 66.04 180)
+			(uuid "3df31235-b2d6-4386-bd07-ff9d751af01f")
+		)
+		(pin "LO1" output
+			(at 133.35 62.23 0)
+			(uuid "dbdc1c5c-dab8-4411-9766-53e888e4ab27")
+		)
+		(pin "LO2" output
+			(at 133.35 64.77 0)
+			(uuid "8081282c-b3ea-4e16-a354-df198eb715b0")
+		)
+		(pin "LO3" output
+			(at 133.35 67.31 0)
+			(uuid "6ffc0a38-445a-41a1-b043-da226b124166")
+		)
+		(pin "LO4" output
+			(at 133.35 69.85 0)
+			(uuid "d2601e77-1fe6-479b-8d0b-3dfa2f57953f")
+		)
 		(instances
 			(project "Frontend"
 				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
@@ -3435,8 +3690,8 @@
 		)
 	)
 	(sheet
-		(at 186.69 58.42)
-		(size 27.94 16.51)
+		(at 186.69 24.13)
+		(size 27.94 19.05)
 		(fields_autoplaced)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3451,7 +3706,7 @@
 		)
 		(uuid "403ee0aa-09a0-488a-9c58-25feb5868867")
 		(property "Sheetname" "Power Detector"
-			(at 186.69 57.7084 0)
+			(at 186.69 23.4184 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3462,7 +3717,7 @@
 			)
 		)
 		(property "Sheetfile" "power_detector.kicad_sch"
-			(at 186.69 75.5146 0)
+			(at 186.69 43.7646 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3471,6 +3726,46 @@
 				)
 				(justify left top)
 			)
+		)
+		(pin "PA_OUT" input
+			(at 186.69 36.83 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+			(uuid "e95d61d8-306f-45b5-ab17-9f14540a5833")
+		)
+		(pin "TX_ANT" output
+			(at 214.63 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+			(uuid "debedc33-885b-4588-95d2-ba48b470371b")
+		)
+		(pin "DET_FWD" output
+			(at 214.63 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+			(uuid "7190df3f-df2e-42f5-8e67-b8436536be92")
+		)
+		(pin "DET_REV" output
+			(at 214.63 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+			(uuid "912b423c-685a-41cd-8890-bde315fd70fc")
 		)
 		(instances
 			(project "Frontend"
@@ -3702,26 +3997,62 @@
 		)
 		(pin "ATT_CLK" input
 			(at 130.81 25.4 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "66e67cc1-2351-441c-865a-baa5afe1625c")
 		)
 		(pin "ATT_DATA" input
 			(at 130.81 27.94 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "fca4760b-ae99-4c33-afb3-c779d41c2abe")
 		)
 		(pin "ATT_LE" input
 			(at 130.81 30.48 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "dd81b563-4a0b-479b-8445-edba604af828")
 		)
 		(pin "PA_SHDN" input
 			(at 130.81 33.02 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "32a29a99-feaf-4fe1-a169-1ae766d71ad7")
 		)
 		(pin "TX_IN" input
 			(at 130.81 36.83 180)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
 			(uuid "01a4bde7-a7e3-4af1-a09d-289377bceeb1")
 		)
 		(pin "PA_OUT" output
 			(at 171.45 36.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
 			(uuid "b74b45f6-53f0-4af7-b7f9-963db2d90f42")
 		)
 		(instances
@@ -4107,91 +4438,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Frontend:Wilkinson_1_2")
-		(at 114.3 38.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced)
-		(uuid "a7369d03-4b20-440c-b639-cb6a5df194be")
-		(property "Reference" "PD1"
-			(at 114.3 29.21 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Wilkinson"
-			(at 114.3 31.75 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Frontend:Wilkinson1_2"
-			(at 114.3 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 114.3 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Wilkinson Divider 1:2"
-			(at 114.3 38.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(body_style 1)
-		(in_pos_files yes)
-		(pin "1"
-			(uuid "9cc9616b-55a0-4361-9168-33e390954119")
-		)
-		(pin "3"
-			(uuid "606d9ab8-1495-43b9-8ae5-b082975e1dce")
-		)
-		(pin "2"
-			(uuid "c54419e1-559e-4496-89fe-fc6618cf0038")
-		)
-		(instances
-			(project "Frontend"
-				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
-					(reference "PD1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Frontend:SMA_132289")
-		(at 241.3 66.04 0)
+		(at 241.3 34.29 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4200,7 +4448,7 @@
 		(fields_autoplaced)
 		(uuid "bd126350-f045-4eae-ae90-ba297da97eaa")
 		(property "Reference" "J6"
-			(at 245.11 65.0631 0)
+			(at 245.11 33.3131 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4211,7 +4459,7 @@
 			)
 		)
 		(property "Value" "Amphenol 132289"
-			(at 245.11 67.6031 0)
+			(at 245.11 35.8531 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4222,7 +4470,7 @@
 			)
 		)
 		(property "Footprint" "Frontend:SMA_Amphenol_132289_EdgeMount"
-			(at 241.3 66.04 0)
+			(at 241.3 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4233,7 +4481,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 241.3 66.04 0)
+			(at 241.3 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4244,7 +4492,7 @@
 			)
 		)
 		(property "Description" "SMA End Launch Jack for 1.6mm PCB, 50 Ohm"
-			(at 241.3 66.04 0)
+			(at 241.3 34.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4645,6 +4893,93 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Frontend:Wilkinson_1to2_5GHz8")
+		(at 114.3 38.1 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0d9b768f-56b0-40ab-bd4e-651f9e4a9b86")
+		(property "Reference" "PD1"
+			(at 113.03 33.274 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Wilkinson 100Ω"
+			(at 115.062 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Frontend:Wilkinson_1to2_5GHz8_7.4x3.3mm"
+			(at 114.3 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Wilkinson divider 1:2 for 5.8 GHz, round turns, contains its 100Ω 0402 resistor"
+			(at 114.3 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "Frontend"
+				(path "/fdfdb172-77bf-4caf-97d1-cb395630431f"
+					(reference "PD1")
+					(unit 1)
+				)
+			)
+		)
+	
+		(property "LCSC" "C25076"
+			(at 114.3 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 114.3 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part" "0402WGF1000TCE"
+			(at 114.3 38.1 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(embedded_fonts no)
 	(sheet_instances
 		(path "/"

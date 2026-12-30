@@ -279,31 +279,63 @@
       "parameter_metadata": {}
     },
     {
-      "type": "AmplifierBlock",
-      "id": "lo_level_trim",
-      "name": "LO Amplifier",
+      "type": "AttenuatorBlock",
+      "id": "lo_input_attenuator",
+      "name": "LO Input Atten.",
       "pos": [
         198,
         163
       ],
       "mirrored": false,
       "params": {
-        "gain_db": 12.0,
-        "nf_db": 3.0
+        "attenuation_db": 3.3
       },
-      "part_number": "GALI-84+",
+      "part_number": "22 / 300 / 300 ohm, 0402",
+      "parameter_metadata": {},
+      "note": "Fixed resistor attenuator before the LO amplifier (R22, R23, R24 on the LO Distribution page). It sets the drive level and improves the match seen by the TX/LO split."
+    },
+    {
+      "type": "AmplifierBlock",
+      "id": "lo_level_trim",
+      "name": "LO Amplifier",
+      "pos": [
+        343,
+        163
+      ],
+      "mirrored": false,
+      "params": {
+        "gain_db": 19.0,
+        "nf_db": 1.4
+      },
+      "part_number": "QPA9127",
       "level_limits": {
         "rf_out": {
           "unit": "dBm",
-          "source": "https://www.mouser.com/datasheet/3/3705/1/GALI_84_.pdf",
-          "conditions": "6 GHz typical OP1dB, 25 C, 100 mA device bias; device voltage 5.4–6.2 V.",
-          "status": "conditional typical screening",
-          "max": 15.5,
-          "note": "Diagram assigns 5 V upstream rail: insufficient for the specified 100 mA bias without another supply arrangement. Gain and this screening ceiling remain conditional."
+          "source": "Notes/FunRad/Excalidraw/FunRadBlockDiagram.excalidraw.svg; https://www.mouser.com/pdfDocs/QPA9127DataSheet.pdf",
+          "conditions": "5 V architecture rail, 5.8 GHz. Diagram screening value; datasheet tabulated 19.5 dBm is at 3.5 GHz.",
+          "status": "provisional architecture screening",
+          "max": 17.0,
+          "note": "5.8 GHz compression ceiling is not yet independently qualified; do not substitute the 3.5 GHz datasheet number."
         }
       },
-      "note": "gain_db: RF Architecture diagram assigns 5 V rail; GALI-84+ specifies 5.4–6.2 V device voltage at 100 mA and a higher feed supply with bias resistor. Resolve rail/bias before qualifying 12 dB gain or P1dB.\ngain_db: FunRad Rev.A Specification: LO amplifier 12 dB working value\nnf_db: Placeholder 3 dB; LO noise is not used by current demodulator performance model.",
+      "note": "Same part and circuit as the TX PA, always on (U7 on the LO Distribution page). LO noise is not used by the current demodulator performance model.",
       "parameter_metadata": {}
+    },
+    {
+      "type": "AttenuatorBlock",
+      "id": "lo_output_attenuator",
+      "name": "LO Output Atten.",
+      "pos": [
+        488,
+        163
+      ],
+      "mirrored": false,
+      "params": {
+        "attenuation_db": 3.3
+      },
+      "part_number": "22 / 300 / 300 ohm, 0402",
+      "parameter_metadata": {},
+      "note": "Fixed resistor attenuator after the LO amplifier (R25, R26, R27 on the LO Distribution page). It improves the amplifier output return loss at 5.8 GHz from about 3 dB to 9.6 dB, so the 1:4 divider keeps its outputs isolated."
     },
     {
       "type": "AntennaBlock",
@@ -563,7 +595,7 @@
       "id": "lo_split",
       "name": "LO split 1:2",
       "pos": [
-        350,
+        650,
         155
       ],
       "mirrored": false,
@@ -571,7 +603,7 @@
         "insertion_loss_db": 0.3
       },
       "part_number": "Planar Wilkinson",
-      "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified.",
+      "note": "insertion_loss_db: 0.3 dB per two-way splitter. EMerge simulation of the whole 1:4 divider: 0.75 to 0.85 dB for both splitters and the tracks between them. Not measured.",
       "parameter_metadata": {}
     },
     {
@@ -579,8 +611,8 @@
       "id": "lo_split_a",
       "name": "LO outputs 1/2",
       "pos": [
-        490,
-        125
+        795,
+        138
       ],
       "mirrored": false,
       "params": {
@@ -605,7 +637,7 @@
           "max": 6.0
         }
       },
-      "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified.",
+      "note": "insertion_loss_db: 0.3 dB per two-way splitter. EMerge simulation of the whole 1:4 divider: 0.75 to 0.85 dB for both splitters and the tracks between them. Not measured.",
       "parameter_metadata": {}
     },
     {
@@ -613,8 +645,8 @@
       "id": "lo_split_b",
       "name": "LO outputs 3/4",
       "pos": [
-        489,
-        234
+        795,
+        243
       ],
       "mirrored": false,
       "params": {
@@ -639,7 +671,7 @@
           "max": 6.0
         }
       },
-      "note": "insertion_loss_db: 0.3 dB per two-way splitter; hardware loss and imbalance remain unverified.",
+      "note": "insertion_loss_db: 0.3 dB per two-way splitter. EMerge simulation of the whole 1:4 divider: 0.75 to 0.85 dB for both splitters and the tracks between them. Not measured.",
       "parameter_metadata": {}
     },
     {
@@ -647,7 +679,7 @@
       "id": "tx_rx_leakage",
       "name": "TX-RX Isolation",
       "pos": [
-        790,
+        956,
         190
       ],
       "mirrored": false,
@@ -722,7 +754,19 @@
     {
       "src_block": "source_divider",
       "src_port": "out2",
+      "dst_block": "lo_input_attenuator",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "lo_input_attenuator",
+      "src_port": "rf_out",
       "dst_block": "lo_level_trim",
+      "dst_port": "rf_in"
+    },
+    {
+      "src_block": "lo_level_trim",
+      "src_port": "rf_out",
+      "dst_block": "lo_output_attenuator",
       "dst_port": "rf_in"
     },
     {
@@ -798,7 +842,7 @@
       "dst_port": "Q_in"
     },
     {
-      "src_block": "lo_level_trim",
+      "src_block": "lo_output_attenuator",
       "src_port": "rf_out",
       "dst_block": "lo_split",
       "dst_port": "rf_in"

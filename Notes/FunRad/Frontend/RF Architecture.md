@@ -41,18 +41,25 @@ With the weakest VCO, Fin gets -4 dBm, minus the extra loss of the divider and t
 
 **Why a fixed attenuator after the PA?** At 5.8 GHz the output return loss of the QPA9127 is only about 3 dB: it reflects about half of the power that comes back from the coupler or the antenna. The TX power would then change with the antenna match across the chirp. The attenuator improves the return loss to more than 9 dB. The price is 3.3 dB of maximum output power, now about +8.7 dBm at the attenuator output. The step attenuator is set 3 dB lower to keep almost the same TX power. To bypass the fixed attenuator, fit 0 Ω in series and leave out the two resistors to ground.
 
-The directional coupler after the fixed attenuator provides a measurement or monitoring path. Its coupling, through loss, directivity, detector/interface, and calibration method still need to be selected during schematic work.
+The directional coupler after the fixed attenuator provides a measurement or monitoring path. It is the [[Half-wave Coupler Design|half-wave coupler]] with two AD8318 detectors, for forward and reflected power (see [[Power Detector Matching]]). The calibration method is still open.
 
 ## LO distribution
 
 | Stage | Part | Nominal gain/loss (dB) | Nominal output (dBm) | Comment |
 | --- | --- | ---: | ---: | --- |
 | Second 1:2 divider | Planar Wilkinson | -3 | -4 | LO branch input, shared with the TX path |
-| Fixed attenuator | To be selected | -2 | -6 | Was -5 dB before the PLL divider was added; improves matching and sets the drive |
-| LO amplifier | GALI-84+ | +12 | 6 | Nominal value |
-| 1:4 divider | Planar Wilkinson | -6 | 0 per output | Four-way receive distribution |
+| Fixed attenuator | 22 Ω in series, 300 Ω to ground on both sides | -3.3 | -7.3 | Sets the drive and improves the match for the divider before it |
+| LO amplifier | QPA9127 | +19 | 11.7 | Same part and circuit as the TX PA, always on |
+| Fixed attenuator | 22 Ω in series, 300 Ω to ground on both sides | -3.3 | 8.4 | Improves the output match of the amplifier |
+| 1:4 divider | Three 1:2 planar Wilkinsons | -6 | 2.4 per output | One output for each receive channel |
 
-<span style="color:red">The required ADL5380 LO-drive range must be checked across divider loss, gain tolerance, temperature, and PCB loss. The simulator LO path must also be kept consistent with this four-output hardware path.</span>
+These are ideal values. With the real divider losses each mixer gets **about +1 dBm**, and about -2 dBm with the weakest VCO. Track loss is not included. The ADL5380 allows -6 to +6 dBm; at 5.8 GHz its noise figure rises from 15.5 dB at 0 dBm to about 19 dB at -6 dBm.
+
+**Why the same amplifier as in the TX path?** The first choice was the GALI-84+ with 12 dB gain. After the PLL divider was added, it could give only about -1.6 dBm per mixer. It also needs about 5.8 V at 100 mA and a bias resistor, so at least an 8 V supply. The QPA9127 runs from 5 V at 70 mA, has enough gain for both attenuators, and is already on the board. Its datasheet gives no phase noise, so this is still to be measured.
+
+**Why an attenuator after it?** The dividers isolate their outputs only if their input sees about 50 Ω. The QPA9127 alone reflects about half of the power there (3 dB return loss), with the attenuator only about a tenth (9.6 dB). See [[Wilkinson Divider Options#1:4 divider for the LO|the 1:4 divider]].
+
+<span style="color:red">Gain tolerance, temperature and PCB loss of the LO path must still be checked together.</span>
 
 ## RX and IF path
 

@@ -4,7 +4,7 @@
 > Do not edit this page manually. Regenerate it from the executable `.toyradar` configuration.
 
 - Engine version: `1.4`
-- Configuration SHA-256: `ae977647b0080f464ec7b5d25e75b7394f1ec144e6491e820ee79df19d25efcc`
+- Configuration SHA-256: `b8257030869fb57c411b811b20648a26a5cc0603fc6e1101b8e749ebab18394e`
 [Open interactive HTML report](FunRad%20Rev.A%20Results.html)
 
 ![Tolerance overview](FunRad%20Rev.A%20Results.png)
@@ -35,8 +35,10 @@
 |  |  | Direction | TX |
 | Target |  | Distance (m) | 45 m |
 |  |  | RCS (dBsm) | 0 dBsm |
-| LO Amplifier | GALI-84+ | Gain (dB) | 12 dB |
-|  |  | Noise Figure (dB) | 3 dB |
+| LO Input Atten. | 22 / 300 / 300 ohm, 0402 | Attenuation (dB) | 3.3 dB |
+| LO Amplifier | QPA9127 | Gain (dB) | 19 dB |
+|  |  | Noise Figure (dB) | 1.4 dB |
+| LO Output Atten. | 22 / 300 / 300 ohm, 0402 | Attenuation (dB) | 3.3 dB |
 | RX Ant. | Custom Rev.A | Gain (dBi) | 12 dBi |
 |  |  | Direction | RX |
 | RX LNA | QPL9504 | Gain (dB) | 17.9 dB |
@@ -90,15 +92,17 @@
 | PLL Split | Planar Wilkinson | RF | -1.30 dBm | -92.214 dBm | 90.914 |
 | TX/LO Split | Planar Wilkinson | RF | -4.60 dBm | -92.214 dBm | 87.614 |
 | TX Atten. | PE43711B-Z | RF | -31.60 dBm | -92.214 dBm | 60.614 |
-| LO Amplifier | GALI-84+ | RF | 7.40 dBm | -77.214 dBm | 84.614 |
+| LO Input Atten. | 22 / 300 / 300 ohm, 0402 | RF | -7.90 dBm | -92.214 dBm | 84.314 |
 | TX PA | QPA9127 | RF | -12.60 dBm | -71.814 dBm | 59.214 |
-| LO split 1:2 | Planar Wilkinson | RF | 4.10 dBm | -80.361 dBm | 84.461 |
+| LO Amplifier | QPA9127 | RF | 11.10 dBm | -71.814 dBm | 82.914 |
 | TX Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | -15.90 dBm | -75.069 dBm | 59.169 |
-| LO outputs 1/2 | Planar Wilkinson | RF | 0.80 dBm | -83.35 dBm | 84.15 |
-| LO outputs 3/4 | Planar Wilkinson | RF | 0.80 dBm | -83.35 dBm | 84.15 |
+| LO Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | 7.80 dBm | -75.069 dBm | 82.869 |
 | TX Coupler |  | RF | -16.40 dBm | -75.559 dBm | 59.159 |
+| LO split 1:2 | Planar Wilkinson | RF | 4.50 dBm | -78.275 dBm | 82.775 |
 | TX Ant. | Custom Rev.A | RF | -4.40 dBm | -63.559 dBm | 59.159 |
 | TX-RX Isolation |  | RF | -51.40 dBm | -110.559 dBm | 59.159 |
+| LO outputs 1/2 | Planar Wilkinson | RF | 1.20 dBm | -81.38 dBm | 82.58 |
+| LO outputs 3/4 | Planar Wilkinson | RF | 1.20 dBm | -81.38 dBm | 82.58 |
 | Target |  | RF | -63.11 dBm | -122.268 dBm | 59.159 |
 | RX Ant. | Custom Rev.A | RF | -51.11 dBm | -92.147 dBm | 41.038 |
 | RX Sum |  | RF | -48.24 dBm | -92.085 dBm | 43.843 |
@@ -118,15 +122,17 @@
 | PLL Split | Planar Wilkinson | RF | -1.30 dBm | -92.214 dBm | 90.914 |
 | TX/LO Split | Planar Wilkinson | RF | -4.60 dBm | -92.214 dBm | 87.614 |
 | TX Atten. | PE43711B-Z | RF | -14.60 dBm | -92.214 dBm | 77.614 |
-| LO Amplifier | GALI-84+ | RF | 7.40 dBm | -77.214 dBm | 84.614 |
+| LO Input Atten. | 22 / 300 / 300 ohm, 0402 | RF | -7.90 dBm | -92.214 dBm | 84.314 |
 | TX PA | QPA9127 | RF | 4.40 dBm | -71.814 dBm | 76.214 |
-| LO split 1:2 | Planar Wilkinson | RF | 4.10 dBm | -80.361 dBm | 84.461 |
+| LO Amplifier | QPA9127 | RF | 11.10 dBm | -71.814 dBm | 82.914 |
 | TX Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | 1.10 dBm | -75.069 dBm | 76.169 |
-| LO outputs 1/2 | Planar Wilkinson | RF | 0.80 dBm | -83.35 dBm | 84.15 |
-| LO outputs 3/4 | Planar Wilkinson | RF | 0.80 dBm | -83.35 dBm | 84.15 |
+| LO Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | 7.80 dBm | -75.069 dBm | 82.869 |
 | TX Coupler |  | RF | 0.60 dBm | -75.559 dBm | 76.159 |
+| LO split 1:2 | Planar Wilkinson | RF | 4.50 dBm | -78.275 dBm | 82.775 |
 | TX Ant. | Custom Rev.A | RF | 12.60 dBm | -63.559 dBm | 76.159 |
 | TX-RX Isolation |  | RF | -34.40 dBm | -110.559 dBm | 76.159 |
+| LO outputs 1/2 | Planar Wilkinson | RF | 1.20 dBm | -81.38 dBm | 82.58 |
+| LO outputs 3/4 | Planar Wilkinson | RF | 1.20 dBm | -81.38 dBm | 82.58 |
 | Target |  | RF | -111.11 dBm | -187.27 dBm | 76.159 |
 | RX Ant. | Custom Rev.A | RF | -99.11 dBm | -92.214 dBm | -6.897 |
 | RX Sum |  | RF | -34.40 dBm | -92.151 dBm | 57.751 |
@@ -161,9 +167,9 @@ ADC threshold is in per-channel RMS LSBs (0 disables). SNR remains analytical ev
 - PLL Split / out2: -1.30 dBm; min=-5.0, max=5.0; pass; passing corners 8192/8192.
 - TX Atten. / rf_in: -4.60 dBm; min=None, max=23.0; pass; passing corners 8192/8192.
 - TX PA / rf_out: -12.60 dBm; min=None, max=17.0; pass; passing corners 8192/8192.
-- LO Amplifier / rf_out: 7.40 dBm; min=None, max=15.5; pass; passing corners 8192/8192.
+- LO Amplifier / rf_out: 11.10 dBm; min=None, max=17.0; pass; passing corners 8192/8192.
 - RX LNA / rf_out: -30.34 dBm; min=None, max=17.5; pass; passing corners 8192/8192.
-- I/Q Demod. / lo_in: 0.80 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
+- I/Q Demod. / lo_in: 1.20 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
 - I/Q Demod. / rf_in: -30.34 dBm; min=None, max=8.2; pass; passing corners 8192/8192.
 - I/Q Demod. / I_out: 0.02 V_peak; min=None, max=1.0; pass; passing corners 8192/8192.
 - I/Q Demod. / Q_out: 0.02 V_peak; min=None, max=1.0; pass; passing corners 8192/8192.
@@ -173,19 +179,19 @@ ADC threshold is in per-channel RMS LSBs (0 disables). SNR remains analytical ev
 - ADC / I_in: 0.15 V_peak; min=None, max=4.096; pass; passing corners 8192/8192.
 - ADC / Q_in: 0.11 V_rms; min=0.00025, max=None; pass; passing corners 8192/8192.
 - ADC / Q_in: 0.15 V_peak; min=None, max=4.096; pass; passing corners 8192/8192.
-- LO outputs 1/2 / out1: 0.80 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
-- LO outputs 1/2 / out2: 0.80 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
-- LO outputs 3/4 / out1: 0.80 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
-- LO outputs 3/4 / out2: 0.80 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
+- LO outputs 1/2 / out1: 1.20 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
+- LO outputs 1/2 / out2: 1.20 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
+- LO outputs 3/4 / out1: 1.20 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
+- LO outputs 3/4 / out2: 1.20 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
 
 ### Stage limits — Far target, +10 dBsm
 
 - PLL Split / out2: -1.30 dBm; min=-5.0, max=5.0; pass; passing corners 8192/8192.
 - TX Atten. / rf_in: -4.60 dBm; min=None, max=23.0; pass; passing corners 8192/8192.
 - TX PA / rf_out: 4.40 dBm; min=None, max=17.0; pass; passing corners 8192/8192.
-- LO Amplifier / rf_out: 7.40 dBm; min=None, max=15.5; pass; passing corners 8192/8192.
+- LO Amplifier / rf_out: 11.10 dBm; min=None, max=17.0; pass; passing corners 8192/8192.
 - RX LNA / rf_out: -16.50 dBm; min=None, max=17.5; pass; passing corners 8192/8192.
-- I/Q Demod. / lo_in: 0.80 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
+- I/Q Demod. / lo_in: 1.20 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
 - I/Q Demod. / rf_in: -16.50 dBm; min=None, max=8.2; pass; passing corners 8192/8192.
 - I/Q Demod. / I_out: 0.09 V_peak; min=None, max=1.0; pass; passing corners 8192/8192.
 - I/Q Demod. / Q_out: 0.09 V_peak; min=None, max=1.0; pass; passing corners 8192/8192.
@@ -195,7 +201,7 @@ ADC threshold is in per-channel RMS LSBs (0 disables). SNR remains analytical ev
 - ADC / I_in: 0.73 V_peak; min=None, max=4.096; pass; passing corners 8192/8192.
 - ADC / Q_in: 0.52 V_rms; min=0.00025, max=None; pass; passing corners 8192/8192.
 - ADC / Q_in: 0.73 V_peak; min=None, max=4.096; pass; passing corners 8192/8192.
-- LO outputs 1/2 / out1: 0.80 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
-- LO outputs 1/2 / out2: 0.80 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
-- LO outputs 3/4 / out1: 0.80 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
-- LO outputs 3/4 / out2: 0.80 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
+- LO outputs 1/2 / out1: 1.20 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
+- LO outputs 1/2 / out2: 1.20 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
+- LO outputs 3/4 / out1: 1.20 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.
+- LO outputs 3/4 / out2: 1.20 dBm; min=-6.0, max=6.0; pass; passing corners 8192/8192.

@@ -47,7 +47,8 @@ For $B=150\ \mathrm{MHz}$ this is about $1.00\ \mathrm{m}$. This number applies 
 | TX step attenuator | PE43711B-Z | Example setting: 10 dB total loss | Part chosen; operating cases provisional |
 | TX amplifier | QPA9127 | 19 dB gain | Provisional |
 | TX fixed attenuator | 22 / 300 / 300 Ω resistors after the PA | 3.3 dB loss | Provisional |
-| LO amplifier | GALI-84+ | 12 dB gain | Provisional |
+| LO amplifier | QPA9127, as in the TX path | 19 dB gain | Provisional |
+| LO fixed attenuators | 22 / 300 / 300 Ω resistors before and after the amplifier | 3.3 dB loss each | Provisional |
 | LO distribution | 1:4 Wilkinson | 6.02 dB ideal split | Provisional |
 | RX LNA | QPL9504 | 17.9 dB gain, 0.66 dB NF | Working values at 5.8 GHz |
 | I/Q demodulator | ADL5380 | 5.8 dB voltage gain, 15.5 dB NF | Working values |

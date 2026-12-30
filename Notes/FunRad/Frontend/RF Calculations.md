@@ -95,10 +95,10 @@ The coefficients are device-model inputs; they must remain visible beside the fo
 
 ### LO example
 
-Before the four-way divider,
+Before the four-way divider, with the two dividers after the VCO and a 3.3 dB attenuator before and after the amplifier,
 
 $$
-P_{LO,prediv}=2-3-3-2+12=6\ \mathrm{dBm}.
+P_{LO,prediv}=2-3-3-3.3+19-3.3=8.4\ \mathrm{dBm}.
 $$
 
 The ideal division loss of $N$ equal outputs is
@@ -110,10 +110,10 @@ $$
 For $N=4$, $L_4=6.02\ \mathrm{dB}$, so the ideal nominal output is approximately
 
 $$
-P_{LO,out}=6-6.02=-0.02\ \mathrm{dBm}
+P_{LO,out}=8.4-6.02=2.4\ \mathrm{dBm}
 $$
 
-per mixer. PCB and excess divider loss must be added when known.
+per mixer. With 0.3 dB extra loss in each of the four dividers in a row, the simulator gives 1.2 dBm. Track loss must be added when known.
 
 ## Target received power
 
@@ -139,14 +139,14 @@ $$
 \Delta P_r=\Delta P_t+40\log_{10}\left(\frac{R_1}{R_2}\right)+\Delta\sigma_{\mathrm{dBsm}}.
 $$
 
-The workbook presently contains 1 m and 150 m cases. It also contains the inverse calculation: start with the ADC maximum and minimum useful voltages, refer them back through the RX gain, convert acceptable input power to distance, and repeat for TX attenuation and RCS. Those plots are useful dynamic-range views, but their limits inherit the ADC definitions still marked open.
+The workbook presently contains 1 m and 45 m cases. It also contains the inverse calculation: start with the ADC maximum and minimum useful voltages, refer them back through the RX gain, convert acceptable input power to distance, and repeat for TX attenuation and RCS. Those plots are useful dynamic-range views, but their limits inherit the ADC definitions still marked open.
 
 The current RX worksheets use these signal levels as inputs to the receiver cascade:
 
-| Case | TX amplifier output | TX antenna gain | Range | RCS | RX antenna output |
+| Case | Power at the TX antenna input | TX antenna gain | Range | RCS | RX antenna output |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Far target | $2\ \mathrm{dBm}$ | $12\ \mathrm{dBi}$ | $150\ \mathrm{m}$ | $0\ \mathrm{dBsm}=1\ \mathrm{m^2}$ | $-95.60\ \mathrm{dBm}$ |
-| Close target | $-15\ \mathrm{dBm}$ | $12\ \mathrm{dBi}$ | $1\ \mathrm{m}$ | $0\ \mathrm{dBsm}=1\ \mathrm{m^2}$ | $-25.50\ \mathrm{dBm}$ |
+| Far target | $0.6\ \mathrm{dBm}$ | $12\ \mathrm{dBi}$ | $45\ \mathrm{m}$ | $0\ \mathrm{dBsm}=1\ \mathrm{m^2}$ | $-100.2\ \mathrm{dBm}$ |
+| Close target | $-16.4\ \mathrm{dBm}$ | $12\ \mathrm{dBi}$ | $1\ \mathrm{m}$ | $0\ \mathrm{dBsm}=1\ \mathrm{m^2}$ | $-51.1\ \mathrm{dBm}$ |
 
 Their relative scaling follows the $R^{-4}$ law. With the other terms unchanged,
 
@@ -158,16 +158,16 @@ $$
 Substitution gives
 
 $$
-\Delta P_r=(-15-2)+40\log_{10}\left(\frac{150}{1}\right)=70.04\ \mathrm{dB}.
+\Delta P_r=(-16.4-0.6)+40\log_{10}\left(\frac{45}{1}\right)=49.13\ \mathrm{dB}.
 $$
 
 The two workbook inputs differ by
 
 $$
--25.50-(-95.60)=70.10\ \mathrm{dB},
+-51.1-(-100.2)=49.1\ \mathrm{dB},
 $$
 
-which agrees within $0.06\ \mathrm{dB}$ of rounding. This relative check does not by itself validate the absolute received power; that is the comparison still required against the corrected simulator.
+which agrees within $0.03\ \mathrm{dB}$ of rounding. This relative check does not by itself validate the absolute received power; that is the comparison still required against the corrected simulator.
 
 ## LNA output signal and noise
 
@@ -186,13 +186,13 @@ $$
 For the far target,
 
 $$
-P_{s,LNA,far}=-95.60+17.9=-77.70\ \mathrm{dBm}.
+P_{s,LNA,far}=-100.2+17.9=-82.30\ \mathrm{dBm}.
 $$
 
 For the close target,
 
 $$
-P_{s,LNA,close}=-25.50+17.9=-7.60\ \mathrm{dBm}.
+P_{s,LNA,close}=-51.1+17.9=-33.20\ \mathrm{dBm}.
 $$
 
 If the matched source noise at $T_0$ is included at the LNA input, the total output noise is
@@ -260,11 +260,11 @@ V_{n,LNA}=-73.68-13.0103=-86.69\ \mathrm{dBV},
 $$
 
 $$
-V_{s,LNA,far}=-77.70-13.0103=-90.71\ \mathrm{dBV},
+V_{s,LNA,far}=-82.30-13.0103=-95.31\ \mathrm{dBV},
 $$
 
 $$
-V_{s,LNA,close}=-7.60-13.0103=-20.61\ \mathrm{dBV}.
+V_{s,LNA,close}=-33.20-13.0103=-46.21\ \mathrm{dBV}.
 $$
 
 From this point onward, the workbook propagates both signal and noise as RMS voltage quantities in dBV.
@@ -335,7 +335,7 @@ The workbook results after combining that noise with the mixer-added term are:
 | Mixer output-referred added noise | $-84.07\ \mathrm{dBV}$ | $-84.07\ \mathrm{dBV}$ |
 | Input noise propagated to output | $-80.89\ \mathrm{dBV}$ | $-80.89\ \mathrm{dBV}$ |
 | Total mixer output noise | $-79.19\ \mathrm{dBV}$ | $-79.19\ \mathrm{dBV}$ |
-| Mixer output target signal | $-84.91\ \mathrm{dBV}$ | $-14.81\ \mathrm{dBV}$ |
+| Mixer output target signal | $-89.51\ \mathrm{dBV}$ | $-40.41\ \mathrm{dBV}$ |
 
 The noise is identical in the two cases because the receiver settings and assumed noise environment are identical. Only target signal level changes.
 
@@ -369,11 +369,11 @@ $$
 The target signals are
 
 $$
-V_{s,f1,far}=-84.91-1=-85.91\ \mathrm{dBV},
+V_{s,f1,far}=-89.51-1=-90.51\ \mathrm{dBV},
 $$
 
 $$
-V_{s,f1,close}=-14.81-1=-15.81\ \mathrm{dBV}.
+V_{s,f1,close}=-40.41-1=-41.41\ \mathrm{dBV}.
 $$
 
 ## THS4551 fully differential amplifier
@@ -483,11 +483,11 @@ $$
 The target signals become
 
 $$
-V_{s,FDA,far}=-85.91+20=-65.91\ \mathrm{dBV},
+V_{s,FDA,far}=-90.51+20=-70.51\ \mathrm{dBV},
 $$
 
 $$
-V_{s,FDA,close}=-15.81+20=4.19\ \mathrm{dBV}.
+V_{s,FDA,close}=-41.41+20=-21.41\ \mathrm{dBV}.
 $$
 
 The resistor-noise result depends on where each equivalent source is placed. A resistor source placed in series with an amplifier input must receive the corresponding noise gain; a resistor source already referred to the output must not be amplified again. The equation above keeps every term explicitly output-referred before RSS combination.
@@ -509,11 +509,11 @@ V_{n,out}=-80.93-1=-81.93\ \mathrm{dBV},
 $$
 
 $$
-V_{s,out,far}=-65.91-1=-66.91\ \mathrm{dBV},
+V_{s,out,far}=-70.51-1=-71.51\ \mathrm{dBV},
 $$
 
 $$
-V_{s,out,close}=4.19-1=3.19\ \mathrm{dBV}.
+V_{s,out,close}=-21.41-1=-22.41\ \mathrm{dBV}.
 $$
 
 Any dBV value converts to RMS voltage as
@@ -531,13 +531,13 @@ $$
 The final far-target signal is
 
 $$
-V_{s,out,far}=1000\times10^{-66.91/20}=0.451\ \mathrm{mV_{RMS}},
+V_{s,out,far}=1000\times10^{-71.51/20}=0.266\ \mathrm{mV_{RMS}},
 $$
 
 and the close-target signal is
 
 $$
-V_{s,out,close}=1000\times10^{3.19/20}=1444\ \mathrm{mV_{RMS}}.
+V_{s,out,close}=1000\times10^{-22.41/20}=75.8\ \mathrm{mV_{RMS}}.
 $$
 
 <span style="color:red">The close-target voltage must be checked against the THS4551 linear differential output swing, ADC full-scale convention, common-mode range, and required overload margin.</span>
@@ -551,11 +551,11 @@ $$
 Using the current final-stage workbook results,
 
 $$
-SNR_{far}=-66.91-(-81.93)=15.02\ \mathrm{dB},
+SNR_{far}=-71.51-(-81.93)=10.42\ \mathrm{dB},
 $$
 
 $$
-SNR_{close}=3.19-(-81.93)=85.12\ \mathrm{dB}.
+SNR_{close}=-22.41-(-81.93)=59.52\ \mathrm{dB}.
 $$
 
 These values describe analog signal and integrated analog noise at the final filter output. They do not yet include a signed-off ADC quantisation model, FFT-bin bandwidth, window correction, detection threshold, leakage, or compression.

@@ -61,7 +61,7 @@ Sawtooth velocity uses one ramp repetition; triangular operation uses two ramps.
 
 ## LO and effects coverage
 
-The LO chain now contains a 12 dB GALI-84+ working gain and three two-way splitters representing a 1:4 network. Each two-way splitter assumes 0.3 dB excess loss. All four leaf outputs appear in the report; only one receive channel is simulated. The LO amplifier NF placeholder is explicitly open and LO noise does not currently affect demodulator performance. Loading, compression, imbalance, and ADL5380 LO acceptance remain unverified.
+The LO chain now contains a 3.3 dB attenuator, a QPA9127 with 19 dB working gain, a second 3.3 dB attenuator and three two-way splitters representing the 1:4 divider. Each two-way splitter assumes 0.3 dB excess loss; the EMerge simulation of the whole 1:4 divider gives 0.75 to 0.85 dB for both splitters and the tracks between them. All four leaf outputs appear in the report; only one receive channel is simulated. LO noise does not currently affect demodulator performance. Loading, compression, imbalance, and ADL5380 LO acceptance remain unverified.
 
 Thermal noise, configured gains/losses, ideal quantization noise and analytical FFT noise gain affect the reported budget. PLL phase-noise curves are illustrative. TX/RX leakage, chirp nonlinearity, spurs, DC offset, I/Q errors, clock jitter and measured IF amplitude/group delay are not qualified performance effects in this model. Their absence is not a zero-error hardware claim.
 
@@ -91,7 +91,7 @@ Power-budget charts show limits at the output checkpoint carrying the constraine
 
 ## Operating limits and power rails (2026-10-10)
 
-[[Frontend/RF Architecture]] and the colored [[Excalidraw/FunRadBlockDiagram.excalidraw]] are the source for power rails. Pink means 5 V, green 3.3 V, yellow 3 V, purple 10 V, blue passive. PA, LNA, ADL5380, IF amplifier and GALI-84+ are pink. THS4551 uses that 5 V rail; output common mode 2.5 V and differential load 1 kohm are user-approved provisional circuit assumptions.
+[[Frontend/RF Architecture]] and the colored [[Excalidraw/FunRadBlockDiagram.excalidraw]] are the source for power rails. Pink means 5 V, green 3.3 V, yellow 3 V, purple 10 V, blue passive. PA, LO amplifier, LNA, ADL5380 and IF amplifier are pink. THS4551 uses that 5 V rail; output common mode 2.5 V and differential load 1 kohm are user-approved provisional circuit assumptions.
 
 Only operating signal bounds are configured. Absolute maximum/damage ratings are excluded. No arbitrary minimum RF amplitude is invented for amplifiers: sensitivity follows noise and the configurable ADC threshold. The app and HTML/Markdown reports show numeric operating bounds without per-bound source, conditions or notes fields. Engineering evidence and circuit assumptions belong in this Obsidian note; legacy saved provenance remains loadable and is retained in the JSON input snapshot. HTML report RF and IF plots show input/output bounds separately. The app power-budget plots show signal and noise only, without limit markers or limit legend entries. Connected LO ports retain ordinary operating checks; there is no separate LO report plot.
 
@@ -99,8 +99,7 @@ Only operating signal bounds are configured. Absolute maximum/damage ratings are
 | --- | --- | --- |
 | PE43711 RF input | max +23 dBm | [Recommended CW power](https://www.psemi.com/pdf/datasheets/pe43711ds.pdf), >48 MHz to 6 GHz, 50 ohm |
 | QPL9504 RF output | max +17.5 dBm | [Typical EVB-01 data](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6309/QPL9504EVB-01.pdf), 5 V, 25 C; lowest tabulated typical OP1dB over 5-6 GHz, provisional screening bound |
-| QPA9127 RF output | max +17 dBm | Architecture diagram provisional screening value. [Manufacturer datasheet](https://www.mouser.com/pdfDocs/QPA9127DataSheet.pdf) tabulates 19.5 dBm at 3.5 GHz; do not claim that value at 5.8 GHz. Independent 5.8 GHz qualification remains open |
-| GALI-84+ RF output | max +15.5 dBm | [Typical 6 GHz OP1dB](https://www.mouser.com/datasheet/3/3705/1/GALI_84_.pdf), 25 C, 100 mA. Conditional: device needs 5.4-6.2 V, inconsistent with diagram's 5 V feed rail |
+| QPA9127 RF output (TX PA and LO amplifier) | max +17 dBm | Architecture diagram provisional screening value. [Manufacturer datasheet](https://www.mouser.com/pdfDocs/QPA9127DataSheet.pdf) tabulates 19.5 dBm at 3.5 GHz; do not claim that value at 5.8 GHz. Independent 5.8 GHz qualification remains open |
 | ADL5380 LO input / four divider leaves | -6 to +6 dBm | [Table 1 LO operating drive](https://www.analog.com/media/en/technical-documentation/data-sheets/ADL5380.pdf), differential/balun interface |
 | ADL5380 RF input | max +8.2 dBm | Same datasheet, typical input P1dB at 5800 MHz, 5 V, 25 C, ADJ open, LO 0 dBm |
 | ADL5380 I/Q output | max 1 V differential peak | Same datasheet, 2 Vpp differential swing into 200 ohm; conditional on actual loading/common mode |
@@ -108,7 +107,7 @@ Only operating signal bounds are configured. Absolute maximum/damage ratings are
 
 The saved TX attenuation values 10/27 dB continue to mean **effective total path loss**, including insertion loss. The PE43711 programmable range is 0-31.75 dB in 0.25 dB mode. Adding 1.25 dB insertion loss explains the maximum of 33 dB total; however the current datasheet specifies 2.4 dB typical (2.8 dB maximum) in the 4-6 GHz band at its 3.3 V test condition. Neither the digital command nor a verified 5.8 GHz insertion loss is inferred from the saved total. They need separate calibration before mapping simulator values into register settings. Insertion loss is not added a second time.
 
-A passing signal-level check means the selected screen passes. Typical compression data and assumed load conditions remain conditional; a green check does not qualify supply bias, distortion, common mode, filters, leakage or hardware. GALI supply/bias is explicitly open. Passive stages and the TBD ADC have no invented manufacturer ratings; the ADC full-scale and signal threshold remain editable model requirements. Stage violations invalidate detection at the evaluated operating point but do not clamp the analytical signal or destroy the tolerance corridor.
+A passing signal-level check means the selected screen passes. Typical compression data and assumed load conditions remain conditional; a green check does not qualify supply bias, distortion, common mode, filters, leakage or hardware. Passive stages and the TBD ADC have no invented manufacturer ratings; the ADC full-scale and signal threshold remain editable model requirements. Stage violations invalidate detection at the evaluated operating point but do not clamp the analytical signal or destroy the tolerance corridor.
 
 
 ## App editing update (2026-10-11, engine 1.3)

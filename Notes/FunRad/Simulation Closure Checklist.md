@@ -100,7 +100,8 @@ KiCad floorplanning can start before this checklist is complete. Detailed schema
 - [x] Check ADL5380 drive on all four LO leaves; keep analytical SNR independent of the configured ADC detectability threshold.
 - [x] Record datasheet sources, test conditions and provisional screens in [[Simulation Tolerances and Reporting]]. Exclude absolute maximum ratings.
 - [x] Use the RF Architecture diagram's supply colors. THS4551: 5 V rail; user-approved provisional 2.5 V output common mode and 1 kohm differential load.
-- [ ] Resolve GALI-84+ 5 V diagram rail against its specified 100 mA device bias voltage and feed circuit.
+- [x] Resolve GALI-84+ 5 V diagram rail against its specified 100 mA device bias voltage and feed circuit. Replaced by the QPA9127, which runs from 5 V (2026-12-30).
+- [x] Update the simulator LO chain and the workbook: QPA9127 with a 3.3 dB attenuator before and after it instead of the GALI-84+ (2026-12-30).
 - [ ] Qualify QPA9127 compression at 5.8 GHz; 17 dBm remains the architecture's provisional screen.
 - [ ] Calibrate PE43711 total loss versus command at 5.8 GHz. Saved 10/27 dB cases include insertion loss; proposed 1.25 dB differs from current datasheet high-band data.
 
