@@ -65,8 +65,8 @@ These are ideal values. With the real divider losses each mixer gets **about +1 
 
 | Stage | Part / setting | Value used now | Status |
 | --- | --- | ---: | --- |
-| LNA | QPL9504 | 17.9 dB gain, 0.66 dB NF | Working value at 5.8 GHz |
-| I/Q demodulator | ADL5380 | 5.8 dB voltage gain, 15.5 dB NF | Working value |
+| LNA | QPL9504 | 17.9 dB gain, 0.66 dB NF | Working value at 5.8 GHz, unmatched. With the [[LNA Matching\|line match]]: 21.4 dB and 0.83 dB, not yet in the calculations |
+| I/Q demodulator | ADL5380 | 5.8 dB voltage gain, 15.5 dB NF | Working value. One TDK HHM1907B1 balun at the RF input and one at the LO input |
 | First IF filter | To be designed | 1 MHz noise bandwidth, 1 dB insertion loss | <span style="color:red">Transfer function not defined</span> |
 | Differential driver | THS4551 | 20 dB differential gain | Working circuit assumption |
 | Anti-alias filter | To be designed | 1 MHz noise bandwidth, 1 dB insertion loss | <span style="color:red">Transfer function not defined</span> |

@@ -1,0 +1,31 @@
+{
+ "what": "comb",
+ "case": "rough_er4.5",
+ "Dk": 4.5,
+ "tand": 0.02,
+ "Rq_underside_um": 2.8,
+ "Rq_L2_um": 0.6,
+ "nickel": true,
+ "mesh": "lna_fine",
+ "side": "out",
+ "w": 1.8,
+ "l": 3.4,
+ "neck": 0.5,
+ "etch_per_edge_mm": 0.0,
+ "cap_pF": 3.3,
+ "esl_nH": 0.25,
+ "choke_srf_GHz": 5.5,
+ "feed": 2.0,
+ "tetrahedra": 145304,
+ "mesh_sha256": "e3c3d97b30f8741adbde8c136f3d472debb79023ff1d4880cd331149ef059523",
+ "solve_seconds": 17.897438999963924,
+ "peak_RAM_GB": 6.832685056,
+ "reciprocity": 1.8744492820893428e-07,
+ "largest_singular_value": 0.9612870289822221,
+ "length_mm": 10.58,
+ "faces": {
+  "underside": 2,
+  "top_and_sides": 32,
+  "L2": 1
+ }
+}

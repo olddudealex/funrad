@@ -86,6 +86,21 @@ Symbol **`Frontend:DirCoupler_HalfWave`**, two footprints:
 - **Set by hand in Footprint Properties:** pad groups allowed to short, `1,2` and `3,4`, and
   "Allow bridged solder mask apertures between pads". Without them DRC reports the coupler copper as a short.
 
+## Parts for the RX channel, 5.8 GHz
+
+Written by `Frontend_scripts/library_rx.py`.
+
+| Symbol | Footprint | What it is |
+|---|---|---|
+| `LineMatch_QPL9504_In_5GHz8` | `LineMatch_QPL9504_In_5GHz8_1.6x0.8mm` | Input match of the LNA, copper only |
+| `LineMatch_QPL9504_Out_5GHz8` | `LineMatch_QPL9504_Out_5GHz8_1.8x3.4mm` | Output match of the LNA, copper only |
+| `Balun_HHM1907B1` | `Balun_TDK_HHM1907B1_1.0x0.5mm` | TDK balun, 4.9 to 5.95 GHz, LCSC C531388 |
+
+- Put the origin of a line piece on the centre of its LNA pad: pin 2 for the input, pin 7 for the output.
+- The capacitors and the choke go where they are drawn on F.Fab.
+- The wide pieces are 0.15 mm away from the neighbouring LNA pads. Both footprints carry this clearance themselves.
+- Simulation and sizes: [LNA Matching](../../../Notes/FunRad/Frontend/LNA%20Matching.md).
+
 ## How projects reach these
 
 Each project carries its own `sym-lib-table` and `fp-lib-table`, checked into
