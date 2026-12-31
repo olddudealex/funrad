@@ -82,8 +82,8 @@ class LeakageTests(unittest.TestCase):
         active = evaluate(document)
         by_id = {row['block_id']:row for row in active['budget']}
         # Antenna gains must not add to the leakage: LNA input = TX connector - isolation.
-        self.assertAlmostEqual(by_id['rx_sum']['signal_level'], by_id['tx_coupler']['signal_level']-35., places=1)
-        self.assertGreater(by_id['rx_sum']['signal_level'], by_id['target']['signal_level']+40.)
+        self.assertAlmostEqual(by_id['rx_sum']['total_level'], by_id['tx_coupler']['signal_level']-35., places=1)
+        self.assertGreater(by_id['rx_sum']['total_level'], by_id['target']['signal_level']+40.)
         bypass_document = copy.deepcopy(document)
         next(b for b in bypass_document['blocks'] if b['id']=='rx_sum')['params']['add_enabled'] = False
         bypass = evaluate(bypass_document)
@@ -91,6 +91,25 @@ class LeakageTests(unittest.TestCase):
         self.assertLess(active['metrics']['snr_db'], bypass['metrics']['snr_db'])
         self.assertLess(bypass['metrics']['snr_db']-active['metrics']['snr_db'], .1)
         self.assertFalse(any(c['status']=='above maximum' for c in active['level_checks']))
+
+    def test_budget_signal_and_snr_follow_the_target_not_the_leakage(self):
+        document = self._document()
+        bypass_document = copy.deepcopy(document)
+        next(b for b in bypass_document['blocks'] if b['id']=='rx_sum')['params']['add_enabled'] = False
+        active, bypass = evaluate(document), evaluate(bypass_document)
+        clean = {row['block_id']:row for row in bypass['budget']}
+        for row in active['budget']:
+            reference = clean[row['block_id']]
+            self.assertAlmostEqual(row['signal_level'], reference['signal_level'], places=6, msg=row['label'])
+            self.assertAlmostEqual(row['snr_db'], row['signal_level']-row['noise_level'], places=6, msg=row['label'])
+            self.assertLessEqual(row['snr_db'], reference['snr_db']+1e-6, msg=row['label'])
+            self.assertIsNone(reference['total_level'])
+        by_id = {row['block_id']:row for row in active['budget']}
+        self.assertIsNone(by_id['rx_antenna']['total_level'])
+        self.assertAlmostEqual(by_id['range_fft']['snr_db'], active['metrics']['snr_db'], places=6)
+        # The combined level still drives the headroom.
+        adc = by_id['adc']
+        self.assertAlmostEqual(adc['headroom_db'], 20*math.log10(4.096/math.sqrt(2))-adc['total_level'], places=6)
 
     def test_poor_isolation_overloads_the_adc(self):
         document = self._document(15.)

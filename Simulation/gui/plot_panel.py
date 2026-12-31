@@ -73,6 +73,7 @@ class PlotPanel:
         # Series color themes — created once in build()
         self._theme_signal: int | str = 0
         self._theme_noise: int | str = 0
+        self._theme_total: int | str = 0
 
     @property
     def pinned_block(self) -> Block | None:
@@ -121,6 +122,10 @@ class PlotPanel:
         with dpg.theme() as self._theme_noise:
             with dpg.theme_component(dpg.mvLineSeries):
                 dpg.add_theme_color(dpg.mvPlotCol_Line, (255, 127, 14, 255),
+                                    category=dpg.mvThemeCat_Plots)
+        with dpg.theme() as self._theme_total:
+            with dpg.theme_component(dpg.mvLineSeries):
+                dpg.add_theme_color(dpg.mvPlotCol_Line, (148, 103, 189, 255),
                                     category=dpg.mvThemeCat_Plots)
 
         # Single global mouse-move handler — handles both budget and signal hovers
@@ -231,8 +236,10 @@ class PlotPanel:
         snr = e["snr_db"]
         unit = e["unit"]
         dom  = "LO" if e.get("path") == "LO" else e["domain"]
+        total = e.get("total_level")
         text = (f"[{dom}] {e['label']}\n"
                 f"Signal: {sig:.1f} {unit}\n"
+                + (f"With leakage: {total:.1f} {unit}\n" if total is not None else "") +
                 f"Noise:  {noi:.1f} {unit}\n"
                 f"SNR:    {snr:.1f} dB")
         dpg.configure_item(annot_tag, label=text,
@@ -537,6 +544,8 @@ class PlotPanel:
         labels = [e["label"] for e in entries]
         sigs   = [e["signal_level"] for e in entries]
         nois   = [e["noise_level"]  for e in entries]
+        totals = [(x, e["total_level"]) for x, e in zip(xs, entries)
+                  if e.get("total_level") is not None]
         unit   = entries[0]["unit"]
 
         with dpg.plot(width=-1, height=height,
@@ -549,7 +558,7 @@ class PlotPanel:
                                            for i, lbl in enumerate(labels)))
             y_ax = dpg.add_plot_axis(dpg.mvYAxis, label=y_label)
 
-            all_vals = [v for v in sigs + nois if np.isfinite(v)]
+            all_vals = [v for v in sigs + nois + [t for _, t in totals] if np.isfinite(v)]
             if all_vals:
                 lo, hi = min(all_vals), max(all_vals)
                 span   = hi - lo
@@ -562,6 +571,10 @@ class PlotPanel:
             noi_tag = dpg.add_line_series(xs, nois,
                                           label=f"Noise ({unit})", parent=y_ax)
             dpg.bind_item_theme(noi_tag, self._theme_noise)
+            if totals:
+                tot_tag = dpg.add_line_series([x for x, _ in totals], [t for _, t in totals],
+                                              label=f"Signal + leakage ({unit})", parent=y_ax)
+                dpg.bind_item_theme(tot_tag, self._theme_total)
 
             annot_tag = dpg.add_plot_annotation(
                 label="",

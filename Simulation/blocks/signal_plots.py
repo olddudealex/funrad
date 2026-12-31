@@ -190,7 +190,8 @@ def _rf_freq_plot(sig: SignalState, use_hanning: bool) -> PlotData:
     power_norm = power_db - power_db.max() + sig.power_dbm
     noise      = np.full_like(f_axis_ghz, sig.noise_floor_dbm)
     title = (f"RF spectrum  fc={sig.center_freq_hz/1e9:.2f} GHz"
-             f"  B={sig.bandwidth_hz/1e6:.0f} MHz  SNR={sig.snr_db:.1f} dB")
+             f"  B={sig.bandwidth_hz/1e6:.0f} MHz  "
+             f"{'target ' if math.isfinite(sig.desired_power_dbm) else ''}SNR={sig.desired_snr_db:.1f} dB")
     return PlotData(title, "Frequency (GHz)", "Power (dBm)",
                     f_axis_ghz, power_norm[mask], [("Noise floor", f_axis_ghz, noise)])
 

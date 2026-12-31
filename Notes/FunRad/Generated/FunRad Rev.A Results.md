@@ -3,7 +3,7 @@
 > [!warning] Generated file
 > Do not edit this page manually. Regenerate it from the executable `.toyradar` configuration.
 
-- Engine version: `1.4`
+- Engine version: `1.5`
 - Configuration SHA-256: `b8257030869fb57c411b811b20648a26a5cc0603fc6e1101b8e749ebab18394e`
 [Open interactive HTML report](FunRad%20Rev.A%20Results.html)
 
@@ -86,63 +86,63 @@
 
 ## Link budget — Close target, 0 dBsm
 
-| Stage | Part | Domain | Signal | Noise | SNR (dB) |
-| --- | --- | --- | ---: | ---: | ---: |
-| PLL/VCO | LMX2491 + HMC431 | RF | 2.00 dBm | -92.214 dBm | 94.214 |
-| PLL Split | Planar Wilkinson | RF | -1.30 dBm | -92.214 dBm | 90.914 |
-| TX/LO Split | Planar Wilkinson | RF | -4.60 dBm | -92.214 dBm | 87.614 |
-| TX Atten. | PE43711B-Z | RF | -31.60 dBm | -92.214 dBm | 60.614 |
-| LO Input Atten. | 22 / 300 / 300 ohm, 0402 | RF | -7.90 dBm | -92.214 dBm | 84.314 |
-| TX PA | QPA9127 | RF | -12.60 dBm | -71.814 dBm | 59.214 |
-| LO Amplifier | QPA9127 | RF | 11.10 dBm | -71.814 dBm | 82.914 |
-| TX Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | -15.90 dBm | -75.069 dBm | 59.169 |
-| LO Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | 7.80 dBm | -75.069 dBm | 82.869 |
-| TX Coupler |  | RF | -16.40 dBm | -75.559 dBm | 59.159 |
-| LO split 1:2 | Planar Wilkinson | RF | 4.50 dBm | -78.275 dBm | 82.775 |
-| TX Ant. | Custom Rev.A | RF | -4.40 dBm | -63.559 dBm | 59.159 |
-| TX-RX Isolation |  | RF | -51.40 dBm | -110.559 dBm | 59.159 |
-| LO outputs 1/2 | Planar Wilkinson | RF | 1.20 dBm | -81.38 dBm | 82.58 |
-| LO outputs 3/4 | Planar Wilkinson | RF | 1.20 dBm | -81.38 dBm | 82.58 |
-| Target |  | RF | -63.11 dBm | -122.268 dBm | 59.159 |
-| RX Ant. | Custom Rev.A | RF | -51.11 dBm | -92.147 dBm | 41.038 |
-| RX Sum |  | RF | -48.24 dBm | -92.085 dBm | 43.843 |
-| RX LNA | QPL9504 | RF | -30.34 dBm | -73.543 dBm | 43.201 |
-| I/Q Demod. | ADL5380 | IF | -37.55 dBV | -79.085 dBV | 41.533 |
-| IF Filter | TBD | IF | -38.55 dBV | -101.846 dBV | 63.294 |
-| IF FDA | THS4551 | IF | -18.55 dBV | -80.851 dBV | 62.3 |
-| AA Filter | TBD | IF | -19.55 dBV | -81.851 dBV | 62.3 |
-| ADC | TBD | IF | -19.55 dBV | -75.628 dBV | 56.077 |
-| Range FFT |  | IF | -16.54 dBV | -100.956 dBV | 84.414 |
+| Stage | Part | Domain | Target signal | Target + leakage | Noise | Target SNR (dB) |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| PLL/VCO | LMX2491 + HMC431 | RF | 2.00 dBm |  | -92.214 dBm | 94.214 |
+| PLL Split | Planar Wilkinson | RF | -1.30 dBm |  | -92.214 dBm | 90.914 |
+| TX/LO Split | Planar Wilkinson | RF | -4.60 dBm |  | -92.214 dBm | 87.614 |
+| TX Atten. | PE43711B-Z | RF | -31.60 dBm |  | -92.214 dBm | 60.614 |
+| LO Input Atten. | 22 / 300 / 300 ohm, 0402 | RF | -7.90 dBm |  | -92.214 dBm | 84.314 |
+| TX PA | QPA9127 | RF | -12.60 dBm |  | -71.814 dBm | 59.214 |
+| LO Amplifier | QPA9127 | RF | 11.10 dBm |  | -71.814 dBm | 82.914 |
+| TX Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | -15.90 dBm |  | -75.069 dBm | 59.169 |
+| LO Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | 7.80 dBm |  | -75.069 dBm | 82.869 |
+| TX Coupler |  | RF | -16.40 dBm |  | -75.559 dBm | 59.159 |
+| LO split 1:2 | Planar Wilkinson | RF | 4.50 dBm |  | -78.275 dBm | 82.775 |
+| TX Ant. | Custom Rev.A | RF | -4.40 dBm |  | -63.559 dBm | 59.159 |
+| TX-RX Isolation |  | RF | -51.40 dBm |  | -110.559 dBm | 59.159 |
+| LO outputs 1/2 | Planar Wilkinson | RF | 1.20 dBm |  | -81.38 dBm | 82.58 |
+| LO outputs 3/4 | Planar Wilkinson | RF | 1.20 dBm |  | -81.38 dBm | 82.58 |
+| Target |  | RF | -63.11 dBm |  | -122.268 dBm | 59.159 |
+| RX Ant. | Custom Rev.A | RF | -51.11 dBm |  | -92.147 dBm | 41.038 |
+| RX Sum |  | RF | -51.11 dBm | -48.24 dBm | -92.085 dBm | 40.976 |
+| RX LNA | QPL9504 | RF | -33.21 dBm | -30.34 dBm | -73.543 dBm | 40.334 |
+| I/Q Demod. | ADL5380 | IF | -40.42 dBV | -37.55 dBV | -79.085 dBV | 38.666 |
+| IF Filter | TBD | IF | -41.42 dBV | -38.55 dBV | -101.846 dBV | 60.427 |
+| IF FDA | THS4551 | IF | -21.42 dBV | -18.55 dBV | -80.851 dBV | 59.433 |
+| AA Filter | TBD | IF | -22.42 dBV | -19.55 dBV | -81.851 dBV | 59.433 |
+| ADC | TBD | IF | -22.42 dBV | -19.55 dBV | -75.628 dBV | 53.21 |
+| Range FFT |  | IF | -19.41 dBV | -16.54 dBV | -100.956 dBV | 81.548 |
 
 ## Link budget — Far target, +10 dBsm
 
-| Stage | Part | Domain | Signal | Noise | SNR (dB) |
-| --- | --- | --- | ---: | ---: | ---: |
-| PLL/VCO | LMX2491 + HMC431 | RF | 2.00 dBm | -92.214 dBm | 94.214 |
-| PLL Split | Planar Wilkinson | RF | -1.30 dBm | -92.214 dBm | 90.914 |
-| TX/LO Split | Planar Wilkinson | RF | -4.60 dBm | -92.214 dBm | 87.614 |
-| TX Atten. | PE43711B-Z | RF | -14.60 dBm | -92.214 dBm | 77.614 |
-| LO Input Atten. | 22 / 300 / 300 ohm, 0402 | RF | -7.90 dBm | -92.214 dBm | 84.314 |
-| TX PA | QPA9127 | RF | 4.40 dBm | -71.814 dBm | 76.214 |
-| LO Amplifier | QPA9127 | RF | 11.10 dBm | -71.814 dBm | 82.914 |
-| TX Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | 1.10 dBm | -75.069 dBm | 76.169 |
-| LO Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | 7.80 dBm | -75.069 dBm | 82.869 |
-| TX Coupler |  | RF | 0.60 dBm | -75.559 dBm | 76.159 |
-| LO split 1:2 | Planar Wilkinson | RF | 4.50 dBm | -78.275 dBm | 82.775 |
-| TX Ant. | Custom Rev.A | RF | 12.60 dBm | -63.559 dBm | 76.159 |
-| TX-RX Isolation |  | RF | -34.40 dBm | -110.559 dBm | 76.159 |
-| LO outputs 1/2 | Planar Wilkinson | RF | 1.20 dBm | -81.38 dBm | 82.58 |
-| LO outputs 3/4 | Planar Wilkinson | RF | 1.20 dBm | -81.38 dBm | 82.58 |
-| Target |  | RF | -111.11 dBm | -187.27 dBm | 76.159 |
-| RX Ant. | Custom Rev.A | RF | -99.11 dBm | -92.214 dBm | -6.897 |
-| RX Sum |  | RF | -34.40 dBm | -92.151 dBm | 57.751 |
-| RX LNA | QPL9504 | RF | -16.50 dBm | -73.6 dBm | 57.1 |
-| I/Q Demod. | ADL5380 | IF | -23.71 dBV | -79.124 dBV | 55.414 |
-| IF Filter | TBD | IF | -24.71 dBV | -101.885 dBV | 77.175 |
-| IF FDA | THS4551 | IF | -4.71 dBV | -80.882 dBV | 76.172 |
-| AA Filter | TBD | IF | -5.71 dBV | -81.882 dBV | 76.172 |
-| ADC | TBD | IF | -5.71 dBV | -75.636 dBV | 69.925 |
-| Range FFT |  | IF | -2.70 dBV | -100.963 dBV | 98.263 |
+| Stage | Part | Domain | Target signal | Target + leakage | Noise | Target SNR (dB) |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| PLL/VCO | LMX2491 + HMC431 | RF | 2.00 dBm |  | -92.214 dBm | 94.214 |
+| PLL Split | Planar Wilkinson | RF | -1.30 dBm |  | -92.214 dBm | 90.914 |
+| TX/LO Split | Planar Wilkinson | RF | -4.60 dBm |  | -92.214 dBm | 87.614 |
+| TX Atten. | PE43711B-Z | RF | -14.60 dBm |  | -92.214 dBm | 77.614 |
+| LO Input Atten. | 22 / 300 / 300 ohm, 0402 | RF | -7.90 dBm |  | -92.214 dBm | 84.314 |
+| TX PA | QPA9127 | RF | 4.40 dBm |  | -71.814 dBm | 76.214 |
+| LO Amplifier | QPA9127 | RF | 11.10 dBm |  | -71.814 dBm | 82.914 |
+| TX Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | 1.10 dBm |  | -75.069 dBm | 76.169 |
+| LO Output Atten. | 22 / 300 / 300 ohm, 0402 | RF | 7.80 dBm |  | -75.069 dBm | 82.869 |
+| TX Coupler |  | RF | 0.60 dBm |  | -75.559 dBm | 76.159 |
+| LO split 1:2 | Planar Wilkinson | RF | 4.50 dBm |  | -78.275 dBm | 82.775 |
+| TX Ant. | Custom Rev.A | RF | 12.60 dBm |  | -63.559 dBm | 76.159 |
+| TX-RX Isolation |  | RF | -34.40 dBm |  | -110.559 dBm | 76.159 |
+| LO outputs 1/2 | Planar Wilkinson | RF | 1.20 dBm |  | -81.38 dBm | 82.58 |
+| LO outputs 3/4 | Planar Wilkinson | RF | 1.20 dBm |  | -81.38 dBm | 82.58 |
+| Target |  | RF | -111.11 dBm |  | -187.27 dBm | 76.159 |
+| RX Ant. | Custom Rev.A | RF | -99.11 dBm |  | -92.214 dBm | -6.897 |
+| RX Sum |  | RF | -99.11 dBm | -34.40 dBm | -92.151 dBm | -6.96 |
+| RX LNA | QPL9504 | RF | -81.21 dBm | -16.50 dBm | -73.6 dBm | -7.611 |
+| I/Q Demod. | ADL5380 | IF | -88.42 dBV | -23.71 dBV | -79.124 dBV | -9.297 |
+| IF Filter | TBD | IF | -89.42 dBV | -24.71 dBV | -101.885 dBV | 12.464 |
+| IF FDA | THS4551 | IF | -69.42 dBV | -4.71 dBV | -80.882 dBV | 11.461 |
+| AA Filter | TBD | IF | -70.42 dBV | -5.71 dBV | -81.882 dBV | 11.461 |
+| ADC | TBD | IF | -70.42 dBV | -5.71 dBV | -75.636 dBV | 5.215 |
+| Range FFT |  | IF | -67.41 dBV | -2.70 dBV | -100.963 dBV | 33.552 |
 
 ## Tolerance corridors
 

@@ -70,7 +70,7 @@ def corner_envelope(document, nominal, snr_min_db=None):
             update(result["metrics"], key, value)
         for row in run["budget"]:
             dst = result["budget"].setdefault(row["block_id"], {})
-            for key in ("signal_level", "noise_level", "snr_db", "headroom_db"):
+            for key in ("signal_level", "total_level", "noise_level", "snr_db", "headroom_db"):
                 update(dst, key, row[key])
     add(nominal)
     if varying:

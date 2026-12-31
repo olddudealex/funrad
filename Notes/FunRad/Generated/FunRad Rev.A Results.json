@@ -895,7 +895,7 @@
       }
     ]
   },
-  "engine_version": "1.4",
+  "engine_version": "1.5",
   "source_configuration_sha256": "b8257030869fb57c411b811b20648a26a5cc0603fc6e1101b8e749ebab18394e",
   "design": {
     "name": "FunRad",
@@ -995,6 +995,7 @@
           "label": "PLL/VCO",
           "part_number": "LMX2491 + HMC431",
           "signal_level": 2.0,
+          "total_level": null,
           "noise_level": -92.2142746036713,
           "snr_db": 94.2142746036713,
           "unit": "dBm",
@@ -1011,6 +1012,7 @@
           "label": "PLL Split",
           "part_number": "Planar Wilkinson",
           "signal_level": -1.2999999999999998,
+          "total_level": null,
           "noise_level": -92.2142746036713,
           "snr_db": 90.9142746036713,
           "unit": "dBm",
@@ -1027,6 +1029,7 @@
           "label": "TX/LO Split",
           "part_number": "Planar Wilkinson",
           "signal_level": -4.6,
+          "total_level": null,
           "noise_level": -92.2142746036713,
           "snr_db": 87.6142746036713,
           "unit": "dBm",
@@ -1043,6 +1046,7 @@
           "label": "TX Atten.",
           "part_number": "PE43711B-Z",
           "signal_level": -31.6,
+          "total_level": null,
           "noise_level": -92.2142746036713,
           "snr_db": 60.6142746036713,
           "unit": "dBm",
@@ -1059,6 +1063,7 @@
           "label": "LO Input Atten.",
           "part_number": "22 / 300 / 300 ohm, 0402",
           "signal_level": -7.8999999999999995,
+          "total_level": null,
           "noise_level": -92.2142746036713,
           "snr_db": 84.3142746036713,
           "unit": "dBm",
@@ -1075,6 +1080,7 @@
           "label": "TX PA",
           "part_number": "QPA9127",
           "signal_level": -12.600000000000001,
+          "total_level": null,
           "noise_level": -71.8142746036713,
           "snr_db": 59.21427460367129,
           "unit": "dBm",
@@ -1091,6 +1097,7 @@
           "label": "LO Amplifier",
           "part_number": "QPA9127",
           "signal_level": 11.100000000000001,
+          "total_level": null,
           "noise_level": -71.8142746036713,
           "snr_db": 82.91427460367129,
           "unit": "dBm",
@@ -1107,6 +1114,7 @@
           "label": "TX Output Atten.",
           "part_number": "22 / 300 / 300 ohm, 0402",
           "signal_level": -15.900000000000002,
+          "total_level": null,
           "noise_level": -75.06943433944053,
           "snr_db": 59.16943433944053,
           "unit": "dBm",
@@ -1123,6 +1131,7 @@
           "label": "LO Output Atten.",
           "part_number": "22 / 300 / 300 ohm, 0402",
           "signal_level": 7.800000000000002,
+          "total_level": null,
           "noise_level": -75.06943433944053,
           "snr_db": 82.86943433944053,
           "unit": "dBm",
@@ -1139,6 +1148,7 @@
           "label": "TX Coupler",
           "part_number": "",
           "signal_level": -16.400000000000002,
+          "total_level": null,
           "noise_level": -75.55921988956851,
           "snr_db": 59.159219889568504,
           "unit": "dBm",
@@ -1155,6 +1165,7 @@
           "label": "LO split 1:2",
           "part_number": "Planar Wilkinson",
           "signal_level": 4.500000000000002,
+          "total_level": null,
           "noise_level": -78.27509290652972,
           "snr_db": 82.77509290652972,
           "unit": "dBm",
@@ -1171,6 +1182,7 @@
           "label": "TX Ant.",
           "part_number": "Custom Rev.A",
           "signal_level": -4.400000000000002,
+          "total_level": null,
           "noise_level": -63.55921988956851,
           "snr_db": 59.159219889568504,
           "unit": "dBm",
@@ -1187,6 +1199,7 @@
           "label": "TX-RX Isolation",
           "part_number": "",
           "signal_level": -51.400000000000006,
+          "total_level": null,
           "noise_level": -110.55921988956851,
           "snr_db": 59.159219889568504,
           "unit": "dBm",
@@ -1203,6 +1216,7 @@
           "label": "LO outputs 1/2",
           "part_number": "Planar Wilkinson",
           "signal_level": 1.200000000000002,
+          "total_level": null,
           "noise_level": -81.38001700125257,
           "snr_db": 82.58001700125257,
           "unit": "dBm",
@@ -1219,6 +1233,7 @@
           "label": "LO outputs 3/4",
           "part_number": "Planar Wilkinson",
           "signal_level": 1.200000000000002,
+          "total_level": null,
           "noise_level": -81.38001700125257,
           "snr_db": 82.58001700125257,
           "unit": "dBm",
@@ -1235,6 +1250,7 @@
           "label": "Target",
           "part_number": "",
           "signal_level": -63.10844173336308,
+          "total_level": null,
           "noise_level": -122.26766162293158,
           "snr_db": 59.159219889568504,
           "unit": "dBm",
@@ -1251,6 +1267,7 @@
           "label": "RX Ant.",
           "part_number": "Custom Rev.A",
           "signal_level": -51.10844173336308,
+          "total_level": null,
           "noise_level": -92.14681122710641,
           "snr_db": 41.03836949374333,
           "unit": "dBm",
@@ -1266,9 +1283,10 @@
           "block_type": "SumBlock",
           "label": "RX Sum",
           "part_number": "",
-          "signal_level": -48.24147469359411,
+          "signal_level": -51.10844173336308,
+          "total_level": -48.24147469359411,
           "noise_level": -92.08466249077713,
-          "snr_db": 43.84318779718303,
+          "snr_db": 40.976220757414055,
           "unit": "dBm",
           "domain": "RF",
           "auto_plot": "RF path",
@@ -1282,9 +1300,10 @@
           "block_type": "LNABlock",
           "label": "RX LNA",
           "part_number": "QPL9504",
-          "signal_level": -30.341474693594108,
+          "signal_level": -33.20844173336308,
+          "total_level": -30.341474693594108,
           "noise_level": -73.54270347813558,
-          "snr_db": 43.20122878454147,
+          "snr_db": 40.3342617447725,
           "unit": "dBm",
           "domain": "RF",
           "auto_plot": "RF path",
@@ -1298,9 +1317,10 @@
           "block_type": "MixerBlock",
           "label": "I/Q Demod.",
           "part_number": "ADL5380",
-          "signal_level": -37.551774650233924,
+          "signal_level": -40.41874169000289,
+          "total_level": -37.551774650233924,
           "noise_level": -79.08516527066799,
-          "snr_db": 41.53339062043406,
+          "snr_db": 38.666423580665096,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -1314,9 +1334,10 @@
           "block_type": "IFFilterBlock",
           "label": "IF Filter",
           "part_number": "TBD",
-          "signal_level": -38.551774650233924,
+          "signal_level": -41.418741690002896,
+          "total_level": -38.551774650233924,
           "noise_level": -101.8460778612248,
-          "snr_db": 63.294303210990876,
+          "snr_db": 60.42733617122191,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -1330,9 +1351,10 @@
           "block_type": "IQAmplifierBlock",
           "label": "IF FDA",
           "part_number": "THS4551",
-          "signal_level": -18.551774650233924,
+          "signal_level": -21.418741690002896,
+          "total_level": -18.551774650233924,
           "noise_level": -80.85134484958826,
-          "snr_db": 62.299570199354335,
+          "snr_db": 59.43260315958537,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -1346,9 +1368,10 @@
           "block_type": "IFFilterBlock",
           "label": "AA Filter",
           "part_number": "TBD",
-          "signal_level": -19.551774650233924,
+          "signal_level": -22.418741690002896,
+          "total_level": -19.551774650233924,
           "noise_level": -81.85134484958826,
-          "snr_db": 62.299570199354335,
+          "snr_db": 59.43260315958537,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -1362,9 +1385,10 @@
           "block_type": "ADCBlock",
           "label": "ADC",
           "part_number": "TBD",
-          "signal_level": -19.551774650233924,
+          "signal_level": -22.418741690002896,
+          "total_level": -19.551774650233924,
           "noise_level": -75.62842373673129,
-          "snr_db": 56.07664908649737,
+          "snr_db": 53.2096820467284,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -1378,9 +1402,10 @@
           "block_type": "RangeFFTBlock",
           "label": "Range FFT",
           "part_number": "",
-          "signal_level": -16.54147469359411,
+          "signal_level": -19.408441733363084,
+          "total_level": -16.54147469359411,
           "noise_level": -100.95596752665627,
-          "snr_db": 84.41449283306216,
+          "snr_db": 81.54752579329319,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -2197,6 +2222,10 @@
           },
           "rx_sum": {
             "signal_level": {
+              "min": -55.30844173336308,
+              "max": -46.90844173336308
+            },
+            "total_level": {
               "min": -51.36044802661836,
               "max": -44.89449957553086
             },
@@ -2205,12 +2234,16 @@
               "max": -91.97978547745942
             },
             "snr_db": {
-              "min": 40.77860769228214,
-              "max": 47.08528590192856
+              "min": 36.83061398553741,
+              "max": 45.07134374409634
             }
           },
           "rx_lna": {
             "signal_level": {
+              "min": -38.20844173336309,
+              "max": -28.208441733363074
+            },
+            "total_level": {
               "min": -34.26044802661836,
               "max": -26.19449957553086
             },
@@ -2219,12 +2252,16 @@
               "max": -72.65208845943253
             },
             "snr_db": {
-              "min": 40.129133975356424,
-              "max": 46.45758888390168
+              "min": 36.1811402686117,
+              "max": 44.44364672606946
             }
           },
           "iq_demodulator": {
             "signal_level": {
+              "min": -45.9187416900029,
+              "max": -34.91874169000289
+            },
+            "total_level": {
               "min": -41.97074798325818,
               "max": -32.90479953217067
             },
@@ -2233,12 +2270,16 @@
               "max": -77.95923581539014
             },
             "snr_db": {
-              "min": 38.17289512963279,
-              "max": 45.054436283219474
+              "min": 34.22490142288807,
+              "max": 43.040494125387255
             }
           },
           "if_filter_1": {
             "signal_level": {
+              "min": -47.11874169000291,
+              "max": -35.71874169000289
+            },
+            "total_level": {
               "min": -43.17074798325818,
               "max": -33.70479953217067
             },
@@ -2247,12 +2288,16 @@
               "max": -100.52014840594694
             },
             "snr_db": {
-              "min": 59.933807720189606,
-              "max": 66.81534887377629
+              "min": 55.98581401344488,
+              "max": 64.80140671594407
             }
           },
           "if_fda": {
             "signal_level": {
+              "min": -27.618741690002913,
+              "max": -15.218741690002883
+            },
+            "total_level": {
               "min": -23.67074798325818,
               "max": -13.204799532170668
             },
@@ -2261,12 +2306,16 @@
               "max": -79.34181802731626
             },
             "snr_db": {
-              "min": 58.516542256437496,
-              "max": 66.13701849514561
+              "min": 54.568548549692764,
+              "max": 64.12307633731339
             }
           },
           "if_filter_2": {
             "signal_level": {
+              "min": -28.818741690002913,
+              "max": -16.018741690002884
+            },
+            "total_level": {
               "min": -24.87074798325818,
               "max": -14.004799532170669
             },
@@ -2275,12 +2324,16 @@
               "max": -80.14181802731626
             },
             "snr_db": {
-              "min": 58.51654225643749,
-              "max": 66.13701849514561
+              "min": 54.568548549692764,
+              "max": 64.12307633731339
             }
           },
           "adc": {
             "signal_level": {
+              "min": -28.818741690002913,
+              "max": -16.018741690002884
+            },
+            "total_level": {
               "min": -24.87074798325818,
               "max": -14.004799532170669
             },
@@ -2289,8 +2342,8 @@
               "max": -75.15528479171323
             },
             "snr_db": {
-              "min": 51.07790461790813,
-              "max": 61.15048525954258
+              "min": 47.12991091116339,
+              "max": 59.136543101710366
             },
             "headroom_db": {
               "min": 23.241698534886343,
@@ -2299,6 +2352,10 @@
           },
           "range_fft": {
             "signal_level": {
+              "min": -25.8084417333631,
+              "max": -13.008441733363071
+            },
+            "total_level": {
               "min": -21.860448026618368,
               "max": -10.994499575530856
             },
@@ -2307,8 +2364,8 @@
               "max": -100.4828285816382
             },
             "snr_db": {
-              "min": 79.41574836447292,
-              "max": 89.48832900610736
+              "min": 75.46775465772818,
+              "max": 87.47438684827515
             }
           }
         },
@@ -2637,6 +2694,7 @@
           "label": "PLL/VCO",
           "part_number": "LMX2491 + HMC431",
           "signal_level": 2.0,
+          "total_level": null,
           "noise_level": -92.2142746036713,
           "snr_db": 94.2142746036713,
           "unit": "dBm",
@@ -2653,6 +2711,7 @@
           "label": "PLL Split",
           "part_number": "Planar Wilkinson",
           "signal_level": -1.2999999999999998,
+          "total_level": null,
           "noise_level": -92.2142746036713,
           "snr_db": 90.9142746036713,
           "unit": "dBm",
@@ -2669,6 +2728,7 @@
           "label": "TX/LO Split",
           "part_number": "Planar Wilkinson",
           "signal_level": -4.6,
+          "total_level": null,
           "noise_level": -92.2142746036713,
           "snr_db": 87.6142746036713,
           "unit": "dBm",
@@ -2685,6 +2745,7 @@
           "label": "TX Atten.",
           "part_number": "PE43711B-Z",
           "signal_level": -14.6,
+          "total_level": null,
           "noise_level": -92.2142746036713,
           "snr_db": 77.6142746036713,
           "unit": "dBm",
@@ -2701,6 +2762,7 @@
           "label": "LO Input Atten.",
           "part_number": "22 / 300 / 300 ohm, 0402",
           "signal_level": -7.8999999999999995,
+          "total_level": null,
           "noise_level": -92.2142746036713,
           "snr_db": 84.3142746036713,
           "unit": "dBm",
@@ -2717,6 +2779,7 @@
           "label": "TX PA",
           "part_number": "QPA9127",
           "signal_level": 4.4,
+          "total_level": null,
           "noise_level": -71.8142746036713,
           "snr_db": 76.2142746036713,
           "unit": "dBm",
@@ -2733,6 +2796,7 @@
           "label": "LO Amplifier",
           "part_number": "QPA9127",
           "signal_level": 11.100000000000001,
+          "total_level": null,
           "noise_level": -71.8142746036713,
           "snr_db": 82.91427460367129,
           "unit": "dBm",
@@ -2749,6 +2813,7 @@
           "label": "TX Output Atten.",
           "part_number": "22 / 300 / 300 ohm, 0402",
           "signal_level": 1.1000000000000005,
+          "total_level": null,
           "noise_level": -75.06943433944053,
           "snr_db": 76.16943433944053,
           "unit": "dBm",
@@ -2765,6 +2830,7 @@
           "label": "LO Output Atten.",
           "part_number": "22 / 300 / 300 ohm, 0402",
           "signal_level": 7.800000000000002,
+          "total_level": null,
           "noise_level": -75.06943433944053,
           "snr_db": 82.86943433944053,
           "unit": "dBm",
@@ -2781,6 +2847,7 @@
           "label": "TX Coupler",
           "part_number": "",
           "signal_level": 0.6000000000000005,
+          "total_level": null,
           "noise_level": -75.55921988956851,
           "snr_db": 76.1592198895685,
           "unit": "dBm",
@@ -2797,6 +2864,7 @@
           "label": "LO split 1:2",
           "part_number": "Planar Wilkinson",
           "signal_level": 4.500000000000002,
+          "total_level": null,
           "noise_level": -78.27509290652972,
           "snr_db": 82.77509290652972,
           "unit": "dBm",
@@ -2813,6 +2881,7 @@
           "label": "TX Ant.",
           "part_number": "Custom Rev.A",
           "signal_level": 12.600000000000001,
+          "total_level": null,
           "noise_level": -63.55921988956851,
           "snr_db": 76.1592198895685,
           "unit": "dBm",
@@ -2829,6 +2898,7 @@
           "label": "TX-RX Isolation",
           "part_number": "",
           "signal_level": -34.4,
+          "total_level": null,
           "noise_level": -110.55921988956851,
           "snr_db": 76.1592198895685,
           "unit": "dBm",
@@ -2845,6 +2915,7 @@
           "label": "LO outputs 1/2",
           "part_number": "Planar Wilkinson",
           "signal_level": 1.200000000000002,
+          "total_level": null,
           "noise_level": -81.38001700125257,
           "snr_db": 82.58001700125257,
           "unit": "dBm",
@@ -2861,6 +2932,7 @@
           "label": "LO outputs 3/4",
           "part_number": "Planar Wilkinson",
           "signal_level": 1.200000000000002,
+          "total_level": null,
           "noise_level": -81.38001700125257,
           "snr_db": 82.58001700125257,
           "unit": "dBm",
@@ -2877,6 +2949,7 @@
           "label": "Target",
           "part_number": "",
           "signal_level": -111.11089226903108,
+          "total_level": null,
           "noise_level": -187.2701121585996,
           "snr_db": 76.15921988956852,
           "unit": "dBm",
@@ -2893,6 +2966,7 @@
           "label": "RX Ant.",
           "part_number": "Custom Rev.A",
           "signal_level": -99.11089226903108,
+          "total_level": null,
           "noise_level": -92.21427458218307,
           "snr_db": -6.896617686848018,
           "unit": "dBm",
@@ -2908,9 +2982,10 @@
           "block_type": "SumBlock",
           "label": "RX Sum",
           "part_number": "",
-          "signal_level": -34.39999853210493,
+          "signal_level": -99.11089226903108,
+          "total_level": -34.39999853210493,
           "noise_level": -92.15115992524292,
-          "snr_db": 57.75116139313799,
+          "snr_db": -6.959732343788161,
           "unit": "dBm",
           "domain": "RF",
           "auto_plot": "RF path",
@@ -2924,9 +2999,10 @@
           "block_type": "LNABlock",
           "label": "RX LNA",
           "part_number": "QPL9504",
-          "signal_level": -16.499998532104932,
+          "signal_level": -81.21089226903109,
+          "total_level": -16.499998532104932,
           "noise_level": -73.6000028921143,
-          "snr_db": 57.10000436000937,
+          "snr_db": -7.610889376916774,
           "unit": "dBm",
           "domain": "RF",
           "auto_plot": "RF path",
@@ -2940,9 +3016,10 @@
           "block_type": "MixerBlock",
           "label": "I/Q Demod.",
           "part_number": "ADL5380",
-          "signal_level": -23.710298488744744,
+          "signal_level": -88.4211922256709,
+          "total_level": -23.710298488744744,
           "noise_level": -79.12411014724645,
-          "snr_db": 55.413811658501714,
+          "snr_db": -9.297082078424438,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -2956,9 +3033,10 @@
           "block_type": "IFFilterBlock",
           "label": "IF Filter",
           "part_number": "TBD",
-          "signal_level": -24.710298488744744,
+          "signal_level": -89.4211922256709,
+          "total_level": -24.710298488744744,
           "noise_level": -101.88502273780327,
-          "snr_db": 77.17472424905853,
+          "snr_db": 12.463830512132375,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -2972,9 +3050,10 @@
           "block_type": "IQAmplifierBlock",
           "label": "IF FDA",
           "part_number": "THS4551",
-          "signal_level": -4.710298488744744,
+          "signal_level": -69.4211922256709,
+          "total_level": -4.710298488744744,
           "noise_level": -80.88228892616515,
-          "snr_db": 76.1719904374204,
+          "snr_db": 11.461096700494252,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -2988,9 +3067,10 @@
           "block_type": "IFFilterBlock",
           "label": "AA Filter",
           "part_number": "TBD",
-          "signal_level": -5.710298488744744,
+          "signal_level": -70.4211922256709,
+          "total_level": -5.710298488744744,
           "noise_level": -81.88228892616515,
-          "snr_db": 76.1719904374204,
+          "snr_db": 11.461096700494252,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -3004,9 +3084,10 @@
           "block_type": "ADCBlock",
           "label": "ADC",
           "part_number": "TBD",
-          "signal_level": -5.710298488744744,
+          "signal_level": -70.4211922256709,
+          "total_level": -5.710298488744744,
           "noise_level": -75.63578762640344,
-          "snr_db": 69.9254891376587,
+          "snr_db": 5.214595400732549,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -3020,9 +3101,10 @@
           "block_type": "RangeFFTBlock",
           "label": "Range FFT",
           "part_number": "",
-          "signal_level": -2.699998532104932,
+          "signal_level": -67.41089226903108,
+          "total_level": -2.699998532104932,
           "noise_level": -100.96333141632842,
-          "snr_db": 98.26333288422349,
+          "snr_db": 33.552439147297335,
           "unit": "dBV",
           "domain": "IF",
           "auto_plot": "IF path",
@@ -3839,6 +3921,10 @@
           },
           "rx_sum": {
             "signal_level": {
+              "min": -103.31089226903109,
+              "max": -94.91089226903108
+            },
+            "total_level": {
               "min": -36.59999907382077,
               "max": -32.199997673543336
             },
@@ -3847,12 +3933,16 @@
               "max": -92.12577978322885
             },
             "snr_db": {
-              "min": 55.56920603047334,
-              "max": 59.925782109685514
+              "min": -11.141687164736979,
+              "max": -2.7851124858022303
             }
           },
           "rx_lna": {
             "signal_level": {
+              "min": -86.21089226903109,
+              "max": -76.21089226903108
+            },
+            "total_level": {
               "min": -19.49999907382077,
               "max": -13.499997673543337
             },
@@ -3861,12 +3951,16 @@
               "max": -72.77814769380849
             },
             "snr_db": {
-              "min": 54.915531968448676,
-              "max": 59.27815002026516
+              "min": -11.795361226761642,
+              "max": -3.4327445752225856
             }
           },
           "iq_demodulator": {
             "signal_level": {
+              "min": -93.92119222567092,
+              "max": -82.9211922256709
+            },
+            "total_level": {
               "min": -27.210299030460583,
               "max": -20.210297630183153
             },
@@ -3875,12 +3969,16 @@
               "max": -78.05012415735656
             },
             "snr_db": {
-              "min": 52.94986470384624,
-              "max": 57.839826527173415
+              "min": -13.761028491364087,
+              "max": -4.8710680683143295
             }
           },
           "if_filter_1": {
             "signal_level": {
+              "min": -95.12119222567091,
+              "max": -83.7211922256709
+            },
+            "total_level": {
               "min": -28.410299030460582,
               "max": -21.010297630183153
             },
@@ -3889,12 +3987,16 @@
               "max": -100.61103674791337
             },
             "snr_db": {
-              "min": 74.71077729440304,
-              "max": 79.60073911773023
+              "min": 7.999884099192727,
+              "max": 16.889844522242484
             }
           },
           "if_fda": {
             "signal_level": {
+              "min": -75.62119222567091,
+              "max": -63.2211922256709
+            },
+            "total_level": {
               "min": -8.910299030460582,
               "max": -0.5102976301831532
             },
@@ -3903,12 +4005,16 @@
               "max": -79.41944528293169
             },
             "snr_db": {
-              "min": 73.28890553975427,
-              "max": 78.90914765274854
+              "min": 6.578012344543936,
+              "max": 16.1982530572608
             }
           },
           "if_filter_2": {
             "signal_level": {
+              "min": -76.82119222567091,
+              "max": -64.02119222567089
+            },
+            "total_level": {
               "min": -10.110299030460581,
               "max": -1.3102976301831533
             },
@@ -3917,12 +4023,16 @@
               "max": -80.21944528293169
             },
             "snr_db": {
-              "min": 73.28890553975427,
-              "max": 78.90914765274854
+              "min": 6.578012344543936,
+              "max": 16.1982530572608
             }
           },
           "adc": {
             "signal_level": {
+              "min": -76.82119222567091,
+              "max": -64.02119222567089
+            },
+            "total_level": {
               "min": -10.110299030460581,
               "max": -1.3102976301831533
             },
@@ -3931,8 +4041,8 @@
               "max": -75.17975898935771
             },
             "snr_db": {
-              "min": 65.84050000509072,
-              "max": 73.86946135917457
+              "min": -0.8703931901196142,
+              "max": 11.158566763686828
             },
             "headroom_db": {
               "min": 10.547196632898828,
@@ -3941,6 +4051,10 @@
           },
           "range_fft": {
             "signal_level": {
+              "min": -73.8108922690311,
+              "max": -61.010892269031075
+            },
+            "total_level": {
               "min": -7.099999073820769,
               "max": 1.7000023264566588
             },
@@ -3949,8 +4063,8 @@
               "max": -100.50730277928268
             },
             "snr_db": {
-              "min": 94.1783437516555,
-              "max": 102.20730510573935
+              "min": 27.467450556445172,
+              "max": 39.49641051025162
             }
           }
         },

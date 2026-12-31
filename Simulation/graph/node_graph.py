@@ -247,14 +247,18 @@ class NodeGraph:
 
     @staticmethod
     def _budget_row(block, port: str, sig: SignalState, label: str) -> dict:
-        snr = sig.power_dbm - sig.noise_floor_dbm
+        # Behind an RF Sum the level contains target + leakage.  "Signal" and SNR
+        # follow the wanted target; the combined level is reported separately.
+        combined = math.isfinite(sig.desired_power_dbm)
         is_if = math.isfinite(sig.voltage_dbv)
+        total = sig.voltage_dbv if is_if else sig.power_dbm
+        signal = total + (sig.desired_power_dbm - sig.power_dbm) if combined else total
         headroom = None
         validity = "not hardware-qualified"
         if type(block).__name__ == "ADCBlock" and is_if:
             peak_v = math.sqrt(2.0) * 10.0 ** (sig.voltage_dbv / 20.0)
             headroom = 20.0 * math.log10(block.params["full_scale_pm_v"] / peak_v)
-            if math.isfinite(sig.desired_power_dbm):
+            if combined:
                 validity = "combined-signal overload" if headroom < 0 else "combined-signal headroom; ADC waveform clips at full scale"
             else:
                 validity = "target-only overload" if headroom < 0 else "target-only headroom; leakage/DC/noise excluded"
@@ -266,9 +270,10 @@ class NodeGraph:
             "block_type":   type(block).__name__,
             "label":        label,
             "part_number":  block.part_number,
-            "signal_level": sig.voltage_dbv if is_if else sig.power_dbm,
-            "noise_level":  (sig.voltage_dbv - snr) if is_if else sig.noise_floor_dbm,
-            "snr_db":       snr,
+            "signal_level": signal,
+            "total_level":  total if combined else None,
+            "noise_level":  (total - sig.snr_db) if is_if else sig.noise_floor_dbm,
+            "snr_db":       sig.desired_snr_db,
             "unit":         "dBV" if is_if else "dBm",
             "domain":       "IF" if is_if else "RF",
         }

@@ -12,7 +12,7 @@ from graph.registry import _BLOCK_REGISTRY
 
 
 CURRENT_SCHEMA_VERSION = 1
-ENGINE_VERSION = "1.4"
+ENGINE_VERSION = "1.5"
 
 
 class ConfigurationError(ValueError):

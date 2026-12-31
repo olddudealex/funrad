@@ -33,7 +33,7 @@ def calculate_document(document: dict[str, Any], load_warnings: list[str] | None
         for row in nominal["budget"]:
             margin = envelope["budget"][row["block_id"]].get("headroom_db")
             if margin is not None and margin["min"] < 0:
-                scenario_warnings.append(f"{row['label']}: target-only ADC overload at a tolerance corner ({margin['min']:.2f} dB headroom); linear results are invalid there.")
+                scenario_warnings.append(f"{row['label']}: ADC overload at a tolerance corner ({margin['min']:.2f} dB headroom); linear results are invalid there.")
         results.append({
             "id": scenario["id"],
             "label": scenario.get("label", scenario["id"]),
@@ -154,8 +154,8 @@ def write_markdown_report(document: dict, results: dict, path: str | Path, html_
             "",
             f"## Link budget — {_md(scenario['label'])}",
             "",
-            "| Stage | Part | Domain | Signal | Noise | SNR (dB) |",
-            "| --- | --- | --- | ---: | ---: | ---: |",
+            "| Stage | Part | Domain | Target signal | Target + leakage | Noise | Target SNR (dB) |",
+            "| --- | --- | --- | ---: | ---: | ---: | ---: |",
         ])
         for row in scenario["budget"]:
             unit = row["unit"]
@@ -166,6 +166,7 @@ def write_markdown_report(document: dict, results: dict, path: str | Path, html_
                     _md(row.get("part_number", "")),
                     row["domain"],
                     f"{_format_nominal_level(row['signal_level'], unit)} {unit}",
+                    "" if row.get('total_level') is None else f"{_format_nominal_level(row['total_level'], unit)} {unit}",
                     f"{_format_number(row['noise_level'])} {unit}",
                     _format_number(row["snr_db"]),
                 ])
@@ -283,6 +284,9 @@ def write_html_report(document: dict, results: dict, path: str | Path) -> None:
             fig.add_scatter(x=positions, y=[r[field] for r in rows], name='Nominal', mode='lines+markers', line=dict(color='#167aab', width=3))
             if domain:
                 fig.add_scatter(x=positions, y=[r['noise_level'] for r in rows], name='Nominal noise', mode='lines+markers', line=dict(color='#c86b30', dash='dot'))
+                totals = [(x, r['total_level']) for x, r in zip(positions, rows) if r.get('total_level') is not None]
+                if totals:
+                    fig.add_scatter(x=[x for x, _ in totals], y=[y for _, y in totals], name='Nominal target + leakage', mode='lines+markers', line=dict(color='#9467bd', dash='dash'))
             elif domain is None:
                 fig.add_hline(y=case['metrics'].get('snr_threshold_db', 10), line_dash='dash', line_color='#c86b30', annotation_text='Selected FFT detection threshold')
             if domain:
@@ -305,6 +309,7 @@ def write_html_report(document: dict, results: dict, path: str | Path) -> None:
         table_rows = ''.join('<tr>' + ''.join(f'<td>{esc(v)}</td>' for v in [
             r['label'], r['unit'], _format_nominal_level(r['signal_level'], r['unit']),
             f"{_format_number(env['budget'][r['block_id']]['signal_level']['min'])} … {_format_number(env['budget'][r['block_id']]['signal_level']['max'])}",
+            '' if r.get('total_level') is None else _format_nominal_level(r['total_level'], r['unit']),
             _format_number(r['noise_level']), _format_number(r['snr_db']), _format_number(r.get('headroom_db')), r.get('validity', 'open')]) + '</tr>' for r in case['budget'])
         warnings = ''.join(f'<li>{esc(w)}</li>' for w in case.get('warnings', []))
         limit_rows = []
@@ -333,7 +338,7 @@ def write_html_report(document: dict, results: dict, path: str | Path) -> None:
             values = [name, f"{metrics['snr_threshold_db']:.2f}", f"{metrics['snr_db']:.2f}", 'Detectable' if metrics['detectable'] else 'Below threshold / limit violation', f"{bounds.get('passed', 0)}/{bounds.get('evaluated', 0)}"]
             fft_rows.append(f'<tr{cls}>'+''.join(f'<td>{esc(v)}</td>' for v in values)+'</tr>')
         fft_html = '<h3>Detection by FFT output</h3><table><tr><th>FFT block</th><th>Required SNR (dB)</th><th>Actual SNR (dB)</th><th>Nominal detection</th><th>Passing corners</th></tr>'+''.join(fft_rows)+'</table>' if fft_rows else ''
-        sections.append(f'<section id="case-{case_index}"><h2>{esc(case["label"])}</h2><p>{env["corner_count"]:,} corners + nominal. {esc(env["interpretation"])}</p><ul>{warnings}</ul>{"".join(plots)}{fft_html}{limits_html}<details><summary>Numerical checkpoints</summary><table><tr><th>Stage</th><th>Unit</th><th>Nominal signal</th><th>Signal corridor</th><th>Nominal noise</th><th>SNR</th><th>Headroom (dB)</th><th>Validity</th></tr>{table_rows}</table></details></section>')
+        sections.append(f'<section id="case-{case_index}"><h2>{esc(case["label"])}</h2><p>{env["corner_count"]:,} corners + nominal. {esc(env["interpretation"])}</p><ul>{warnings}</ul>{"".join(plots)}{fft_html}{limits_html}<details><summary>Numerical checkpoints</summary><table><tr><th>Stage</th><th>Unit</th><th>Nominal signal</th><th>Signal corridor</th><th>Target + leakage</th><th>Nominal noise</th><th>SNR</th><th>Headroom (dB)</th><th>Validity</th></tr>{table_rows}</table></details></section>')
     parameters = []
     for block in document['blocks']:
         for key, meta in block.get('parameter_metadata', {}).items():
